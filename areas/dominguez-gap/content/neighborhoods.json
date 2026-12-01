@@ -1,0 +1,448 @@
+{
+  "los-cerritos": {
+    "summary": "The historic core of the area. The 1844 adobe of Rancho Los Cerritos still stands on the bluff above the LA River. The Bixby family ran it as a sheep ranch from 1866 and later sold the rancho off in pieces, which became much of Long Beach. A 330-acre Los Cerritos tract around the adobe was laid out in 1906. In 1921 the Virginia Country Club moved its golf course here, and curving streets of large period-revival houses grew up around it. Today's houses date mostly from the 1920s–50s (median Assessor year built 1949). The neighborhood remains one of the area's most affluent and least Latino.",
+    "timeline": [
+      {
+        "year": 1844,
+        "text": "Los Cerritos adobe built for Juan Temple on Rancho Los Cerritos."
+      },
+      {
+        "year": 1866,
+        "text": "Jotham Bixby & Co. buy the rancho; sheep ranching until 1881."
+      },
+      {
+        "year": 1906,
+        "text": "330-acre Los Cerritos subdivision laid out around the adobe."
+      },
+      {
+        "year": 1921,
+        "text": "Virginia Country Club opens its new course on Bixby ranch land."
+      },
+      {
+        "year": 1930,
+        "text": "Llewellyn Bixby Jr. remodels the adobe (c.1929–31)."
+      },
+      {
+        "year": 1955,
+        "text": "City of Long Beach acquires the adobe; it opens as a museum."
+      },
+      {
+        "year": 1963,
+        "text": "I-405 and the I-710 interchange cut off the neighborhood's southwest edge (see aerials 1956 → 1965)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Rancho Los Cerritos — History",
+        "url": "https://www.rancholoscerritos.org/about/history/"
+      },
+      {
+        "title": "Los Cerritos, Long Beach — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Los_Cerritos,_Long_Beach,_California"
+      },
+      {
+        "title": "Golf Historical Society — Long Beach golf history (Virginia CC)",
+        "url": "https://www.golfhistoricalsociety.org/ghswordpress/category/long-beach-golf-history/"
+      }
+    ]
+  },
+  "bixby-knolls": {
+    "summary": "\"Uptown\" Long Beach, carved from the Bixby family's Rancho Los Cerritos after the 1921 Signal Hill oil strike. In 1929 a 120-acre residential tract was announced east of Atlantic Avenue. In 1952 the Jotham Bixby Co. built the Bixby Knolls Shopping Center on Atlantic, which became the neighborhood's commercial spine. About 58% of today's buildings date from the 1940s. In this study area only the western slice along Atlantic Ave is included.",
+    "timeline": [
+      {
+        "year": 1921,
+        "text": "Oil discovered on Signal Hill; land values and development surge."
+      },
+      {
+        "year": 1929,
+        "text": "Long Beach Press-Telegram announces a 120-acre residential tract east of Atlantic."
+      },
+      {
+        "year": 1952,
+        "text": "Bixby Knolls Shopping Center built by the Jotham Bixby Co."
+      }
+    ],
+    "sources": [
+      {
+        "title": "PBS SoCal — Uptown Long Beach: Bixby Knolls and California Heights",
+        "url": "https://www.pbssocal.org/history-society/uptown-long-beach-bixby-knolls-and-california-heights"
+      },
+      {
+        "title": "Bixby Knolls — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bixby_Knolls,_Long_Beach,_California"
+      },
+      {
+        "title": "A Century of Bixby Knolls (Long Beach history blog)",
+        "url": "https://longbeachhistory.wordpress.com/2010/08/21/a-century-of-bixby-knolls-jan-24-2003/"
+      }
+    ]
+  },
+  "california-heights": {
+    "summary": "A historic district of Spanish Revival and Craftsman houses east of Atlantic Avenue, near Signal Hill and the airport. In 1927 residents petitioned the City for paved streets, sidewalks and ornamental lighting. Long Beach aviation began at its southwest corner: in 1919 Earl Daugherty opened his flying field at Bixby Road and Long Beach Blvd. In this study area only the Atlantic Avenue edge is included, which is mostly commercial and office.",
+    "timeline": [
+      {
+        "year": 1919,
+        "text": "Daugherty's Chateau Thierry flying field at Bixby Rd & Long Beach Blvd."
+      },
+      {
+        "year": 1927,
+        "text": "Neighborhood petitions for street paving and ornamental lights."
+      }
+    ],
+    "sources": [
+      {
+        "title": "California Heights — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/California_Heights,_Long_Beach,_California"
+      },
+      {
+        "title": "PBS SoCal — Uptown Long Beach",
+        "url": "https://www.pbssocal.org/history-society/uptown-long-beach-bixby-knolls-and-california-heights"
+      }
+    ]
+  },
+  "sutter": {
+    "summary": "A small, dense neighborhood in North Long Beach between the A Line, the river and Del Amo Blvd. It has a mix of single-family houses, small apartment buildings and a large mobile-home park. Most housing went up in the 1940s–50s. About 20% of today's buildings date from the 2010s, the most recent building wave of any neighborhood here.",
+    "timeline": [
+      {
+        "year": 1902,
+        "text": "Pacific Electric Long Beach Line opens along its eastern edge."
+      },
+      {
+        "year": 1947,
+        "text": "Aerial: grid of streets largely built up."
+      },
+      {
+        "year": 1990,
+        "text": "Metro Blue Line (Del Amo station) restores rail service."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Assessor year-built data (via parcels), analysis on this site",
+        "url": "https://portal.assessor.lacounty.gov/"
+      }
+    ]
+  },
+  "wrigley-heights": {
+    "summary": "A small enclave between the river, I-405 and the A Line. It began in 1927 as a 12-acre development of Spanish-style homes, many built by developer Lloyd Whaley. The Wrigley name is often credited to chewing-gum magnate William Wrigley Jr., but the City's heritage survey calls the link uncertain. The George Encinas ranch house, on land bought from the Bixbys in 1914, was demolished in 1960 for I-405. Assessor data shows most of the current houses dating from the 1940s. Today the largest group is Asian residents (2020 Census), part of Long Beach's large Cambodian-American community.",
+    "timeline": [
+      {
+        "year": 1914,
+        "text": "George Encinas buys about 6.5 acres from the Bixby family."
+      },
+      {
+        "year": 1927,
+        "text": "Wrigley Heights tract of Spanish-inspired houses begins."
+      },
+      {
+        "year": 1960,
+        "text": "Encinas ranch house demolished for I-405."
+      },
+      {
+        "year": 1963,
+        "text": "I-405 and the I-710 interchange enclose the neighborhood."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Homes.com — About Wrigley Heights",
+        "url": "https://www.homes.com/local-guide/long-beach-ca/wrigley-heights-neighborhood/"
+      },
+      {
+        "title": "Long Beach Post — 90806, the ZIP that Wrigley built",
+        "url": "https://lbpost.com/news/zipping-through-long-beach-today-90806-the-zip-that-wrigley-built/"
+      },
+      {
+        "title": "City of Long Beach — Wrigley cultural heritage survey",
+        "url": "https://www.longbeach.gov/globalassets/library/media-library/documents/lb-history-and-special-collections/cultural-heritage-surveys/long-beach-cultural-heritage-survey-wrigley_full_ocr"
+      }
+    ]
+  },
+  "north-wrigley": {
+    "summary": "A uniform grid of small 1940s houses (87% built in that decade) between the river and the A Line, south of I-405. It is the northern part of the larger Wrigley district, which grew along the Pacific Electric line. The Dominguez Gap Wetlands trail and the LA River bike path run along its western edge.",
+    "timeline": [
+      {
+        "year": 1902,
+        "text": "Pacific Electric Long Beach Line opens along its eastern edge."
+      },
+      {
+        "year": 1938,
+        "text": "Aerial: farmland and scattered houses."
+      },
+      {
+        "year": 1947,
+        "text": "Aerial: wartime/postwar tract housing fills the grid."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wrigley, Long Beach — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wrigley,_Long_Beach"
+      },
+      {
+        "title": "City of Long Beach — Wrigley cultural heritage survey",
+        "url": "https://www.longbeach.gov/globalassets/library/media-library/documents/lb-history-and-special-collections/cultural-heritage-surveys/long-beach-cultural-heritage-survey-wrigley_full_ocr"
+      }
+    ]
+  },
+  "memorial-heights": {
+    "summary": "A wedge between the A Line and I-405 near Long Beach Memorial Medical Center. It is younger and denser than its neighbors: most buildings date from the 1950s–70s, with many small apartment buildings mixed in with houses.",
+    "timeline": [
+      {
+        "year": 1963,
+        "text": "I-405 forms its northern edge."
+      },
+      {
+        "year": 1990,
+        "text": "Metro Blue Line (Wardlow station) opens next door."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Assessor year-built data, analysis on this site",
+        "url": "https://portal.assessor.lacounty.gov/"
+      }
+    ]
+  },
+  "upper-westside": {
+    "summary": "The northern part of West Long Beach, west of the river between the 405 and Willow St. The Westside began as ranchland and became a working-class district tied to the port, the Navy and the Wilmington refineries. In WWII Navy housing on Santa Fe Avenue was segregated, with separate projects for white and Black families. After the war, Japanese-American, Filipino, Black and later Latino families settled here. About 69% of today's houses date from the 1940s. Silverado Park on Santa Fe Ave is the neighborhood's center.",
+    "timeline": [
+      {
+        "year": 1943,
+        "text": "Long Beach Naval Shipyard opens; wartime housing boom on the Westside."
+      },
+      {
+        "year": 1947,
+        "text": "Aerial: new tract housing west of the river."
+      },
+      {
+        "year": 1952,
+        "text": "I-710 opens along the river, forming its eastern edge."
+      }
+    ],
+    "sources": [
+      {
+        "title": "West Long Beach — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/West_Long_Beach"
+      },
+      {
+        "title": "Westside Long Beach: history, heart and heritage",
+        "url": "https://westsidelongbeachneighborhood.org/westside-long-beach-a-journey-through-history-heart-and-heritage/"
+      },
+      {
+        "title": "City of Long Beach — Westside Promise",
+        "url": "https://longbeach.gov/globalassets/lbcd/media-library/documents/housing--neighborhood-services/westside-promise-wsp/westside-promise-booklet_digital"
+      }
+    ]
+  },
+  "arlington": {
+    "summary": "The far northwest corner of Long Beach, wedged between the rail yards to the west and Santa Fe Ave. It has an unusual mix: small houses, large mobile-home parks (about 200 units), and public facilities. Building spread over several decades (median year 1956), with infill in the 1970s and 2010s. Silverado Park, a postwar development at Wardlow and Delta, gave its name to the nearby park.",
+    "timeline": [
+      {
+        "year": 1938,
+        "text": "Aerial: farm fields and sparse houses on newly laid-out lots."
+      },
+      {
+        "year": 1947,
+        "text": "Aerial: postwar tract houses fill the blocks."
+      },
+      {
+        "year": 1956,
+        "text": "Aerial: postwar subdivisions and trailer parks."
+      },
+      {
+        "year": 1986,
+        "text": "ICTF rail yard opens to the southwest."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Silverado Park — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Silverado_Park"
+      },
+      {
+        "title": "Homes.com — About Arlington",
+        "url": "https://www.homes.com/local-guide/long-beach-ca/arlington-neighborhood/"
+      }
+    ]
+  },
+  "la-river-and-dominguez-gap-wetlands": {
+    "summary": "The focus of the study: the LA River corridor and the strip of County and industrial land west of it, including the Dominguez Gap Wetlands. Until the mid-1950s this was a wide, braided sandy riverbed between earthen levees (see the 1938 and 1947 photos). In the mid-1950s the Corps of Engineers built the channel and the County built basins along both banks. These served as groundwater spreading grounds from 1957 and became the Dominguez Gap Wetlands in 2008. On the west bank the I-710 (1952) and later the I-405/I-710 interchange (1963) fill the land beside the river. County offices (DPSS) and light industry occupy the rest.",
+    "timeline": [
+      {
+        "year": 1938,
+        "text": "March flood; aerial (Dec) shows the natural bed between levees."
+      },
+      {
+        "year": 1952,
+        "text": "Long Beach Freeway built on the west bank."
+      },
+      {
+        "year": 1956,
+        "text": "Aerial: channel construction under way."
+      },
+      {
+        "year": 1957,
+        "text": "Basins begin service as spreading grounds."
+      },
+      {
+        "year": 1963,
+        "text": "I-405/I-710 interchange completed beside the basins."
+      },
+      {
+        "year": 2008,
+        "text": "Dominguez Gap Wetlands open (8 May)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Public Works — Dominguez Gap Wetlands",
+        "url": "https://pw.lacounty.gov/core-service-areas/water-resources/los-angeles-county-flood-control-district/dominguez-gap-wetlands/"
+      },
+      {
+        "title": "PBS SoCal Departures — Dominguez Gap field guide",
+        "url": "https://pbssocal.org/departures-field-guides/dominguez-gap"
+      },
+      {
+        "title": "LA County Public Works — History of the LA River",
+        "url": "https://ladpw.org/wmd/watershed/LA/History.cfm"
+      }
+    ]
+  },
+  "lincoln-village": {
+    "summary": "A residential neighborhood in Carson, east of the Alameda rail corridor, whose streets are named after presidents (Adams, Jefferson, Madison, Monroe, Van Buren and so on). The tract dates to the 1920s: the 1928 and 1938 photos show the street grid laid out with houses scattered across it. It filled in during the 1940s (58% of today's houses were built that decade). Like the rest of Carson, it was unincorporated county territory until Carson became a city in 1968. Today about two-thirds of residents are Latino (2020 Census).",
+    "timeline": [
+      {
+        "year": 1924,
+        "text": "Tract origins (per local real-estate histories)."
+      },
+      {
+        "year": 1928,
+        "text": "Aerial: street grid laid out, sparsely built."
+      },
+      {
+        "year": 1947,
+        "text": "Aerial: blocks largely filled with small houses."
+      },
+      {
+        "year": 1963,
+        "text": "I-405 forms its southern edge."
+      },
+      {
+        "year": 1968,
+        "text": "City of Carson incorporates."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Neighborhoods.com — Lincoln Village, Carson",
+        "url": "https://www.neighborhoods.com/lincoln-village-carson-ca"
+      },
+      {
+        "title": "Carson, California — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Carson,_CA"
+      },
+      {
+        "title": "LA County Library — Carson local history",
+        "url": "https://lacountylibrary.org/carson-local-history/"
+      }
+    ]
+  },
+  "cota": {
+    "summary": "The industrial district at the north end of the Carson side, between the Alameda corridor and the river, along Del Amo Blvd. The aerial photos show it as open farm fields as late as 1965. Today's warehouses and light-industrial buildings went up almost entirely in the late 1960s and 1970s (median Assessor year built 1977), part of the logistics belt that grew around the ports and the Alameda corridor. The name follows the place label on Google Maps; it is not an official neighborhood.",
+    "timeline": [
+      {
+        "year": 1938,
+        "text": "Aerial: farm fields."
+      },
+      {
+        "year": 1965,
+        "text": "Aerial: still farm fields along Alameda St."
+      },
+      {
+        "year": 1976,
+        "text": "Aerial: largely built out with warehouses."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Assessor year-built data, analysis on this site",
+        "url": "https://portal.assessor.lacounty.gov/"
+      }
+    ]
+  },
+  "dominguez-industrial-district": {
+    "summary": "Carson's industrial belt between the Dominguez Channel and the Alameda corridor, on old Rancho San Pedro land that the Dominguez family held from 1784. It lies close to the Dominguez oil field (1923) and the Shell refinery (1928). The oldest buildings date from the 1920s, but most are 1960s–80s factories and warehouses. Tank farms line its western edge.",
+    "timeline": [
+      {
+        "year": 1784,
+        "text": "Rancho San Pedro granted to Juan José Domínguez."
+      },
+      {
+        "year": 1869,
+        "text": "LA & San Pedro Railroad crosses the rancho."
+      },
+      {
+        "year": 1923,
+        "text": "Dominguez oil field discovered nearby."
+      },
+      {
+        "year": 1928,
+        "text": "Shell's Carson refinery built just to the west."
+      },
+      {
+        "year": 1968,
+        "text": "City of Carson incorporates."
+      },
+      {
+        "year": 2002,
+        "text": "Alameda Corridor opens along its eastern edge."
+      }
+    ],
+    "sources": [
+      {
+        "title": "City of Carson — Our Spanish rancho heritage",
+        "url": "https://ci.carson.ca.us/aboutcarson/spanishrancho.aspx"
+      },
+      {
+        "title": "Rancho San Pedro — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rancho_San_Pedro"
+      },
+      {
+        "title": "Dominguez Oil Field — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dominguez_Oil_Field"
+      }
+    ]
+  },
+  "dominguez-channel-rail-yards": {
+    "summary": "Land south of I-405 and west of Long Beach, in Carson and a narrow strip of the City of Los Angeles. That strip is the \"shoestring\" LA annexed in 1906 to reach the harbor. Rail yards (UP Dolores Yard, the ICTF to the south), the Dominguez Channel, tank farms and SCE's Hinson Substation make it one of the region's most intense freight and energy landscapes. The aerials show rows of wartime housing beside the yards in 1947–1976 that are gone today.",
+    "timeline": [
+      {
+        "year": 1906,
+        "text": "LA's shoestring annexation to the harbor runs through here."
+      },
+      {
+        "year": 1947,
+        "text": "Aerial: rows of wartime housing beside the rail line."
+      },
+      {
+        "year": 1965,
+        "text": "Aerial: Hinson Substation under construction."
+      },
+      {
+        "year": 1986,
+        "text": "ICTF container yard opens to the southwest."
+      }
+    ],
+    "sources": [
+      {
+        "title": "TRB — The Alameda Corridor",
+        "url": "https://onlinepubs.trb.org/Onlinepubs/trcircular/391/391-005.pdf"
+      },
+      {
+        "title": "CARB — UP ICTF/Dolores health risk assessment",
+        "url": "https://ww2.arb.ca.gov/sites/default/files/classic/railyard/hra/up_ictf_hra.pdf"
+      }
+    ]
+  }
+}

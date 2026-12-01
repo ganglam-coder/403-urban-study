@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>LA Urban Study</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app/style.css?v=3">
+</head>
+<body>
+  <aside id="sidebar">
+    <header class="brand">
+      <div class="eyebrow">LA Urban Study</div>
+      <h1 id="area-title">…</h1>
+      <p id="area-subtitle" class="muted"></p>
+      <label class="area-picker">Study area
+        <select id="area-select"></select>
+      </label>
+    </header>
+
+    <nav id="themes" class="themes" role="tablist"></nav>
+
+    <section id="theme-panel" class="panel"></section>
+
+    <footer class="sources muted">
+      <details>
+        <summary>Data sources &amp; method</summary>
+        <div id="sources-list"></div>
+      </details>
+    </footer>
+  </aside>
+
+  <main id="stage">
+    <div id="maps">
+      <div id="map-a" class="map"></div>
+      <div id="map-b" class="map hidden"></div>
+      <div id="swipe-handle" class="hidden" aria-label="Drag to compare"><span></span></div>
+      <div id="pane-label-a" class="pane-label hidden"></div>
+      <div id="pane-label-b" class="pane-label hidden"></div>
+    </div>
+
+    <div id="view-toggles" class="toolbar">
+      <button data-view="map" class="active" title="Thematic map">Map</button>
+      <button data-view="satellite" title="Historical aerial / satellite photographs">Satellite</button>
+      <button data-view="figure" title="Figure-ground drawing">Figure-ground</button>
+      <span class="sep"></span>
+      <button data-compare="single" class="active" title="One view">Single</button>
+      <button data-compare="side" title="Satellite and figure-ground side by side">Side by side</button>
+      <button data-compare="swipe" title="Swipe between satellite and figure-ground">Swipe</button>
+    </div>
+
+    <div id="timebar" class="timebar hidden">
+      <div class="timebar-head">
+        <strong id="time-label">—</strong>
+        <span id="time-source" class="muted"></span>
+      </div>
+      <div class="ruler">
+        <input type="range" id="time-slider" min="0" max="0" step="1" value="0" aria-label="Year">
+        <div id="ruler-ticks" class="ruler-ticks"></div>
+      </div>
+      <div id="fg-options" class="fg-options">
+        <label><input type="checkbox" id="fg-lots" checked> Lots</label>
+        <label><input type="checkbox" id="fg-infra" checked> Infrastructure</label>
+        <label><input type="checkbox" id="fg-recon" checked> Reconstructed (demolished) buildings</label>
+        <label>confidence <select id="fg-conf"><option value="0.3">all (≥0.3)</option><option value="0.45" selected>medium (≥0.45)</option><option value="0.6">high only (≥0.6)</option></select></label>
+        <label><input type="checkbox" id="fg-outline"> Study-area outline</label>
+      </div>
+    </div>
+
+    <div id="legend" class="legend"></div>
+    <aside id="info" class="info hidden">
+      <button class="close" aria-label="Close">×</button>
+      <div id="info-body"></div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app/app.js?v=9"></script>
+</body>
+</html>

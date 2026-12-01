@@ -1,0 +1,505 @@
+{
+  "id": "dominguez-gap",
+  "title": "Dominguez Gap",
+  "subtitle": "Urban study — Dominguez Gap Wetlands and surroundings, Long Beach / Carson / Rancho Dominguez",
+  "context_buffer_m": 1200,
+  "sources": {
+    "buildings": {
+      "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines_(2020)/FeatureServer/0",
+      "fields": "BLD_ID,HEIGHT,AREA,CODE",
+      "clip": "boundary"
+    },
+    "parcels": {
+      "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0",
+      "fields": "AIN,SitusFullAddress,UseCode,UseType,UseDescription,YearBuilt1,EffectiveYear1,Units1,SQFTmain1",
+      "clip": "boundary"
+    },
+    "zoning": {
+      "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Zoning_poly_LA/MapServer/0",
+      "fields": "CITY,ZN24_CITY,ZN24_SCAG,YEAR_ZN",
+      "clip": "boundary"
+    },
+    "jurisdictions": {
+      "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/admin_dist_SDE_DIST_DRP_CITY_COMM_BDY/FeatureServer/0",
+      "fields": "CITY_COMM_NAME,JURISDICTION,TYPE",
+      "clip": "context"
+    },
+    "neighborhoods_longbeach": {
+      "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Neighborhoods/FeatureServer/0",
+      "fields": "NEIGHBOR_NAME",
+      "clip": "none"
+    },
+    "census2020_blocks": {
+      "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_Redistricting_Blocks/FeatureServer/0",
+      "fields": "GEOID,P0010001,P0020002,P0020005,P0020006,P0020007,P0020008,P0020009,P0020010,P0020011",
+      "clip": "context"
+    },
+    "census2020_tracts": {
+      "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_Redistricting_Tracts/FeatureServer/0",
+      "fields": "GEOID,P0010001,P0020002,P0020005,P0020006,P0020007,P0020008,P0020009,P0020010,P0020011",
+      "clip": "context"
+    },
+    "calenviroscreen": {
+      "url": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CalEnviroScreen_4_0_Results_/FeatureServer/0",
+      "fields": "tract,CIscoreP,PollutionP,dieselP,trafficP,pmP,asthmaP,cleanupsP,hazP",
+      "clip": "boundary"
+    }
+  },
+  "census": {
+    "state": "06",
+    "county": "037"
+  },
+  "imagery_margin_m": 700,
+  "imagery_reference": {
+    "esri": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    "lac2006": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer/tile/{z}/{y}/{x}"
+  },
+  "timeline": [
+    {
+      "decade": 1926,
+      "year": 1928,
+      "date": "1928-01",
+      "source": "Fairchild Aerial Surveys flight C-300, UCSB Library",
+      "type": "frames",
+      "flight": "C_300",
+      "frames": [
+        "M-124",
+        "M-125",
+        "M-141",
+        "M-142",
+        "M-155",
+        "M-156",
+        "M-140",
+        "M-154",
+        "M-143",
+        "M-157"
+      ],
+      "ref": [
+        "1938",
+        "1947",
+        "lac2006"
+      ],
+      "autocrop": true
+    },
+    {
+      "decade": 1936,
+      "year": 1938,
+      "date": "1938-12",
+      "source": "Fairchild Aerial Surveys flights C-5526 (Dec 1938) and C-5034 (Mar 1938, west edge), UCSB Library",
+      "type": "frames",
+      "flight": "C_5526",
+      "frames": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "C_5034:15",
+        "C_5034:16",
+        "C_5034:25"
+      ],
+      "ref": [
+        "1947",
+        "1956",
+        "lac2006"
+      ],
+      "autocrop": true
+    },
+    {
+      "decade": 1946,
+      "year": 1947,
+      "date": "1947-05",
+      "source": "Fairchild Aerial Surveys flight C-11351, UCSB Library",
+      "type": "frames",
+      "flight": "C_11351",
+      "frames": [
+        "7-69",
+        "7-88",
+        "7-68",
+        "7-89"
+      ],
+      "ref": [
+        "1956",
+        "1965",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1956,
+      "year": 1956,
+      "date": "1956-07",
+      "source": "Fairchild Aerial Surveys flight C-22555, UCSB Library",
+      "type": "frames",
+      "flight": "C_22555",
+      "frames": [
+        "25-31",
+        "25-32",
+        "25-33",
+        "25-34",
+        "26-31",
+        "26-32",
+        "26-33",
+        "26-34"
+      ],
+      "ref": [
+        "1965",
+        "1976",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1966,
+      "year": 1965,
+      "date": "1965",
+      "source": "Pacific Air Industries flight LA Basin 65, UCSB Library",
+      "type": "frames",
+      "flight": "PAI_LA_Basin_65",
+      "frames": [
+        "1933-01-30",
+        "1933-01-31"
+      ],
+      "ref": [
+        "1976",
+        "1986",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1976,
+      "year": 1976,
+      "date": "1976-02",
+      "source": "Teledyne Geotronics flight TG-7600, UCSB Library",
+      "type": "frames",
+      "flight": "TG_7600",
+      "frames": [
+        "4-9",
+        "4-10",
+        "4-11"
+      ],
+      "ref": [
+        "1986",
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1986,
+      "year": 1986,
+      "date": "1986-03",
+      "source": "American Aerial Mapping flights AMI-LA-86 (east) and AMI-LA-83 (west, 1983), UCSB Library",
+      "type": "frames",
+      "flight": "AMI_LA_86",
+      "frames": [
+        "12159",
+        "AMI_LA_83:11621",
+        "AMI_LA_83:11622",
+        "AMI_LA_83:11623"
+      ],
+      "ref": [
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1996,
+      "year": 1994,
+      "date": "1994-06",
+      "source": "USGS National Aerial Photography Program (NAPP), UCSB Library",
+      "type": "frames",
+      "flight": "NAPP_2C",
+      "frames": [
+        "6858-71",
+        "6858-72"
+      ],
+      "ref": [
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 2006,
+      "year": 2006,
+      "date": "2006",
+      "source": "LA County LARIAC1 aerial orthophotography (2006)",
+      "type": "tiles",
+      "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 20
+    },
+    {
+      "decade": 2016,
+      "year": 2016,
+      "date": "2016-07",
+      "source": "Maxar WorldView-2 satellite image (9 Jul 2016) via Esri World Imagery Wayback, release 2018-01-08",
+      "type": "tiles",
+      "maxzoom": 19,
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13161/{z}/{y}/{x}"
+    },
+    {
+      "decade": 2026,
+      "year": 2026,
+      "date": "current",
+      "source": "Esri World Imagery, current release (Maxar / local orthophotos)",
+      "type": "tiles",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 19
+    }
+  ],
+  "neighborhoods": {
+    "official": [
+      {
+        "layer": "neighborhoods_longbeach",
+        "name_field": "NEIGHBOR_NAME",
+        "jurisdiction": "City of Long Beach",
+        "source": "City of Long Beach neighborhood boundaries"
+      }
+    ],
+    "rename": {
+      "Unassigned (LA River)": "LA River & Dominguez Gap Wetlands"
+    },
+    "min_area_km2": 0.08,
+    "custom": [
+      {
+        "name": "Dominguez Industrial District",
+        "jurisdictions": [
+          "CARSON",
+          "LOS ANGELES"
+        ],
+        "jurisdiction_label": "City of Carson",
+        "source": "Custom: Carson west of the Alameda corridor, north of I-405",
+        "cuts": [
+          {
+            "line": [
+              [
+                -118.2305,
+                33.819
+              ],
+              [
+                -118.22828,
+                33.82554
+              ],
+              [
+                -118.22579,
+                33.83203
+              ],
+              [
+                -118.22031,
+                33.84665
+              ]
+            ],
+            "keep": "left"
+          },
+          {
+            "line": [
+              [
+                -118.244169,
+                33.825546
+              ],
+              [
+                -118.242013,
+                33.825546
+              ],
+              [
+                -118.235186,
+                33.825725
+              ],
+              [
+                -118.227999,
+                33.825814
+              ],
+              [
+                -118.220813,
+                33.825844
+              ],
+              [
+                -118.215782,
+                33.825725
+              ],
+              [
+                -118.210033,
+                33.82662
+              ],
+              [
+                -118.204643,
+                33.826501
+              ]
+            ],
+            "keep": "left"
+          }
+        ]
+      },
+      {
+        "name": "Cota",
+        "jurisdictions": [
+          "CARSON",
+          "LOS ANGELES"
+        ],
+        "jurisdiction_label": "City of Carson",
+        "source": "Custom: Carson east of the Alameda corridor, north of Dominguez St (place name as labelled on Google Maps)",
+        "cuts": [
+          {
+            "line": [
+              [
+                -118.2305,
+                33.819
+              ],
+              [
+                -118.22828,
+                33.82554
+              ],
+              [
+                -118.22579,
+                33.83203
+              ],
+              [
+                -118.22031,
+                33.84665
+              ]
+            ],
+            "keep": "right"
+          },
+          {
+            "line": [
+              [
+                -118.24,
+                33.8392
+              ],
+              [
+                -118.19,
+                33.8392
+              ]
+            ],
+            "keep": "left"
+          }
+        ]
+      },
+      {
+        "name": "Lincoln Village",
+        "jurisdictions": [
+          "CARSON",
+          "LOS ANGELES"
+        ],
+        "jurisdiction_label": "City of Carson",
+        "source": "Custom: Carson east of the Alameda corridor between I-405 and Dominguez St (presidential street grid)",
+        "cuts": [
+          {
+            "line": [
+              [
+                -118.2305,
+                33.819
+              ],
+              [
+                -118.22828,
+                33.82554
+              ],
+              [
+                -118.22579,
+                33.83203
+              ],
+              [
+                -118.22031,
+                33.84665
+              ]
+            ],
+            "keep": "right"
+          },
+          {
+            "line": [
+              [
+                -118.24,
+                33.8392
+              ],
+              [
+                -118.19,
+                33.8392
+              ]
+            ],
+            "keep": "right"
+          },
+          {
+            "line": [
+              [
+                -118.244169,
+                33.825546
+              ],
+              [
+                -118.242013,
+                33.825546
+              ],
+              [
+                -118.235186,
+                33.825725
+              ],
+              [
+                -118.227999,
+                33.825814
+              ],
+              [
+                -118.220813,
+                33.825844
+              ],
+              [
+                -118.215782,
+                33.825725
+              ],
+              [
+                -118.210033,
+                33.82662
+              ],
+              [
+                -118.204643,
+                33.826501
+              ]
+            ],
+            "keep": "left"
+          }
+        ]
+      },
+      {
+        "name": "Dominguez Channel Rail Yards",
+        "jurisdictions": [
+          "CARSON",
+          "LOS ANGELES"
+        ],
+        "jurisdiction_label": "City of Carson / City of Los Angeles",
+        "source": "Custom: land south of I-405 west of Long Beach (rail yards, tank farms, Dominguez Channel)",
+        "cuts": [
+          {
+            "line": [
+              [
+                -118.244169,
+                33.825546
+              ],
+              [
+                -118.242013,
+                33.825546
+              ],
+              [
+                -118.235186,
+                33.825725
+              ],
+              [
+                -118.227999,
+                33.825814
+              ],
+              [
+                -118.220813,
+                33.825844
+              ],
+              [
+                -118.215782,
+                33.825725
+              ],
+              [
+                -118.210033,
+                33.82662
+              ],
+              [
+                -118.204643,
+                33.826501
+              ]
+            ],
+            "keep": "right"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,723 @@
+[
+  {
+    "id": "lasp-railroad",
+    "name": "Los Angeles & San Pedro Railroad (today UP San Pedro Subdivision)",
+    "short": "LA & San Pedro RR",
+    "category": "Rail",
+    "kind": "rail",
+    "year": 1869,
+    "confidence": "high",
+    "w": 2.5,
+    "select": [
+      {
+        "layer": "rail",
+        "prop": "name",
+        "in": [
+          "UP San Pedro Subdivision",
+          "San Pedro Subdivision"
+        ]
+      }
+    ],
+    "summary": "Southern California's first railroad, promoted by Phineas Banning to carry freight between Wilmington harbor and Los Angeles. It passed Compton and \"Dominguez Station\", which served the Dominguez ranch, on its way across the rancho. Southern Pacific bought it in 1873. The alignment became SP's San Pedro Branch and is now Union Pacific's San Pedro Subdivision, running parallel to the Alameda Corridor.",
+    "timeline": [
+      {
+        "year": 1868,
+        "text": "Ground broken at Wilmington (20 Sept)."
+      },
+      {
+        "year": 1869,
+        "text": "Opened 26 Oct; regular service from 1 Nov."
+      },
+      {
+        "year": 1873,
+        "text": "Purchased by the Southern Pacific Railroad."
+      },
+      {
+        "year": 2002,
+        "text": "Through-trains consolidated onto the parallel Alameda Corridor."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Los Angeles & San Pedro Railroad — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Los_Angeles_%26_San_Pedro_Railroad"
+      },
+      {
+        "title": "PBS SoCal, Lost LA: L.A.'s first railroads",
+        "url": "https://www.pbssocal.org/shows/lost-la/photos-l-a-s-first-railroads-connected-the-region-to-the-global-economy"
+      }
+    ]
+  },
+  {
+    "id": "pe-a-line",
+    "name": "Pacific Electric Long Beach Line → Metro A Line",
+    "short": "PE Long Beach Line / Metro A Line",
+    "category": "Rail transit",
+    "kind": "rail",
+    "year": 1902,
+    "year_label": "1902 (PE) · 1990 (Metro)",
+    "confidence": "high",
+    "w": 3,
+    "select": [
+      {
+        "layer": "rail",
+        "prop": "name",
+        "in": [
+          "Metro A Line"
+        ],
+        "exclude_service": [
+          "yard",
+          "siding",
+          "crossover"
+        ]
+      }
+    ],
+    "summary": "Henry Huntington's Pacific Electric opened its Long Beach interurban in 1902 on a private right-of-way that runs diagonally through Wrigley and Los Cerritos. It was one of the region's busiest lines until the last PE trains ran in 1961. In 1990 the same right-of-way was rebuilt as the Metro Blue Line, LA's first modern light rail, renamed the A Line in 2019. Stations near the study area are Del Amo, Wardlow and Willow Street.",
+    "timeline": [
+      {
+        "year": 1902,
+        "text": "Pacific Electric Long Beach Line opens (4 July)."
+      },
+      {
+        "year": 1961,
+        "text": "Last Pacific Electric passenger service (9 April)."
+      },
+      {
+        "year": 1990,
+        "text": "Metro Blue Line opens on the old PE right-of-way (14 July)."
+      },
+      {
+        "year": 2019,
+        "text": "Renamed the A Line."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Long Beach Line (Pacific Electric) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Long_Beach_(Pacific_Electric)"
+      },
+      {
+        "title": "A Line (Los Angeles Metro) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/A_Line_(Los_Angeles_Metro)"
+      }
+    ]
+  },
+  {
+    "id": "shell-carson",
+    "name": "Shell Carson (Dominguez) refinery & products terminal",
+    "short": "Shell Carson",
+    "category": "Energy / oil",
+    "kind": "energy",
+    "year": 1928,
+    "year_label": "1924–28",
+    "confidence": "medium",
+    "select": [
+      {
+        "layer": "landuse",
+        "prop": "name",
+        "in": [
+          "Shell Oil Products"
+        ]
+      }
+    ],
+    "summary": "After the Dominguez oil field came in (1923), Shell built a refinery and chemical works on the Dominguez lands west of the study area. The City of Carson dates the major refinery to 1928. Refining has since stopped, and the site is now Shell's Carson products terminal and tank farm, which borders the study area's northwest edge.",
+    "timeline": [
+      {
+        "year": 1923,
+        "text": "Dominguez oil field discovered (Burnham Exploration / Union Oil)."
+      },
+      {
+        "year": 1928,
+        "text": "Shell builds a major refinery and chemical plant in Carson."
+      }
+    ],
+    "sources": [
+      {
+        "title": "City of Carson staff report (history of Carson industry)",
+        "url": "https://carson.legistar.com/ViewReport.ashx?M=R&N=Text&GID=349&ID=2882605&GUID=970047DA-9CB3-4E82-A914-48E894BCDD9F&Title=Legislation+Text"
+      },
+      {
+        "title": "Dominguez Oil Field — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dominguez_Oil_Field"
+      }
+    ]
+  },
+  {
+    "id": "carson-refinery",
+    "name": "Carson refinery (Richfield → ARCO → BP → Tesoro → Marathon)",
+    "short": "Carson refinery",
+    "category": "Energy / oil",
+    "kind": "energy",
+    "year": 1938,
+    "confidence": "high",
+    "select": [
+      {
+        "layer": "landuse",
+        "prop": "name",
+        "in": [
+          "Tesoro Carson Refinery",
+          "Tesoro Los Angeles Refinery",
+          "Los Angeles Refinery"
+        ]
+      }
+    ],
+    "summary": "Built by Richfield Oil in 1938 just southwest of the study area. Owners since: ARCO (1966), BP (2000), Tesoro/Andeavor (2013) and Marathon (2018), which runs it together with the Wilmington plant as the Marathon Los Angeles Refinery.",
+    "timeline": [
+      {
+        "year": 1938,
+        "text": "Richfield Oil builds the refinery."
+      },
+      {
+        "year": 1966,
+        "text": "ARCO (Atlantic Richfield) after merger."
+      },
+      {
+        "year": 2000,
+        "text": "BP."
+      },
+      {
+        "year": 2013,
+        "text": "Tesoro (later Andeavor)."
+      },
+      {
+        "year": 2018,
+        "text": "Marathon Petroleum; merged with Wilmington as the LA Refinery."
+      }
+    ],
+    "sources": [
+      {
+        "title": "California Energy Commission — California oil refinery history",
+        "url": "https://www.energy.ca.gov/data-reports/energy-almanac/californias-petroleum-market/californias-oil-refineries/california-oil"
+      }
+    ]
+  },
+  {
+    "id": "i710",
+    "name": "I-710 Long Beach Freeway",
+    "short": "I-710",
+    "category": "Freeway",
+    "kind": "road",
+    "year": 1952,
+    "year_label": "1952–c.1955",
+    "confidence": "high (1952 segment) / aerial-dated north of Wardlow",
+    "w": 5,
+    "select": [
+      {
+        "layer": "roads",
+        "prop": "ref",
+        "contains": "710",
+        "cls": [
+          "freeway"
+        ]
+      }
+    ],
+    "summary": "The first unit of the Long Beach Freeway opened on 10 December 1952 between Pacific Coast Highway and 223rd Street (Wardlow Road), along the west bank of the LA River. In the aerial photos the freeway is absent in 1947 and complete through the study area to Del Amo by 1956. It was named the Long Beach Freeway in 1954 and became Interstate 710 in 1984. As the main truck route from the ports, it is one of the most diesel-polluted corridors in the state.",
+    "timeline": [
+      {
+        "year": 1952,
+        "text": "First segment, PCH to 223rd St/Wardlow, opens (10 Dec)."
+      },
+      {
+        "year": 1954,
+        "text": "Officially named the Long Beach Freeway."
+      },
+      {
+        "year": 1956,
+        "text": "Aerial photo shows the freeway complete past Del Amo Blvd."
+      },
+      {
+        "year": 1984,
+        "text": "Renumbered Interstate 710."
+      }
+    ],
+    "sources": [
+      {
+        "title": "California Highways — Route 710",
+        "url": "https://www.cahighways.org/ROUTE710.html"
+      },
+      {
+        "title": "Interstate 710 — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Interstate_710_and_State_Route_710_(California)"
+      },
+      {
+        "title": "UCSB aerial photos C-11351 (1947) and C-22555 (1956), shown on this site",
+        "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+      }
+    ]
+  },
+  {
+    "id": "la-river",
+    "name": "Los Angeles River flood-control channel",
+    "short": "LA River channel",
+    "category": "Water / flood control",
+    "kind": "water",
+    "year": 1957,
+    "year_label": "levees 1930s · channel c.1955–58",
+    "confidence": "medium (aerial-dated)",
+    "w": 7,
+    "select": [
+      {
+        "layer": "water_lines",
+        "prop": "name",
+        "in": [
+          "Los Angeles River"
+        ]
+      }
+    ],
+    "summary": "The Army Corps of Engineers channelized the LA River between 1936 and about 1960 under the Flood Control Act of 1936, after the floods of 1934 and 1938. In this stretch the 1938 and 1947 photos still show a wide, braided sandy bed between earthen levees. The 1956 photo shows the engineered channel under construction, and by 1965 it is finished. The Dominguez Gap is the low gap between the Dominguez Hills and Signal Hill on the Newport–Inglewood uplift, where the river crosses to the sea.",
+    "timeline": [
+      {
+        "year": 1938,
+        "text": "Great flood (March); aerial shows unchannelized bed between levees."
+      },
+      {
+        "year": 1947,
+        "text": "Aerial: braided river bed, still natural bottom."
+      },
+      {
+        "year": 1956,
+        "text": "Aerial: channel under construction."
+      },
+      {
+        "year": 1958,
+        "text": "LA River / Compton Creek levee system completed (24 Jan 1958, USACE)."
+      },
+      {
+        "year": 1960,
+        "text": "51-mile engineered river completed."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Public Works — History of the Los Angeles River",
+        "url": "https://ladpw.org/wmd/watershed/LA/History.cfm"
+      },
+      {
+        "title": "USACE — LA River / Compton Creek 1 levee system report",
+        "url": "https://www.spl.usace.army.mil/Portals/17/docs/LeveeSafetyProgram/Los_Angeles_River-Compton_Creek_1_Levee_System_PI_Report_No_2_ES_M_20180.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dominguez-gap-basins",
+    "name": "Dominguez Gap spreading grounds → Dominguez Gap Wetlands",
+    "short": "Dominguez Gap basins",
+    "category": "Water / flood control",
+    "kind": "water",
+    "year": 1957,
+    "year_label": "1957 · wetlands 2008",
+    "confidence": "high",
+    "select": [
+      {
+        "layer": "green",
+        "prop": "name",
+        "in": [
+          "Dominguez Gap"
+        ]
+      },
+      {
+        "layer": "water_areas",
+        "near_river": true
+      }
+    ],
+    "summary": "Two basins along both banks of the river were built with the channel, first for flood control. From the 1957–58 season the County used them as spreading grounds to recharge groundwater. In 2008 the Flood Control District rebuilt them, for about $7 million, as the Dominguez Gap Wetlands: treatment wetlands that clean river water while recharging the aquifer, with trails and habitat. The wetlands are the focus of this study area.",
+    "timeline": [
+      {
+        "year": 1957,
+        "text": "Basin first used as spreading grounds (1957–58 season)."
+      },
+      {
+        "year": 2008,
+        "text": "Dominguez Gap Wetlands opened (8 May)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Public Works — Dominguez Gap Wetlands",
+        "url": "https://pw.lacounty.gov/core-service-areas/water-resources/los-angeles-county-flood-control-district/dominguez-gap-wetlands/"
+      },
+      {
+        "title": "LACFCD — Dominguez Gap spreading grounds fact sheet",
+        "url": "https://dpw.lacounty.gov/wrd/SpreadingGround/information/facdept.cfm?facinit=15"
+      },
+      {
+        "title": "Environmental Protection (2008): Flood district opens Dominguez Gap Wetlands",
+        "url": "https://eponline.com/articles/2008/05/14/calif-flood--district-opens-dominguez-gap-wetlands.aspx"
+      }
+    ]
+  },
+  {
+    "id": "compton-creek",
+    "name": "Compton Creek channel",
+    "short": "Compton Creek",
+    "category": "Water / flood control",
+    "kind": "water",
+    "year": 1958,
+    "confidence": "medium",
+    "w": 3,
+    "select": [
+      {
+        "layer": "water_lines",
+        "prop": "name",
+        "in": [
+          "Compton Creek"
+        ]
+      }
+    ],
+    "summary": "Compton Creek drains 42 square miles of South LA and Compton and joins the LA River at the north end of the Dominguez Gap. It runs mostly in a concrete channel. The Corps' LA River / Compton Creek levee system was completed in January 1958.",
+    "timeline": [
+      {
+        "year": 1958,
+        "text": "LA River / Compton Creek 1 levee system completed."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Compton Creek — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Compton_Creek"
+      },
+      {
+        "title": "USACE levee system report",
+        "url": "https://www.spl.usace.army.mil/Portals/17/docs/LeveeSafetyProgram/Los_Angeles_River-Compton_Creek_1_Levee_System_PI_Report_No_2_ES_M_20180.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dominguez-channel",
+    "name": "Dominguez Channel",
+    "short": "Dominguez Channel",
+    "category": "Water / flood control",
+    "kind": "water",
+    "year": 1935,
+    "year_label": "1920s–30s (aerial-checked)",
+    "confidence": "low–medium",
+    "w": 4,
+    "select": [
+      {
+        "layer": "water_lines",
+        "prop": "name",
+        "in": [
+          "Dominguez Channel"
+        ]
+      },
+      {
+        "layer": "water_areas",
+        "prop": "name",
+        "in": [
+          "Dominguez Channel"
+        ]
+      }
+    ],
+    "summary": "The Dominguez Channel replaced the Dominguez Slough, a marshy drainage that ran from Hawthorne to the harbor. It carries South Bay stormwater 15.7 miles to the Port of Los Angeles. Sources disagree on when it was built: the County says the mid-1900s, other accounts the 1920s. Compare the 1928 and 1938 photos on this site.",
+    "timeline": [
+      {
+        "year": 1928,
+        "text": "Compare the 1928 aerial: slough vs. dug channel."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Public Works — Dominguez Watershed history",
+        "url": "https://dpw.lacounty.gov/wmd/watershed/dc/history.cfm"
+      },
+      {
+        "title": "Dominguez Channel — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dominguez_Channel"
+      }
+    ]
+  },
+  {
+    "id": "hinson-substation",
+    "name": "SCE Hinson Substation (220/66 kV)",
+    "short": "Hinson Substation",
+    "category": "Energy / power",
+    "kind": "energy",
+    "year": 1962,
+    "year_label": "c.1957–65 (aerial-dated)",
+    "confidence": "medium (aerial-dated)",
+    "select": [
+      {
+        "layer": "power",
+        "prop": "name",
+        "in": [
+          "Hinson Substation"
+        ]
+      }
+    ],
+    "summary": "Southern California Edison's bulk substation, where 220 kV transmission lines step down to the 66 kV network serving Long Beach and Carson. The site is open land in the 1947 and 1956 aerials, under construction in the 1965 photo, and fully built by 1976. Today an SCE battery storage plant sits next to it.",
+    "timeline": [
+      {
+        "year": 1956,
+        "text": "Aerial: open field."
+      },
+      {
+        "year": 1965,
+        "text": "Aerial: substation yard under construction."
+      },
+      {
+        "year": 1976,
+        "text": "Aerial: fully equipped."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UCSB aerial photos C-22555 (1956), PAI LA Basin (1965), TG-7600 (1976), shown on this site",
+        "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+      }
+    ]
+  },
+  {
+    "id": "i405",
+    "name": "I-405 San Diego Freeway",
+    "short": "I-405",
+    "category": "Freeway",
+    "kind": "road",
+    "year": 1963,
+    "year_label": "built c.1960–63",
+    "confidence": "medium-high",
+    "w": 5,
+    "select": [
+      {
+        "layer": "roads",
+        "prop": "ref",
+        "contains": "405",
+        "cls": [
+          "freeway"
+        ]
+      }
+    ],
+    "summary": "The San Diego Freeway was built across North Long Beach and Carson in the early 1960s, cutting through existing neighborhoods. The Encinas ranch house in Wrigley Heights, for example, was demolished in 1960 for its construction. The section reaching southeast past the Long Beach Freeway was open to traffic by 1963. The huge I-405/I-710 interchange beside the Dominguez Gap still splits Wrigley Heights from Los Cerritos and Lincoln Village from Arlington.",
+    "timeline": [
+      {
+        "year": 1960,
+        "text": "Right-of-way clearance under way (e.g. Encinas ranch house in Wrigley Heights removed)."
+      },
+      {
+        "year": 1963,
+        "text": "Open to traffic southeast past the Long Beach Freeway."
+      },
+      {
+        "year": 1964,
+        "text": "Route renumbered as I-405 in the state highway renumbering."
+      }
+    ],
+    "sources": [
+      {
+        "title": "California Highways & Public Works, Nov–Dec 1964 (Metro library)",
+        "url": "https://libraryarchives.metro.net/DPGTL/Californiahighways/chpw_1964_novdec.pdf"
+      },
+      {
+        "title": "California Highways — Route 405",
+        "url": "https://www.cahighways.org/ROUTE405.html"
+      },
+      {
+        "title": "Homes.com — About Wrigley Heights (Encinas ranch)",
+        "url": "https://www.homes.com/local-guide/long-beach-ca/wrigley-heights-neighborhood/"
+      }
+    ]
+  },
+  {
+    "id": "ictf",
+    "name": "Intermodal Container Transfer Facility (ICTF)",
+    "short": "ICTF",
+    "category": "Rail / port logistics",
+    "kind": "rail",
+    "year": 1986,
+    "confidence": "high",
+    "select": [
+      {
+        "layer": "landuse",
+        "prop": "name",
+        "in": [
+          "Intermodal Container Transfer Facility (ICTF)"
+        ]
+      }
+    ],
+    "summary": "A ship-to-rail container yard built jointly by the Ports of Los Angeles and Long Beach on port-owned land and opened in 1986. Southern Pacific ran it, and Union Pacific does today. It began at 148 acres and has since been expanded to 233.",
+    "timeline": [
+      {
+        "year": 1986,
+        "text": "Opens; operated by Southern Pacific (today Union Pacific)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "TRB Circular 391 — The Alameda Corridor",
+        "url": "https://onlinepubs.trb.org/Onlinepubs/trcircular/391/391-005.pdf"
+      },
+      {
+        "title": "ICTF Joint Powers Authority",
+        "url": "http://ictf-jpa.org/about.php"
+      }
+    ]
+  },
+  {
+    "id": "watson-cogen",
+    "name": "Watson Cogeneration power plant",
+    "short": "Watson Cogen",
+    "category": "Energy / power",
+    "kind": "energy",
+    "year": 1988,
+    "confidence": "high",
+    "select": [
+      {
+        "layer": "power",
+        "prop": "name",
+        "in": [
+          "Watson Cogeneration"
+        ]
+      }
+    ],
+    "summary": "A gas-fired cogeneration plant inside the Carson refinery, just west of the study area. It produces electricity for the grid and steam for refining. It first ran in December 1987, entered commercial operation in 1988, and is the largest power plant near the Dominguez Gap.",
+    "timeline": [
+      {
+        "year": 1988,
+        "text": "Commercial operation."
+      }
+    ],
+    "sources": [
+      {
+        "title": "California Energy Commission — Watson Cogeneration",
+        "url": "https://www.energy.ca.gov/powerplant/combined-cycle/watson-cogeneration-project"
+      }
+    ]
+  },
+  {
+    "id": "alameda-corridor",
+    "name": "Alameda Corridor freight rail",
+    "short": "Alameda Corridor",
+    "category": "Rail / port logistics",
+    "kind": "rail",
+    "year": 2002,
+    "confidence": "high",
+    "w": 3,
+    "select": [
+      {
+        "layer": "rail",
+        "prop": "name",
+        "in": [
+          "Alameda Corridor",
+          "Alameda Corridor Subdivision"
+        ]
+      }
+    ],
+    "summary": "A 20-mile grade-separated freight line linking the San Pedro Bay ports to the rail yards near downtown LA, built on the old Southern Pacific San Pedro Branch (the 1869 alignment). It opened in April 2002. The famous 10-mile trench is north of here; through Carson the corridor runs at grade beside Alameda Street.",
+    "timeline": [
+      {
+        "year": 1997,
+        "text": "Construction begins (April)."
+      },
+      {
+        "year": 2002,
+        "text": "Operations begin (April)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Geography of Transport Systems — Alameda Corridor",
+        "url": "https://transportgeography.org/contents/chapter5/rail-transportation-pipelines/alameda-corridor/"
+      },
+      {
+        "title": "ACTA — Alameda Corridor",
+        "url": "https://www.acta.org/about/projects/completed-projects/alameda-corridor-south/"
+      }
+    ]
+  },
+  {
+    "id": "lgb-airport",
+    "name": "Long Beach Airport (Daugherty Field) — 3 km east",
+    "short": "Long Beach Airport",
+    "category": "Airport (context)",
+    "kind": "airport",
+    "year": 1923,
+    "year_label": "1923–24",
+    "confidence": "high",
+    "point": [
+      -118.1516,
+      33.8177
+    ],
+    "summary": "Southern California's first municipal airport. It grew from Earl Daugherty's 1919 flying field at Bixby Road and Long Beach Blvd, at the corner of California Heights. The City broke ground on the present site on 26 Nov 1923 and dedicated it on 20 Dec 1924. The Douglas plant (WWII) brought aircraft manufacturing and thousands of jobs to North Long Beach.",
+    "timeline": [
+      {
+        "year": 1919,
+        "text": "Daugherty's Chateau Thierry flying field opens at Bixby Rd & Long Beach Blvd."
+      },
+      {
+        "year": 1923,
+        "text": "City buys ~150 acres and breaks ground (26 Nov)."
+      },
+      {
+        "year": 1924,
+        "text": "Airport dedicated (20 Dec)."
+      },
+      {
+        "year": 1929,
+        "text": "Named Daugherty Field."
+      }
+    ],
+    "sources": [
+      {
+        "title": "City of Long Beach — Airport history",
+        "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+      }
+    ]
+  },
+  {
+    "id": "compton-airport",
+    "name": "Compton/Woodley Airport — 5 km north",
+    "short": "Compton Airport",
+    "category": "Airport (context)",
+    "kind": "airport",
+    "year": 1924,
+    "confidence": "high",
+    "point": [
+      -118.2442,
+      33.8903
+    ],
+    "summary": "A general-aviation airfield founded in 1924 after Col. C. S. Smith landed in a school-board field near Compton. Earl Woodley ran it from 1936. In WWII it was a military truck depot, and today it belongs to LA County.",
+    "timeline": [
+      {
+        "year": 1924,
+        "text": "Airfield founded."
+      },
+      {
+        "year": 1936,
+        "text": "Earl Woodley takes over the lease."
+      }
+    ],
+    "sources": [
+      {
+        "title": "LA County Public Works — Compton/Woodley Airport history",
+        "url": "https://dpw.lacounty.gov/airports/ComptonWoodleyHistory.aspx"
+      }
+    ]
+  },
+  {
+    "id": "la-river-natural",
+    "name": "Los Angeles River — natural braided bed (before channelization)",
+    "short": "LA River (natural bed)",
+    "category": "Water (historic)",
+    "kind": "water",
+    "year": 1800,
+    "end": 1957,
+    "year_label": "before 1957",
+    "confidence": "approximate (aerial-based width)",
+    "buffer_m": 100,
+    "select": [
+      {
+        "layer": "water_lines",
+        "prop": "name",
+        "in": [
+          "Los Angeles River"
+        ]
+      }
+    ],
+    "summary": "Before the Corps of Engineers built the channel, the river crossed the Dominguez Gap as a sandy, braided bed about 200 m wide between earthen levees, and it shifted course in big floods. It is drawn here as a 200 m band along today's channel, an approximation checked against the 1938 and 1947 photos.",
+    "sources": [
+      {
+        "title": "LA County Public Works — History of the LA River",
+        "url": "https://ladpw.org/wmd/watershed/LA/History.cfm"
+      }
+    ]
+  }
+]
