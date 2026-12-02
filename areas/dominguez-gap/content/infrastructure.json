@@ -51,7 +51,7 @@
   {
     "id": "pe-a-line",
     "name": "Pacific Electric Long Beach Line → Metro A Line",
-    "short": "PE Long Beach Line / Metro A Line",
+    "short": "PE Long Beach Line",
     "category": "Rail transit",
     "kind": "rail",
     "year": 1902,
@@ -100,6 +100,10 @@
         "title": "A Line (Los Angeles Metro) — Wikipedia",
         "url": "https://en.wikipedia.org/wiki/A_Line_(Los_Angeles_Metro)"
       }
+    ],
+    "renamed": [
+      1990,
+      "Metro A Line"
     ]
   },
   {
@@ -718,6 +722,7 @@
         "title": "LA County Public Works — History of the LA River",
         "url": "https://ladpw.org/wmd/watershed/LA/History.cfm"
       }
-    ]
+    ],
+    "natural": 1
   }
 ]

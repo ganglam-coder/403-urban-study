@@ -1,0 +1,1185 @@
+[
+ {
+  "id": "la-terminal-rr",
+  "name": "Los Angeles Terminal Railway (later Salt Lake Route / Union Pacific, Lakewood Industrial Lead)",
+  "short": "LA Terminal Railway",
+  "category": "Freight rail",
+  "kind": "rail",
+  "year": 1891,
+  "year_label": "1891 · south end abandoned c. 2002–03",
+  "confidence": "medium",
+  "w": 3,
+  "half_m": 12,
+  "select": [
+   {
+    "layer": "rail",
+    "prop": "name",
+    "in": [
+     "Lakewood Industrial Lead"
+    ]
+   },
+   {
+    "layer": "rail",
+    "prop": "kind",
+    "in": [
+     "former"
+    ]
+   }
+  ],
+  "summary": "The oldest infrastructure in the area. The Los Angeles Terminal Railway reached East San Pedro in November 1891, and its line to Long Beach ran north–south just east of Cherry Avenue. It became part of the Salt Lake Route (1901) and then Union Pacific. In the early 1930s Union Pacific opened a bypass around Long Beach, and this stretch was left as an industrial branch, with a spur to the Douglas plant. The line is clear on the 1928 and 1947 photos; the south end has since been removed. The route is inferred from the railroad histories together, so the date has medium confidence.",
+  "timeline": [
+   {
+    "year": 1891,
+    "text": "Railway completed from Los Angeles to East San Pedro (November)."
+   },
+   {
+    "year": 1901,
+    "text": "Sold to the San Pedro, Los Angeles & Salt Lake Railroad."
+   },
+   {
+    "year": 1933,
+    "text": "Early 1930s: Union Pacific bypass opens; this section becomes the Lakewood Industrial Lead."
+   },
+   {
+    "year": 2003,
+    "text": "South end approved for abandonment (2002–03)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "UtahRails — Los Angeles Terminal Railway (1887–1901)",
+    "url": "https://utahrails.net/up/los-angeles-terminal-1887-1901.html"
+   },
+   {
+    "title": "Abandoned Rails — The Lakewood Industrial Lead",
+    "url": "https://abandonedrails.com/Lakewood_Industrial_Lead"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "daugherty-field",
+  "name": "Daugherty Field (Long Beach Municipal Airport), first airfield",
+  "short": "Daugherty Field",
+  "category": "Airport",
+  "kind": "airport",
+  "fg": 0,
+  "year": 1923,
+  "end": 1941,
+  "year_label": "1923 · 150 acres",
+  "confidence": "high (date) / drawn from the 1928 photo",
+  "w": 3,
+  "polygon": [
+   [
+    -118.16636,
+    33.816727
+   ],
+   [
+    -118.165228,
+    33.818763
+   ],
+   [
+    -118.158967,
+    33.818763
+   ],
+   [
+    -118.158967,
+    33.811776
+   ],
+   [
+    -118.16636,
+    33.811776
+   ],
+   [
+    -118.16636,
+    33.816727
+   ]
+  ],
+  "summary": "The city bought 150 acres near Spring and Cherry in 1923 and broke ground on 26 November, naming the field after the local flyer Earl Daugherty. It was dedicated in December 1924. The Navy commissioned a reserve air base here in 1928, and the Army followed about two years later. It is what later drew Douglas Aircraft to this corner of Long Beach.",
+  "timeline": [
+   {
+    "year": 1923,
+    "text": "City buys 150 acres near Spring and Cherry; ground broken 26 November."
+   },
+   {
+    "year": 1924,
+    "text": "Officially dedicated (20 December)."
+   },
+   {
+    "year": 1928,
+    "text": "Naval Reserve air base commissioned (10 May); field lit for night flying."
+   },
+   {
+    "year": 1938,
+    "text": "New runways built with WPA funds."
+   },
+   {
+    "year": 1939,
+    "text": "City buys another 255 acres."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "California Military Museum — Long Beach Army Airfield",
+    "url": "https://www.militarymuseum.org/LongBeachAAF.html"
+   }
+  ]
+ },
+ {
+  "id": "wpa-runways",
+  "name": "Runway grid, 1938–41",
+  "short": "WPA runways",
+  "category": "Airport",
+  "kind": "airport",
+  "fg": 1,
+  "year": 1938,
+  "year_label": "1938 (WPA) · two north–south runways closed 2016",
+  "confidence": "high (date) / outline from the 1947 photo",
+  "w": 3,
+  "select": [
+   {
+    "layer": "aeroway",
+    "prop": "ref",
+    "in": [
+     "08L/26R",
+     "08R/26L"
+    ]
+   }
+  ],
+  "summary": "New runways were built with federal WPA money in 1938. By 1941 the airport had grown to 500 acres, and the 1947 photo shows a full grid: two east–west and two north–south runways, with a diagonal across them. The two east–west runways are still in use. The north–south pair was closed on 21 July 2016.",
+  "timeline": [
+   {
+    "year": 1938,
+    "text": "New runways built with WPA funds."
+   },
+   {
+    "year": 1941,
+    "text": "Airport reaches 500 acres; federal control in August."
+   },
+   {
+    "year": 2016,
+    "text": "Both north–south runways permanently closed (21 July)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "Long Beach Airport — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Long_Beach_Airport"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "ns-runways",
+  "name": "North–south runways (16L/34R and 16R/34L)",
+  "short": "N–S runways",
+  "category": "Airport",
+  "kind": "airport",
+  "fg": 1,
+  "year": 1938,
+  "end": 2016,
+  "year_label": "1938–2016",
+  "confidence": "high",
+  "w": 3,
+  "lines": [
+   [
+    [
+     -118.155833,
+     33.82476
+    ],
+    [
+     -118.155833,
+     33.811996
+    ]
+   ],
+   [
+    [
+     -118.147968,
+     33.82476
+    ],
+    [
+     -118.147968,
+     33.813777
+    ]
+   ]
+  ],
+  "summary": "The north–south half of the 1938 runway grid, closed and removed in 2016.",
+  "timeline": [
+   {
+    "year": 2016,
+    "text": "Closed (21 July)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Long Beach Airport — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Long_Beach_Airport"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "airport-1941",
+  "name": "Long Beach Municipal Airport / Army Airfield",
+  "short": "Army Airfield",
+  "category": "Airport",
+  "kind": "airport",
+  "fg": 0,
+  "year": 1941,
+  "end": 1959,
+  "year_label": "1941 · 500 acres",
+  "confidence": "high (date) / outline from the 1947 photo",
+  "polygon": [
+   [
+    -118.163519,
+    33.825057
+   ],
+   [
+    -118.142904,
+    33.825057
+   ],
+   [
+    -118.142904,
+    33.810809
+   ],
+   [
+    -118.156786,
+    33.810809
+   ],
+   [
+    -118.160063,
+    33.811799
+   ],
+   [
+    -118.164234,
+    33.813382
+   ],
+   [
+    -118.164234,
+    33.818724
+   ],
+   [
+    -118.15768,
+    33.819021
+   ],
+   [
+    -118.15768,
+    33.821297
+   ],
+   [
+    -118.163519,
+    33.821297
+   ],
+   [
+    -118.163519,
+    33.825057
+   ]
+  ],
+  "summary": "By August 1941, when the federal government took control, the airport covered 500 acres. From 1942 the Army used it as a Ferrying Division base: new aircraft from the Douglas plant next door were flown out from here. The terminal building was finished in 1941 and opened in April 1942.",
+  "timeline": [
+   {
+    "year": 1941,
+    "text": "Terminal finished; opening planned for 8 December is postponed by Pearl Harbor."
+   },
+   {
+    "year": 1942,
+    "text": "Navy hands its base to the Army; terminal opens in April."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "Long Beach Airport — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Long_Beach_Airport"
+   },
+   {
+    "title": "California Military Museum — Long Beach Army Airfield",
+    "url": "https://www.militarymuseum.org/LongBeachAAF.html"
+   }
+  ]
+ },
+ {
+  "id": "lakewood-blvd",
+  "name": "Lakewood Boulevard (former Cerritos Avenue, State Route 19)",
+  "short": "Lakewood Blvd",
+  "category": "State highway",
+  "kind": "road",
+  "shape_kind": "road",
+  "shape_year": 0,
+  "half_m": 16,
+  "year": 1933,
+  "year_label": "state highway 1933 · city street again 1999",
+  "confidence": "high",
+  "w": 4,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "bbox": [
+     -118.15,
+     33.8246,
+     -118.13,
+     33.86
+    ],
+    "in": [
+     "Lakewood Boulevard"
+    ]
+   }
+  ],
+  "summary": "The north–south spine of the area. It was Cerritos Avenue until about 1937–38, when it took the name of the new Lakewood development. The state made it a highway in 1933 (later State Route 19). The Douglas plant was built along it in 1941, and Long Beach Exchange faces it today. The state gave the Long Beach section back to the city in 1998–99.",
+  "timeline": [
+   {
+    "year": 1933,
+    "text": "Becomes a state highway (Route 168, signed State Route 19 from 1934)."
+   },
+   {
+    "year": 1938,
+    "text": "Renamed from Cerritos Avenue to Lakewood Boulevard (1937–38)."
+   },
+   {
+    "year": 1959,
+    "text": "Southern half moved east and put in a tunnel for the longer runway."
+   },
+   {
+    "year": 1999,
+    "text": "Long Beach section returned to the city."
+   }
+  ],
+  "sources": [
+   {
+    "title": "California Highways — Route 19",
+    "url": "https://www.cahighways.org/ROUTE019.html"
+   },
+   {
+    "title": "California State Route 19 — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/California_State_Route_19"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 1",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/01-The-Story-Begins"
+   }
+  ]
+ },
+ {
+  "id": "lakewood-blvd-old",
+  "name": "Lakewood Boulevard, old straight route",
+  "short": "Lakewood Blvd (old route)",
+  "category": "State highway",
+  "kind": "road",
+  "shape_kind": "road",
+  "half_m": 16,
+  "year": 1933,
+  "end": 1959,
+  "year_label": "1933–1959",
+  "confidence": "high (seen on the 1947 and 1956 photos)",
+  "w": 4,
+  "lines": [
+   [
+    [
+     -118.142546,
+     33.824859
+    ],
+    [
+     -118.142546,
+     33.802894
+    ]
+   ]
+  ],
+  "summary": "Until the late 1950s the boulevard ran dead straight along the east side of the airport. The 1956 photo still shows it; by 1965 it has been moved east.",
+  "timeline": [
+   {
+    "year": 1959,
+    "text": "Replaced by the curved route and tunnel."
+   }
+  ],
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "California State Route 19 — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/California_State_Route_19"
+   }
+  ]
+ },
+ {
+  "id": "douglas-plant",
+  "name": "Douglas Aircraft Long Beach plant (later McDonnell Douglas, Boeing)",
+  "short": "Douglas plant",
+  "category": "Aircraft factory",
+  "kind": "industry",
+  "fg": 0,
+  "year": 1941,
+  "end": 2006,
+  "year_label": "1941–2006",
+  "confidence": "high (dates) / outline from the 1947 photo",
+  "polygon": [
+   [
+    -118.149815,
+    33.832081
+   ],
+   [
+    -118.142904,
+    33.832081
+   ],
+   [
+    -118.142904,
+    33.825155
+   ],
+   [
+    -118.15482,
+    33.825155
+   ],
+   [
+    -118.155773,
+    33.827629
+   ],
+   [
+    -118.151126,
+    33.827629
+   ],
+   [
+    -118.149815,
+    33.830449
+   ],
+   [
+    -118.149815,
+    33.832081
+   ]
+  ],
+  "summary": "Ground was broken in November 1940 and the plant was dedicated in October 1941. Its first C-47 was delivered 16 days after Pearl Harbor, and nearly 10,000 aircraft followed during the war (C-47, B-17, A-20, A-26). In 1943 it employed 41,602 people, more than half of them women. After the war it built jetliners from the DC-8 (1957–58) to the Boeing 717. The 1947 photo still shows wartime camouflage: fake streets and houses painted across the roofs. Jetliner production in Long Beach ended in 2006, and by that year’s aerial photo these halls were already gone, cleared for Douglas Park.",
+  "timeline": [
+   {
+    "year": 1940,
+    "text": "Ground broken (November)."
+   },
+   {
+    "year": 1941,
+    "text": "Plant dedicated (October)."
+   },
+   {
+    "year": 1943,
+    "text": "41,602 workers, 22,308 of them women."
+   },
+   {
+    "year": 1957,
+    "text": "DC-8 jetliner assembly line starts."
+   },
+   {
+    "year": 1967,
+    "text": "Merger with McDonnell."
+   },
+   {
+    "year": 1997,
+    "text": "Boeing takes over McDonnell Douglas."
+   },
+   {
+    "year": 2006,
+    "text": "Jetliner production in Long Beach ends; the photo shows the halls already cleared."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "California Military Museum — Long Beach Army Airfield",
+    "url": "https://www.militarymuseum.org/LongBeachAAF.html"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 1",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/01-The-Story-Begins"
+   },
+   {
+    "title": "Library of Congress, HAER — Douglas Aircraft Company Long Beach Plant",
+    "url": "https://www.loc.gov/item/ca3187/"
+   }
+  ]
+ },
+ {
+  "id": "douglas-east",
+  "name": "Douglas plant, east of Lakewood Boulevard",
+  "short": "Douglas east plant",
+  "category": "Aircraft factory",
+  "kind": "industry",
+  "fg": 0,
+  "year": 1952,
+  "year_label": "built between the 1947 and 1956 photos",
+  "confidence": "aerial-dated",
+  "polygon": [
+   [
+    -118.142308,
+    33.830399
+   ],
+   [
+    -118.137959,
+    33.830399
+   ],
+   [
+    -118.137959,
+    33.825155
+   ],
+   [
+    -118.142308,
+    33.825155
+   ],
+   [
+    -118.142308,
+    33.830399
+   ]
+  ],
+  "summary": "The large assembly hall across Lakewood Boulevard is absent in 1947 and standing in 1956, so it belongs to the Korean War and early jet years. It is one of the few parts of the plant still standing. In 2014 Mercedes-Benz leased a 1.1-million-square-foot hangar here.",
+  "timeline": [
+   {
+    "year": 1956,
+    "text": "First photo showing the hall."
+   },
+   {
+    "year": 2014,
+    "text": "Mercedes-Benz leases a former Douglas hangar."
+   }
+  ],
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "Long Beach Business Journal — Douglas Park nears completion (7 May 2018)",
+    "url": "https://lbbusinessjournal.com/?p=5818"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 1",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/01-The-Story-Begins"
+   }
+  ]
+ },
+ {
+  "id": "runway-tunnels",
+  "name": "10,000-ft diagonal runway with the Spring Street and Lakewood Boulevard tunnels",
+  "short": "Runway 12/30 & tunnels",
+  "category": "Airport / road",
+  "kind": "airport",
+  "fg": 1,
+  "year": 1959,
+  "year_label": "extended 1952–60 · tunnels 1958–59",
+  "confidence": "medium-high (tunnel dates from one article, consistent with the photos)",
+  "w": 5,
+  "select": [
+   {
+    "layer": "aeroway",
+    "prop": "ref",
+    "in": [
+     "12/30"
+    ]
+   }
+  ],
+  "summary": "The jet age needed a longer runway. The city approved stretching the diagonal runway to 10,000 feet in July 1955, which meant crossing two main roads. Spring Street and Lakewood Boulevard were put into tunnels under it, built from March 1958 to March 1959 for $3.5 million. The 1956 photo shows the old layout; the 1965 photo shows the finished one.",
+  "timeline": [
+   {
+    "year": 1955,
+    "text": "City approves extending the diagonal runway to 10,000 feet (July)."
+   },
+   {
+    "year": 1958,
+    "text": "Tunnel construction begins (March)."
+   },
+   {
+    "year": 1959,
+    "text": "Tunnels finished (March)."
+   },
+   {
+    "year": 1981,
+    "text": "Noise ordinance limits airline flights."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Beachcomber — The visible and hidden history of Long Beach (tunnels)",
+    "url": "https://beachcomber.news/content/visible-and-hidden-history-long-beach"
+   },
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "lakewood-blvd-new",
+  "name": "Lakewood Boulevard and Spring Street, moved for the runway",
+  "short": "Lakewood Blvd (new route)",
+  "category": "Road",
+  "kind": "road",
+  "shape_kind": "road",
+  "half_m": 20,
+  "year": 1959,
+  "year_label": "1958–59",
+  "confidence": "medium-high",
+  "w": 4,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "bbox": [
+     -118.15,
+     33.8035,
+     -118.13,
+     33.8246
+    ],
+    "in": [
+     "Lakewood Boulevard"
+    ]
+   },
+   {
+    "layer": "roads",
+    "prop": "name",
+    "bbox": [
+     -118.1515,
+     33.806,
+     -118.1337,
+     33.8146
+    ],
+    "in": [
+     "East Spring Street"
+    ]
+   }
+  ],
+  "summary": "With the runway extension, the boulevard was bent east around the airport and dropped into a tunnel, and Spring Street was curved to pass under the runway too. The curve left the land that became Skylinks golf course.",
+  "timeline": [
+   {
+    "year": 1959,
+    "text": "New route and tunnels open."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Beachcomber — The visible and hidden history of Long Beach (tunnels)",
+    "url": "https://beachcomber.news/content/visible-and-hidden-history-long-beach"
+   },
+   {
+    "title": "California State Route 19 — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/California_State_Route_19"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "airport-today",
+  "name": "Long Beach Airport (LGB)",
+  "short": "Long Beach Airport",
+  "category": "Airport",
+  "kind": "airport",
+  "fg": 0,
+  "year": 1959,
+  "year_label": "today’s outline since c. 1959",
+  "confidence": "aerial-dated outline",
+  "select": [
+   {
+    "layer": "aeroway",
+    "prop": "kind",
+    "in": [
+     "aerodrome"
+    ]
+   }
+  ],
+  "summary": "The airport reached roughly its present outline with the runway extension of the late 1950s. A noise ordinance of 1981 caps airline flights, which kept it small and left room for business aviation and offices around it. A new concourse opened in 2012.",
+  "timeline": [
+   {
+    "year": 1981,
+    "text": "Noise ordinance: one of the first in the country."
+   },
+   {
+    "year": 1984,
+    "text": "New concourse south of the historic terminal."
+   },
+   {
+    "year": 2012,
+    "text": "New indoor-outdoor concourse opens."
+   },
+   {
+    "year": 2020,
+    "text": "JetBlue closes its base (October)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "Long Beach Airport — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Long_Beach_Airport"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "los-cerritos-channel",
+  "name": "Los Cerritos Channel (upper end)",
+  "short": "Los Cerritos Channel",
+  "category": "Water / flood control",
+  "kind": "water",
+  "shape_kind": "channel",
+  "half_m": 12,
+  "year": 1959,
+  "year_label": "rebuilt between the 1956 and 1965 photos",
+  "confidence": "aerial-dated",
+  "w": 3,
+  "select": [
+   {
+    "layer": "water_lines",
+    "prop": "name",
+    "in": [
+     "Los Cerritos Channel"
+    ]
+   }
+  ],
+  "summary": "A concrete channel that drains the airport, the golf course and Lakewood toward Alamitos Bay. In 1947 and 1956 there is only a straight roadside ditch along Spring Street; the curved channel appears by 1965, together with the new road and runway.",
+  "timeline": [
+   {
+    "year": 1965,
+    "text": "First photo showing the curved channel."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LA Regional Water Board — Los Cerritos Channel",
+    "url": "https://waterboards.ca.gov/rwqcb4/water_issues/programs/regional_program/Water_Quality_and_Watersheds/los_cerritos_channel/summary.shtml"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "i405",
+  "name": "I-405 San Diego Freeway",
+  "short": "I-405",
+  "category": "Freeway",
+  "kind": "road",
+  "year": 1964,
+  "year_label": "c. 1963–64",
+  "confidence": "medium (no exact opening date found; absent in 1956, open in 1965)",
+  "w": 5,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "ref",
+    "contains": "405",
+    "cls": [
+     "freeway"
+    ]
+   }
+  ],
+  "summary": "The southern edge of the study area. The freeway was cut through the oil and industrial land between the airport and Signal Hill. No source gives the exact opening day of this stretch: one local history says the freeway was finished in 1964, the 1956 photo has no trace of it, and the 1965 photo shows it open.",
+  "timeline": [
+   {
+    "year": 1964,
+    "text": "Freeway finished through Long Beach (local history)."
+   },
+   {
+    "year": 1965,
+    "text": "Aerial photo shows it open."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Beachcomber — The visible and hidden history of Long Beach (tunnels)",
+    "url": "https://beachcomber.news/content/visible-and-hidden-history-long-beach"
+   },
+   {
+    "title": "Interstate 405 (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Interstate_405_(California)"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "c17-plant",
+  "name": "McDonnell Douglas / Boeing west plant (C-17)",
+  "short": "C-17 plant",
+  "category": "Aircraft factory",
+  "kind": "industry",
+  "fg": 0,
+  "year": 1968,
+  "year_label": "c. 1967–70",
+  "confidence": "Assessor years 1967 and 1970; absent 1965, present 1976",
+  "polygon": [
+   [
+    -118.16328,
+    33.821297
+   ],
+   [
+    -118.15768,
+    33.821297
+   ],
+   [
+    -118.15768,
+    33.814767
+   ],
+   [
+    -118.164829,
+    33.814767
+   ],
+   [
+    -118.164829,
+    33.818724
+   ],
+   [
+    -118.16328,
+    33.81912
+   ],
+   [
+    -118.16328,
+    33.821297
+   ]
+  ],
+  "summary": "The big halls on the west side of the airport were built around 1967–70 on what had been an aircraft parking apron. This is where the C-17 transport was assembled, from its first flight in 1991 until the last one left in November 2015: the end of 74 years of aircraft building in Long Beach.",
+  "timeline": [
+   {
+    "year": 1970,
+    "text": "DC-10 first flight; the west halls are complete."
+   },
+   {
+    "year": 1991,
+    "text": "First C-17 flies from Long Beach."
+   },
+   {
+    "year": 2015,
+    "text": "Last C-17 leaves; plant closes in November."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "The War Zone — Boeing is selling its C-17 production facility",
+    "url": "https://www.twz.com/24774/boeing-is-selling-off-its-historic-c-17-production-line-facility-in-long-beach"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ {
+  "id": "douglas-park",
+  "name": "Douglas Park and Long Beach Exchange (LBX)",
+  "short": "Douglas Park / LBX",
+  "category": "Redevelopment",
+  "kind": "industry",
+  "fg": 0,
+  "year": 2006,
+  "year_label": "approved 2004 · building from 2006 · LBX 2018",
+  "confidence": "high",
+  "polygon": [
+   [
+    -118.147664,
+    33.832503
+   ],
+   [
+    -118.142725,
+    33.832493
+   ],
+   [
+    -118.142725,
+    33.832494
+   ],
+   [
+    -118.142559,
+    33.832356
+   ],
+   [
+    -118.142559,
+    33.832355
+   ],
+   [
+    -118.142569,
+    33.830384
+   ],
+   [
+    -118.142569,
+    33.830337
+   ],
+   [
+    -118.142571,
+    33.829994
+   ],
+   [
+    -118.142568,
+    33.828908
+   ],
+   [
+    -118.142568,
+    33.828675
+   ],
+   [
+    -118.142574,
+    33.827693
+   ],
+   [
+    -118.14259,
+    33.825397
+   ],
+   [
+    -118.142587,
+    33.825342
+   ],
+   [
+    -118.142583,
+    33.825285
+   ],
+   [
+    -118.142579,
+    33.82523
+   ],
+   [
+    -118.142572,
+    33.825174
+   ],
+   [
+    -118.142567,
+    33.825118
+   ],
+   [
+    -118.142565,
+    33.8251
+   ],
+   [
+    -118.142561,
+    33.825074
+   ],
+   [
+    -118.142562,
+    33.825074
+   ],
+   [
+    -118.142867,
+    33.825074
+   ],
+   [
+    -118.142971,
+    33.825073
+   ],
+   [
+    -118.143076,
+    33.825072
+   ],
+   [
+    -118.143179,
+    33.825068
+   ],
+   [
+    -118.143283,
+    33.825063
+   ],
+   [
+    -118.143472,
+    33.82505
+   ],
+   [
+    -118.144234,
+    33.824988
+   ],
+   [
+    -118.144424,
+    33.824975
+   ],
+   [
+    -118.144516,
+    33.82497
+   ],
+   [
+    -118.144549,
+    33.824969
+   ],
+   [
+    -118.144673,
+    33.824964
+   ],
+   [
+    -118.144798,
+    33.824961
+   ],
+   [
+    -118.144922,
+    33.82496
+   ],
+   [
+    -118.146238,
+    33.82496
+   ],
+   [
+    -118.14798,
+    33.824959
+   ],
+   [
+    -118.15012,
+    33.824957
+   ],
+   [
+    -118.151022,
+    33.824957
+   ],
+   [
+    -118.151023,
+    33.825086
+   ],
+   [
+    -118.15099,
+    33.827552
+   ],
+   [
+    -118.150987,
+    33.827688
+   ],
+   [
+    -118.152433,
+    33.827687
+   ],
+   [
+    -118.152767,
+    33.827688
+   ],
+   [
+    -118.152975,
+    33.827688
+   ],
+   [
+    -118.153105,
+    33.827684
+   ],
+   [
+    -118.153237,
+    33.827674
+   ],
+   [
+    -118.153378,
+    33.827662
+   ],
+   [
+    -118.153513,
+    33.827648
+   ],
+   [
+    -118.153663,
+    33.827629
+   ],
+   [
+    -118.153814,
+    33.827614
+   ],
+   [
+    -118.153941,
+    33.827606
+   ],
+   [
+    -118.154045,
+    33.827603
+   ],
+   [
+    -118.154125,
+    33.827602
+   ],
+   [
+    -118.15412,
+    33.828982
+   ],
+   [
+    -118.151939,
+    33.828973
+   ],
+   [
+    -118.151074,
+    33.829495
+   ],
+   [
+    -118.149967,
+    33.832377
+   ],
+   [
+    -118.149967,
+    33.83238
+   ],
+   [
+    -118.149965,
+    33.832507
+   ],
+   [
+    -118.147664,
+    33.832503
+   ]
+  ],
+  "summary": "The redevelopment of the 261-acre factory site. Long Beach approved it in December 2004 with up to 1,400 homes; the housing was later dropped, and Boeing sold most of the land to Sares-Regis in 2011–12 for offices, warehouses and factories. The 26-acre corner of Lakewood and Carson went to Burnham-Ward, who built Long Beach Exchange: its first shops opened in spring 2018 around a 17,000-square-foot food hall shaped like a hangar.",
+  "timeline": [
+   {
+    "year": 2004,
+    "text": "Development agreement approved (December)."
+   },
+   {
+    "year": 2011,
+    "text": "Boeing starts selling land; Sares-Regis buys 190 acres by 2012."
+   },
+   {
+    "year": 2013,
+    "text": "First hotel and shops open."
+   },
+   {
+    "year": 2018,
+    "text": "Long Beach Exchange opens."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Boeing — Douglas Park redevelopment (16 May 2006)",
+    "url": "https://boeing.mediaroom.com/2006-05-16-Boeing-continues-with-Douglas-Park-redevelopment-in-Long-Beach"
+   },
+   {
+    "title": "Long Beach Business Journal — Douglas Park nears completion (7 May 2018)",
+    "url": "https://lbbusinessjournal.com/?p=5818"
+   },
+   {
+    "title": "Long Beach Post — Retailers now open at LBX (2018)",
+    "url": "https://lbpost.com/news/business/retailers-now-open-at-lbx-development-with-more-businesses-on-the-way"
+   }
+  ]
+ }
+]

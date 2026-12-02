@@ -1,0 +1,751 @@
+{
+  "id": "culver-city",
+  "title": "Culver City & Playa Vista",
+  "subtitle": "Urban study — Culver City west of I-405, Del Rey, Playa Vista (the former Hughes Aircraft plant) and Westchester, Los Angeles",
+  "boundary_snap": {
+    "method": "follow",
+    "prefer": [
+      "Washington Boulevard",
+      "Lincoln Boulevard",
+      "Sepulveda Boulevard",
+      "Manchester Avenue",
+      "Manchester Boulevard"
+    ],
+    "stop_m": 400,
+    "sliver_m": 25,
+    "smooth_m": 15,
+    "note": "traced from \"culver city.jpg\": Washington Blvd, I-405, Sepulveda Blvd, Manchester Ave, Lincoln Blvd",
+    "prefer_m": 240
+  },
+  "timeline": [
+    {
+      "decade": 1926,
+      "year": 1927,
+      "date": "1927-08",
+      "type": "frames",
+      "flight": "C_113",
+      "source": "Fairchild Aerial Surveys flight C-113, UCSB Library",
+      "frames": [
+        "61",
+        "85",
+        "83",
+        "62",
+        "59"
+      ],
+      "ref": [
+        "1938",
+        "1947"
+      ],
+      "autocrop": false,
+      "anchors": {
+        "61": [
+          [
+            0.60333,
+            0.05882,
+            -118.420817,
+            33.990904
+          ],
+          [
+            0.42222,
+            0.39024,
+            -118.428716,
+            33.981061
+          ],
+          [
+            0.72778,
+            0.46628,
+            -118.415476,
+            33.97879
+          ],
+          [
+            0.86111,
+            0.3759,
+            -118.409084,
+            33.981554
+          ]
+        ]
+      }
+    },
+    {
+      "decade": 1936,
+      "year": 1938,
+      "date": "1938-01",
+      "type": "frames",
+      "flight": "AXJ_1938",
+      "source": "US Department of Agriculture flight AXJ-1938, UCSB Library",
+      "frames": [
+        "64-11",
+        "26-98",
+        "27-64",
+        "26-97"
+      ],
+      "ref": [
+        "1947",
+        "1956",
+        "lac2006"
+      ],
+      "autocrop": true
+    },
+    {
+      "decade": 1946,
+      "year": 1947,
+      "date": "1947-05",
+      "type": "frames",
+      "flight": "C_11351",
+      "source": "Fairchild Aerial Surveys flight C-11351, UCSB Library",
+      "frames": [
+        "9-51",
+        "9-50",
+        "10-32"
+      ],
+      "ref": [
+        "1956",
+        "1965",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1956,
+      "year": 1956,
+      "date": "1956-07",
+      "type": "frames",
+      "flight": "C_22555",
+      "source": "Fairchild Aerial Surveys flight C-22555, UCSB Library",
+      "frames": [
+        "18-20",
+        "18-19",
+        "19-20",
+        "17-20",
+        "18-21",
+        "19-21",
+        "17-18",
+        "18-18"
+      ],
+      "ref": [
+        "1965",
+        "1976",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1966,
+      "year": 1965,
+      "date": "1965-11",
+      "type": "frames",
+      "flight": "C_25019",
+      "source": "Fairchild Aerial Surveys flight C-25019, UCSB Library",
+      "frames": [
+        "447",
+        "470",
+        "448"
+      ],
+      "ref": [
+        "1976",
+        "1983",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1976,
+      "year": 1976,
+      "date": "1976-02",
+      "type": "frames",
+      "flight": "TG_7600",
+      "source": "Teledyne Geotronics flight TG-7600, UCSB Library",
+      "frames": [
+        "8-32",
+        "9-34"
+      ],
+      "ref": [
+        "1983",
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1986,
+      "year": 1983,
+      "date": "1983-04",
+      "type": "frames",
+      "flight": "AMI_LA_83",
+      "source": "American Aerial Mapping flight AMI-LA-83, UCSB Library",
+      "frames": [
+        "11730",
+        "11731",
+        "11648"
+      ],
+      "ref": [
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1996,
+      "year": 1994,
+      "date": "1994-06",
+      "type": "frames",
+      "flight": "NAPP_2C",
+      "source": "USGS National Aerial Photography Program flight NAPP-2C, UCSB Library",
+      "frames": [
+        "6858-10",
+        "6858-11"
+      ],
+      "ref": [
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 2006,
+      "year": 2006,
+      "date": "2006",
+      "source": "LA County LARIAC1 aerial orthophotography (2006)",
+      "type": "tiles",
+      "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 20
+    },
+    {
+      "decade": 2016,
+      "year": 2016,
+      "date": "2016-07",
+      "source": "Maxar WorldView-2 satellite image (9 Jul 2016) via Esri World Imagery Wayback, release 2018-01-08",
+      "type": "tiles",
+      "maxzoom": 19,
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13161/{z}/{y}/{x}"
+    },
+    {
+      "decade": 2026,
+      "year": 2026,
+      "date": "current",
+      "source": "Esri World Imagery, current release (Maxar / local orthophotos)",
+      "type": "tiles",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 19
+    }
+  ],
+  "neighborhoods": {
+    "min_area_km2": 0.08,
+    "official": [
+      {
+        "layer": "neighborhoods_la",
+        "name_field": "name",
+        "jurisdiction": "City of Los Angeles",
+        "source": "LA Times neighborhood boundaries (LA GeoHub)"
+      }
+    ],
+    "custom": [
+      {
+        "name": "Loyola Marymount University",
+        "carve_from": [
+          "Westchester (Kentwood)"
+        ],
+        "polygon": [
+          [
+            -118.42599,
+            33.96582
+          ],
+          [
+            -118.4243,
+            33.96791
+          ],
+          [
+            -118.42333,
+            33.97032
+          ],
+          [
+            -118.41899,
+            33.97293
+          ],
+          [
+            -118.41406,
+            33.97394
+          ],
+          [
+            -118.41406,
+            33.96582
+          ],
+          [
+            -118.41696,
+            33.96582
+          ],
+          [
+            -118.41696,
+            33.96349
+          ],
+          [
+            -118.42261,
+            33.9643
+          ],
+          [
+            -118.42478,
+            33.9653
+          ]
+        ],
+        "source": "Custom: the campus on the bluff (Assessor lots)",
+        "jurisdiction_label": "City of Los Angeles"
+      },
+      {
+        "name": "Mar Vista Gardens",
+        "carve_from": [
+          "Del Rey"
+        ],
+        "polygon": [
+          [
+            -118.41406,
+            33.99181
+          ],
+          [
+            -118.41261,
+            33.99522
+          ],
+          [
+            -118.41068,
+            33.9953
+          ],
+          [
+            -118.40826,
+            33.99301
+          ],
+          [
+            -118.40763,
+            33.99193
+          ],
+          [
+            -118.41213,
+            33.98912
+          ],
+          [
+            -118.41425,
+            33.9908
+          ]
+        ],
+        "source": "Custom: the public housing between Sepulveda Channel and Ballona Creek",
+        "jurisdiction_label": "City of Los Angeles"
+      },
+      {
+        "name": "Ballona Wetlands (Area C)",
+        "carve_from": [
+          "Del Rey",
+          "Playa Vista",
+          "Venice"
+        ],
+        "polygon": [
+          [
+            -118.43444,
+            33.97715
+          ],
+          [
+            -118.43242,
+            33.97876
+          ],
+          [
+            -118.43242,
+            33.98189
+          ],
+          [
+            -118.42841,
+            33.98177
+          ],
+          [
+            -118.42353,
+            33.98068
+          ],
+          [
+            -118.43261,
+            33.97506
+          ],
+          [
+            -118.43396,
+            33.97574
+          ]
+        ],
+        "source": "Custom: open land between Lincoln Blvd, the Marina Freeway and Ballona Creek",
+        "jurisdiction_label": "City of Los Angeles"
+      },
+      {
+        "name": "Glencoe & Maxella (Marina Arts District)",
+        "carve_from": [
+          "Del Rey",
+          "Venice"
+        ],
+        "polygon": [
+          [
+            -118.44894,
+            33.9906
+          ],
+          [
+            -118.44227,
+            33.99301
+          ],
+          [
+            -118.43773,
+            33.98839
+          ],
+          [
+            -118.43758,
+            33.98558
+          ],
+          [
+            -118.43855,
+            33.98277
+          ],
+          [
+            -118.44314,
+            33.98438
+          ]
+        ],
+        "source": "Custom: former factories and condominiums between Lincoln Blvd, Washington Blvd and Alla Road",
+        "jurisdiction_label": "City of Los Angeles"
+      },
+      {
+        "name": "Jefferson & Beatrice factories",
+        "carve_from": [
+          "Playa Vista",
+          "Del Rey"
+        ],
+        "polygon": [
+          [
+            -118.42865,
+            33.97313
+          ],
+          [
+            -118.42937,
+            33.97715
+          ],
+          [
+            -118.42353,
+            33.98076
+          ],
+          [
+            -118.41947,
+            33.98177
+          ],
+          [
+            -118.41415,
+            33.9855
+          ],
+          [
+            -118.40874,
+            33.98108
+          ],
+          [
+            -118.41947,
+            33.97667
+          ]
+        ],
+        "source": "Custom: industrial blocks between Jefferson Blvd, Centinela Ave and Ballona Creek",
+        "jurisdiction_label": "City of Los Angeles"
+      },
+      {
+        "name": "Mesmer & Centinela",
+        "carve_from": [
+          "Playa Vista",
+          "Del Rey"
+        ],
+        "polygon": [
+          [
+            -118.41415,
+            33.9855
+          ],
+          [
+            -118.41029,
+            33.98779
+          ],
+          [
+            -118.40449,
+            33.98827
+          ],
+          [
+            -118.3999,
+            33.98719
+          ],
+          [
+            -118.39725,
+            33.98317
+          ],
+          [
+            -118.39821,
+            33.98217
+          ],
+          [
+            -118.40184,
+            33.98438
+          ],
+          [
+            -118.40401,
+            33.98398
+          ],
+          [
+            -118.40874,
+            33.98108
+          ]
+        ],
+        "source": "Custom: houses and offices between Centinela Ave, Jefferson Blvd, the Marina Freeway and I-405",
+        "jurisdiction_label": "City of Los Angeles"
+      },
+      {
+        "name": "Mesmer & Centinela",
+        "jurisdictions": [
+          "DEL REY"
+        ],
+        "jurisdiction_label": "City of Los Angeles",
+        "source": "Custom: houses and offices between Centinela Ave, Jefferson Blvd, the Marina Freeway and I-405",
+        "rest": true
+      },
+      {
+        "name": "Culver City: Slauson Park",
+        "jurisdictions": [
+          "CULVER CITY"
+        ],
+        "jurisdiction_label": "City of Culver City",
+        "source": "Custom: the part of Culver City between Ballona Creek and I-405",
+        "polygon": [
+          [
+            -118.40884,
+            33.99522
+          ],
+          [
+            -118.39725,
+            33.99522
+          ],
+          [
+            -118.39242,
+            33.97956
+          ],
+          [
+            -118.39918,
+            33.97956
+          ],
+          [
+            -118.40208,
+            33.98598
+          ],
+          [
+            -118.40739,
+            33.9892
+          ],
+          [
+            -118.40884,
+            33.99201
+          ]
+        ],
+        "rest": true
+      },
+      {
+        "name": "Culver City: Culver West & Washington Boulevard",
+        "jurisdictions": [
+          "CULVER CITY"
+        ],
+        "jurisdiction_label": "City of Culver City",
+        "source": "Custom: the part of Culver City along Washington Blvd",
+        "rest": true
+      },
+      {
+        "name": "Del Rey",
+        "jurisdictions": [
+          "LOS ANGELES",
+          "MARINA DEL REY"
+        ],
+        "jurisdiction_label": "City of Los Angeles",
+        "source": "LA Times neighborhood boundaries (LA GeoHub)",
+        "polygon": [
+          [
+            -118.45039,
+            34.00847
+          ],
+          [
+            -118.39198,
+            34.00847
+          ],
+          [
+            -118.39198,
+            33.98598
+          ],
+          [
+            -118.42333,
+            33.98076
+          ],
+          [
+            -118.45039,
+            33.97233
+          ]
+        ],
+        "rest": true
+      }
+    ],
+    "join_parts": true,
+    "rename": {
+      "Westchester": "Westchester (Kentwood)"
+    }
+  },
+  "milestones": [
+    [
+      1887,
+      "Ballona railway"
+    ],
+    [
+      1902,
+      "Playa del Rey streetcar"
+    ],
+    [
+      1937,
+      "creek channel & highways"
+    ],
+    [
+      1941,
+      "Hughes airfield"
+    ],
+    [
+      1961,
+      "I-405"
+    ],
+    [
+      1968,
+      "Marina Freeway"
+    ],
+    [
+      1985,
+      "Hughes airfield closes"
+    ],
+    [
+      2002,
+      "Playa Vista"
+    ]
+  ],
+  "census_by_houses": "density",
+  "housing_year": {
+    "mar-vista-gardens": 1954
+  },
+  "shapers": {
+    "channel": "Ballona Creek or one of its channels"
+  },
+  "recon_min_m2": 70,
+  "recon_min_airfield_m2": 400,
+  "dated_uses": [
+    {
+      "id": "Hughes airfield",
+      "code": "Y",
+      "year": 1941,
+      "end": 1985,
+      "polygon": [
+        [
+          -118.430085,
+          33.971976
+        ],
+        [
+          -118.420041,
+          33.975989
+        ],
+        [
+          -118.409084,
+          33.981061
+        ],
+        [
+          -118.404518,
+          33.983636
+        ],
+        [
+          -118.401231,
+          33.983749
+        ],
+        [
+          -118.402007,
+          33.981932
+        ],
+        [
+          -118.404062,
+          33.978714
+        ],
+        [
+          -118.411823,
+          33.976367
+        ],
+        [
+          -118.417302,
+          33.974626
+        ],
+        [
+          -118.422324,
+          33.971711
+        ],
+        [
+          -118.423694,
+          33.968871
+        ],
+        [
+          -118.426205,
+          33.966903
+        ],
+        [
+          -118.427803,
+          33.96925
+        ]
+      ]
+    },
+    {
+      "id": "Hughes Aircraft plant",
+      "code": "I",
+      "year": 1941,
+      "end": 1990,
+      "polygon": [
+        [
+          -118.410682,
+          33.978146
+        ],
+        [
+          -118.409312,
+          33.979661
+        ],
+        [
+          -118.402464,
+          33.982879
+        ],
+        [
+          -118.402007,
+          33.981932
+        ],
+        [
+          -118.404062,
+          33.978714
+        ],
+        [
+          -118.409084,
+          33.9772
+        ]
+      ]
+    },
+    {
+      "id": "Loyola University",
+      "code": "E",
+      "cat": "education",
+      "year": 1929,
+      "polygon": [
+        [
+          -118.418763,
+          33.973225
+        ],
+        [
+          -118.413376,
+          33.973225
+        ],
+        [
+          -118.413376,
+          33.966146
+        ],
+        [
+          -118.418763,
+          33.966146
+        ]
+      ]
+    },
+    {
+      "id": "Mar Vista Gardens",
+      "code": "R",
+      "cat": "residential",
+      "year": 1954,
+      "neighborhood": [
+        "mar-vista-gardens"
+      ],
+      "only": "VRZ"
+    }
+  ]
+}

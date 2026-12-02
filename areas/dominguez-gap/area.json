@@ -3,6 +3,20 @@
   "title": "Dominguez Gap",
   "subtitle": "Urban study — Dominguez Gap Wetlands and surroundings, Long Beach / Carson / Rancho Dominguez",
   "context_buffer_m": 1200,
+  "boundary_snap": {
+    "max_out": 1,
+    "sliver_m": 60,
+    "close_m": 250,
+    "extend_boxes": [
+      [
+        -118.2285,
+        33.8046,
+        -118.1995,
+        33.8075
+      ]
+    ],
+    "note": "south edge pushed out to Sepulveda Blvd / Willow St at the user's request (2026-12-01)"
+  },
   "sources": {
     "buildings": {
       "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines_(2020)/FeatureServer/0",
@@ -501,5 +515,43 @@
         ]
       }
     ]
+  },
+  "milestones": [
+    [
+      1869,
+      "LA & San Pedro RR"
+    ],
+    [
+      1902,
+      "PE Long Beach Line"
+    ],
+    [
+      1935,
+      "Dominguez Channel"
+    ],
+    [
+      1952,
+      "I-710"
+    ],
+    [
+      1957,
+      "LA River channel"
+    ],
+    [
+      1963,
+      "I-405"
+    ],
+    [
+      1986,
+      "ICTF rail yard"
+    ],
+    [
+      2002,
+      "Alameda Corridor"
+    ]
+  ],
+  "shapers": {
+    "river": "the LA River",
+    "channel": "Compton Creek / Dominguez Channel"
   }
 }

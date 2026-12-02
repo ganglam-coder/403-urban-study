@@ -1,0 +1,268 @@
+{
+ "cypress-park": {
+  "founded": 1882,
+  "founded_note": "subdivided 1882; most houses 1905–1925",
+  "summary": "The oldest community here. The Hunter ranch was subdivided in 1882, but the land stayed almost empty until the Eagle Rock streetcar came in 1906. On a 1909 picture there are only a few dozen houses; by 1911 local people counted about 700. In October 1909 neighbors met at a chapel on Cypress Avenue and took the name Cypress Park, to demand a park, a school and a fire station. Race restrictions kept it a white working-class area at first, with jobs on the railroad. By 1980 it was 73% Latino. The rail jobs disappeared in the 1970s and 80s.",
+  "timeline": [
+   {
+    "year": 1882,
+    "text": "Hunter Tract subdivided."
+   },
+   {
+    "year": 1906,
+    "text": "Streetcar and its power station on Huron Street."
+   },
+   {
+    "year": 1909,
+    "text": "Cypress Park Improvement Association founded (October)."
+   },
+   {
+    "year": 1953,
+    "text": "Lawry’s opens its spice plant on Avenue 26."
+   },
+   {
+    "year": 1985,
+    "text": "Taylor Yard closes."
+   },
+   {
+    "year": 2000,
+    "text": "The old Lawry’s plant reopens as the Los Angeles River Center (4 March)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Cypress Park, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cypress_Park,_Los_Angeles"
+   },
+   {
+    "title": "Homestead Museum — Cypress Park, October 1909",
+    "url": "https://homesteadmuseum.blog/2020/10/13/a-birds-eye-view-of-cypress-park-from-elysian-park-los-angeles-october-1909/"
+   },
+   {
+    "title": "Los Angeles River Center and Gardens — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Los_Angeles_River_Center_and_Gardens"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "glassell-park": {
+  "founded": 1907,
+  "founded_note": "first lots sold 1907",
+  "summary": "Citrus and walnut land of the lawyer Andrew Glassell, whose family streets still carry their names (Toland Way, Marguerite Street). Lots were sold from 1907, and the city annexed most of it in 1912 and the rest in 1916. The streetcar down the middle of Eagle Rock Boulevard made it a commuter suburb. Six out of ten buildings date from the 1920s. The big Van de Kamp’s bakery opened on Fletcher Drive in 1930, at the edge of the area.",
+  "timeline": [
+   {
+    "year": 1869,
+    "text": "Glassell and Chapman buy Rancho San Rafael at auction."
+   },
+   {
+    "year": 1907,
+    "text": "First subdivisions."
+   },
+   {
+    "year": 1912,
+    "text": "Most of it annexed by Los Angeles."
+   },
+   {
+    "year": 1916,
+    "text": "The rest annexed."
+   },
+   {
+    "year": 1930,
+    "text": "Van de Kamp’s bakery opens."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Glassell Park, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Glassell_Park,_Los_Angeles"
+   },
+   {
+    "title": "Eric Brightwell — Exploring Glassell Park",
+    "url": "https://ericbrightwell.com/2014/08/05/breadbaskets-and-head-gaskets-exploring-glassell-park/"
+   },
+   {
+    "title": "Van de Kamp Bakery Building — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Van_de_Kamp_Bakery_Building"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "mount-washington-division-street": {
+  "founded": 1920,
+  "founded_note": "Assessor: 76% of buildings from the 1920s",
+  "summary": "The narrow valley of Division Street, where the flat grid climbs into Mt. Washington. Only this lower part is inside your red line; the hilltop, with its 1909 cable railway, is outside. The 1928 photo shows the streets already cut and half filled with houses. Steep slopes stopped the building where it still stops today. The description comes from the Assessor records and the photos.",
+  "timeline": [
+   {
+    "year": 1928,
+    "text": "Streets laid out and about half built on the aerial photo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "elysian-valley": {
+  "founded": 1913,
+  "founded_note": "subdivided from 1913; most houses 1920s",
+  "summary": "Known as Frogtown. Farmers here grew vegetables for downtown until the city annexed the land in 1910. It was subdivided from 1913, and the 1920s filled it: 58% of today’s buildings are from that decade. The nickname comes from the toads that came out of the river. Factories took the river edge after the channel was built. In 1961–62 the Golden State Freeway took homes and most of the shopping street and closed the neighborhood in. It stayed cheap and quiet for that reason, until the river became an attraction. Artists moved into the warehouses, then came restaurants and expensive new homes, and residents organized against being pushed out.",
+  "timeline": [
+   {
+    "year": 1910,
+    "text": "Annexed by Los Angeles."
+   },
+   {
+    "year": 1913,
+    "text": "Subdivision begins."
+   },
+   {
+    "year": 1925,
+    "text": "Dorris Place school built."
+   },
+   {
+    "year": 1962,
+    "text": "Golden State Freeway finished."
+   },
+   {
+    "year": 2014,
+    "text": "Well-known artists have studios here; debate over rising prices."
+   },
+   {
+    "year": 2022,
+    "text": "Taylor Yard Bridge opens."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Elysian Valley, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Elysian_Valley,_Los_Angeles"
+   },
+   {
+    "title": "Eric Brightwell — Exploring Elysian Valley",
+    "url": "https://ericbrightwell.com/2009/06/20/california-fools-gold-exploring-elysian-valley-aka-frogtown/"
+   },
+   {
+    "title": "Next City — Frogtown and community arts",
+    "url": "https://nextcity.org/daily/entry/tale-two-neighborhoods-transition-community-arts-engagement-make-difference"
+   },
+   {
+    "title": "LA Review of Books — The Fight for Frogtown",
+    "url": "https://lareviewofbooks.org/article/the-fight-for-frogtown-development-displacement-and-gentrification-in-los-angeles/"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "taylor-yard": {
+  "founded": 1923,
+  "founded_note": "rail yard from about 1923",
+  "summary": "Riverbank, then for sixty years the main Southern Pacific freight yard of Los Angeles, and now an unfinished mix of park, homes, school and bare land. After the yard closed in 1985 the pieces were sold one by one. Metrolink built its shops at the south end in 1991 without public notice; a lawsuit followed, and a coalition of residents and river groups began asking for a park along the river. Rio de Los Angeles State Park opened in April 2007. The school district took another piece from a developer by eminent domain, and the Sotomayor schools opened there in 2010. The apartments and townhouses of Taylor Yard Transit Village followed from 2014. In March 2017 the city paid $60 million for G2, 42 acres on the river where the engine shops had been. Its soil still has to be cleaned up. County records list the remaining railroad land as “utility”.",
+  "timeline": [
+   {
+    "year": 1911,
+    "text": "Southern Pacific buys the land."
+   },
+   {
+    "year": 1985,
+    "text": "Yard closes."
+   },
+   {
+    "year": 1991,
+    "text": "Metrolink moves into the south end."
+   },
+   {
+    "year": 2007,
+    "text": "Rio de Los Angeles State Park opens."
+   },
+   {
+    "year": 2010,
+    "text": "Sotomayor Learning Academies open."
+   },
+   {
+    "year": 2014,
+    "text": "First apartments open."
+   },
+   {
+    "year": 2017,
+    "text": "City buys the G2 parcel."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Taylor Yard — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taylor_Yard"
+   },
+   {
+    "title": "The River Project — Taylor Yard: The Railroad, 1920s–1980s",
+    "url": "https://www.theriverproject.org/taylor-yard/the-railroad"
+   },
+   {
+    "title": "The River Project — Taylor Yard parcel map",
+    "url": "https://theriverproject.org/taylor-yard/parcel-map"
+   },
+   {
+    "title": "The River Project — To the River! 2008–2017",
+    "url": "https://www.theriverproject.org/taylor-yard/to-the-river"
+   },
+   {
+    "title": "LA Bureau of Engineering — Taylor Yard G2",
+    "url": "https://engineering.lacity.gov/about-us/divisions/la-river-projects"
+   },
+   {
+    "title": "PBS SoCal — Taylor Yard Transit Village",
+    "url": "https://www.pbssocal.org/northeast-l-a-riverfront/taylor-yards-transit-village"
+   }
+  ]
+ },
+ "san-fernando-road-factories": {
+  "founded": 1940,
+  "founded_note": "Assessor: oldest standing buildings 1940s; most 1998–2001",
+  "summary": "The north end of the old yard and the strip behind San Fernando Road. Tracks filled it on the 1956 photo. After the yard closed it was cleaned up and sold first, because no one planned to live here: cleanup of the first pieces was finished in 1997, a delivery depot was built the same year, and the LA Media Tech Center office park was completed in 2000. Those few buildings are the largest in the whole study area.",
+  "timeline": [
+   {
+    "year": 1956,
+    "text": "Aerial photo: tracks and a few sheds."
+   },
+   {
+    "year": 1997,
+    "text": "Cleanup finished; first warehouses."
+   },
+   {
+    "year": 2000,
+    "text": "LA Media Tech Center completed."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The River Project — Taylor Yard: The Railroad, 1920s–1980s",
+    "url": "https://www.theriverproject.org/taylor-yard/the-railroad"
+   },
+   {
+    "title": "The River Project — Taylor Yard parcel map",
+    "url": "https://theriverproject.org/taylor-yard/parcel-map"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ }
+}

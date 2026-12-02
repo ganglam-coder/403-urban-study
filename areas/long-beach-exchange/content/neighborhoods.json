@@ -1,0 +1,385 @@
+{
+ "lakewood-village": {
+  "founded": 1934,
+  "founded_note": "sales office opened October 1934",
+  "sources": [
+   {
+    "title": "Lakewood Village, Long Beach — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lakewood_Village,_Long_Beach,_California"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 1",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/01-The-Story-Begins"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 4",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/04-Birth-of-a-City"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "summary": "The first suburb built on the Montana Land Company’s beet and cattle ranch. Clark J. Bonner planned an upscale community around a golf course in 1932. When the Depression killed demand for that, he turned to modest houses east of the new golf course. By 1936 only about 50 lots had sold; what filled the streets was the war. Workers for the Douglas plant across Carson Street needed houses, and most of today’s buildings date from the 1940s. It voted itself into Long Beach in 1953, while its neighbors became the City of Lakewood.",
+  "timeline": [
+   {
+    "year": 1932,
+    "text": "Development around a golf course announced."
+   },
+   {
+    "year": 1934,
+    "text": "Sales office opens (October)."
+   },
+   {
+    "year": 1935,
+    "text": "First residents; Long Beach City College opens on donated land."
+   },
+   {
+    "year": 1941,
+    "text": "Norse Way shops built for Douglas workers."
+   },
+   {
+    "year": 1953,
+    "text": "Votes to join Long Beach (August); the city history also records a court dispute over that election."
+   }
+  ]
+ },
+ "lakewood-country-club-estates": {
+  "founded": 1933,
+  "founded_note": "golf course opened 1933; houses mostly 1936–1975",
+  "sources": [
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 1",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/01-The-Story-Begins"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 2",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/02-City-of-Tomorrow"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 8",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/08-City-of-Neighborhoods"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ],
+  "summary": "The golf course came first: it opened in 1933 around Bouton Lake, a pond that formed when an artesian well was drilled in 1895. Large lots along Lakewood Drive were offered in 1936 and very few sold. The 1939 and 1947 photos show the fairways ringed by almost empty streets. Most houses came in the 1950s and 60s, after the farms around were already covered with small tract houses. Lots here are two to four times bigger than in the streets next door.",
+  "timeline": [
+   {
+    "year": 1933,
+    "text": "Lakewood Country Club course opens (March)."
+   },
+   {
+    "year": 1936,
+    "text": "Country Club Estates lots offered; few sell."
+   },
+   {
+    "year": 1955,
+    "text": "Golf course split off from the housing company and later sold to the county retirement fund."
+   }
+  ]
+ },
+ "lakewood-mutuals": {
+  "founded": 1951,
+  "founded_note": "Lakewood Park Mutual Homes, 1951–52",
+  "sources": [
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 2",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/02-City-of-Tomorrow"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 4",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/04-Birth-of-a-City"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "summary": "About 3,000 houses built almost at once: nine out of ten date from 1951 or 1952. They were part of Lakewood Park, then called the largest planned community in the country, where three developers bought the old ranch and finished as many as 110 houses in a day. The “mutual” plan used a federal cooperative-housing rule (Section 213) to get around wartime credit limits, so buyers paid only $695 to $795 down. Lakewood became a city in 1954 partly to avoid being annexed by Long Beach.",
+  "timeline": [
+   {
+    "year": 1949,
+    "text": "Lakewood Park Corporation buys the ranch."
+   },
+   {
+    "year": 1950,
+    "text": "Construction of Lakewood Park starts (February)."
+   },
+   {
+    "year": 1951,
+    "text": "Mutual Homes built here."
+   },
+   {
+    "year": 1954,
+    "text": "City of Lakewood incorporated (April)."
+   }
+  ]
+ },
+ "lakewood-west-paramount-to-the-railroad": {
+  "founded": 1955,
+  "founded_note": "Assessor: 98% of buildings from the 1950s, median 1955",
+  "sources": [
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 4",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/04-Birth-of-a-City"
+   }
+  ],
+  "summary": "The last big piece of farmland on this side of Lakewood, between Paramount Boulevard and the railroad. Nearly every house was built in 1955, a few years after the streets to the east. The Assessor records and photos are the only sources for this tract; I found no written history of it.",
+  "timeline": [
+   {
+    "year": 1947,
+    "text": "Open grazing land on the aerial photo."
+   },
+   {
+    "year": 1955,
+    "text": "The whole tract is built."
+   }
+  ]
+ },
+ "claire-del-gardens-and-all-souls-cemetery": {
+  "founded": 1950,
+  "founded_note": "cemetery opened June 1950",
+  "sources": [
+   {
+    "title": "Long Beach historic cemeteries — All Souls Cemetery",
+    "url": "https://longbeachhistoriccemeteries.blogspot.com/p/all-souls.html"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "summary": "A long strip caught between Cherry Avenue and the railroad, too narrow for normal tracts. The Catholic cemetery opened in its middle in June 1950. Apartments and small housing groups were added at its ends in the 1960s and 70s.",
+  "timeline": [
+   {
+    "year": 1950,
+    "text": "All Souls Cemetery opens (June)."
+   },
+   {
+    "year": 1970,
+    "text": "Most of the housing is built, 1960s–70s."
+   }
+  ]
+ },
+ "douglas-park-and-lbx": {
+  "founded": 1941,
+  "founded_note": "Douglas Aircraft plant dedicated October 1941",
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "Boeing — Douglas Park redevelopment (16 May 2006)",
+    "url": "https://boeing.mediaroom.com/2006-05-16-Boeing-continues-with-Douglas-Park-redevelopment-in-Long-Beach"
+   },
+   {
+    "title": "Long Beach Business Journal — Douglas Park (7 May 2018)",
+    "url": "https://lbbusinessjournal.com/?p=5818"
+   },
+   {
+    "title": "Long Beach Post — Retailers now open at LBX (2018)",
+    "url": "https://lbpost.com/news/business/retailers-now-open-at-lbx-development-with-more-businesses-on-the-way"
+   }
+  ],
+  "summary": "Open ranch land until 1940, then one of the country’s largest aircraft factories, and now offices, warehouses, hotels and shops. Douglas built nearly 10,000 aircraft here during the war and jetliners afterwards. The 1947 photo still shows fake streets and houses painted on the roofs as camouflage. Jetliner production stopped in 2006, when this side of the plant was already bare ground. The first plan (2004) included up to 1,400 homes; they were dropped, and Sares-Regis built workplaces instead. Long Beach Exchange opened on the Carson Street corner in 2018, with a food hall shaped like a hangar.",
+  "timeline": [
+   {
+    "year": 1941,
+    "text": "Douglas plant dedicated."
+   },
+   {
+    "year": 2004,
+    "text": "Douglas Park plan approved."
+   },
+   {
+    "year": 2006,
+    "text": "Jetliner production ends; the halls are already cleared."
+   },
+   {
+    "year": 2013,
+    "text": "First hotel and shops open."
+   },
+   {
+    "year": 2018,
+    "text": "Long Beach Exchange opens."
+   }
+  ]
+ },
+ "long-beach-city-college-and-douglas-east-plant": {
+  "founded": 1952,
+  "founded_note": "between the 1947 and 1956 photos",
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "City of Lakewood — The Lakewood Story, ch. 1",
+    "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/01-The-Story-Begins"
+   },
+   {
+    "title": "Long Beach Business Journal — Douglas Park (7 May 2018)",
+    "url": "https://lbbusinessjournal.com/?p=5818"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ],
+  "summary": "Fields in 1947; by 1956 a very large aircraft hall on the Lakewood Boulevard side and the college’s stadium and playing fields on the Clark Avenue side. The college had opened north of Carson Street in 1935, after the 1933 earthquake damaged its old home. The hall outlived the rest of the factory, and Mercedes-Benz moved into a former Douglas hangar in 2014.",
+  "timeline": [
+   {
+    "year": 1935,
+    "text": "City College opens just north, across Carson Street."
+   },
+   {
+    "year": 1956,
+    "text": "Hall and stadium both visible on the photo."
+   },
+   {
+    "year": 2014,
+    "text": "Mercedes-Benz moves into a former Douglas hangar."
+   }
+  ]
+ },
+ "lakewood-industrial-strip-cover-street": {
+  "founded": 1950,
+  "founded_note": "Assessor: first buildings about 1950",
+  "sources": [
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "summary": "The leftover land between the golf course, the railroad and the airport, split from the rest of Lakewood by Carson Street. Small factories, warehouses and later big-box stores filled it from the 1950s on, half of them after 1966. I found no written history; the description comes from the Assessor records and the photos.",
+  "timeline": [
+   {
+    "year": 1966,
+    "text": "Median building year."
+   }
+  ]
+ },
+ "skylinks-golf-course": {
+  "founded": 1959,
+  "founded_note": "golf course built 1959",
+  "sources": [
+   {
+    "title": "City of Long Beach — Skylinks Golf Course",
+    "url": "https://longbeach.gov/park/park-and-facilities/directory/skylinks-golf-course/"
+   },
+   {
+    "title": "City of Long Beach — Rosie the Riveter Park",
+    "url": "https://www.longbeach.gov/park/park-and-facilities/directory/rosie-the-riveter-park/"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "summary": "Bean and beet fields until the late 1950s. When the runway was lengthened and Lakewood Boulevard was moved east, the city built a golf course here in 1959 as a buffer between the planes and the houses east of Clark Avenue. A corner became a small park, renamed Rosie the Riveter Park in 2007 after the women of the Douglas plant.",
+  "timeline": [
+   {
+    "year": 1959,
+    "text": "Golf course built as a noise buffer."
+   },
+   {
+    "year": 2007,
+    "text": "Rosie the Riveter Park named (24 March)."
+   }
+  ]
+ },
+ "long-beach-airport": {
+  "founded": 1923,
+  "founded_note": "city bought the first 150 acres",
+  "sources": [
+   {
+    "title": "Long Beach Airport — Aviation history",
+    "url": "https://longbeach.gov/lgb/about-us/airport-history/"
+   },
+   {
+    "title": "Long Beach Airport — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Long_Beach_Airport"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "summary": "It began as 150 acres by the railroad at Spring and Cherry in 1923, reached 500 acres by 1941 and over 1,100 today. Each step pulled in the next: the field brought the military, the military brought the Douglas plant, and the plant’s jets brought the 10,000-foot runway and its road tunnels. A noise ordinance of 1981 has kept airline traffic small. Oil tanks, factories and, later, offices filled its south side.",
+  "timeline": [
+   {
+    "year": 1923,
+    "text": "City buys 150 acres."
+   },
+   {
+    "year": 1938,
+    "text": "New runways with WPA money."
+   },
+   {
+    "year": 1941,
+    "text": "500 acres; terminal finished."
+   },
+   {
+    "year": 1959,
+    "text": "Long runway with road tunnels."
+   },
+   {
+    "year": 1981,
+    "text": "Noise ordinance."
+   },
+   {
+    "year": 2012,
+    "text": "New concourse."
+   }
+  ]
+ },
+ "kilroy-airport-center": {
+  "founded": 1986,
+  "founded_note": "first building 1986",
+  "sources": [
+   {
+    "title": "Bisnow — Kilroy Airport Center",
+    "url": "https://bisnow.com/los-angeles/news/office/kilroy-airport-center-lands-a-toby-david-foley-recognized-62053"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ],
+  "summary": "An office park squeezed between the runway and the I-405. The buildings went up from 1986 on about 50 acres, when the aircraft business was still large and freeway-side offices were in demand.",
+  "timeline": [
+   {
+    "year": 1986,
+    "text": "First buildings completed."
+   }
+  ]
+ }
+}

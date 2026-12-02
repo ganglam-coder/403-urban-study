@@ -1,0 +1,677 @@
+[
+ {
+  "id": "sp-main",
+  "name": "Southern Pacific main line (now Metrolink Valley and River lines)",
+  "short": "Southern Pacific",
+  "category": "Freight & passenger rail",
+  "kind": "rail",
+  "year": 1876,
+  "year_label": "through trains from 1876",
+  "confidence": "high",
+  "summary": "The first modern line through the valley. A track ran north from Los Angeles to San Fernando, and in September 1876 it was joined to the line from San Francisco. It took the flat strip between the river and the foot of Mt. Washington. San Fernando Road, the rail yard and the factories all line up with it, and the street grids on both sides turn to follow it. Metrolink and Amtrak trains use it today.",
+  "timeline": [
+   {
+    "year": 1873,
+    "text": "Southern Pacific takes over the local railroad."
+   },
+   {
+    "year": 1876,
+    "text": "Connected to San Francisco (5 September)."
+   },
+   {
+    "year": 1996,
+    "text": "Southern Pacific merges into Union Pacific."
+   }
+  ],
+  "sources": [
+   {
+    "title": "River Station — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/River_Station"
+   },
+   {
+    "title": "The River Project — Taylor Yard: The Railroad, 1920s–1980s",
+    "url": "https://www.theriverproject.org/taylor-yard/the-railroad"
+   }
+  ],
+  "w": 4,
+  "half_m": 14,
+  "select": [
+   {
+    "layer": "rail",
+    "prop": "name",
+    "in": [
+     "Metrolink Valley Subdivision",
+     "Metrolink River Subdivision"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "la-river-natural",
+  "name": "Los Angeles River — natural bed (before the channel)",
+  "short": "LA River (natural bed)",
+  "category": "Water (historic)",
+  "kind": "water",
+  "year": 1800,
+  "year_label": "before 1938",
+  "confidence": "approximate (from the 1928 photo)",
+  "summary": "Until the 1930s the river ran here in a wide sandy bed that shifted with each flood. The 1914 flood destroyed the big pigeon farm on its bank, then a well-known tourist sight. Drawn as a band about 120 m wide along today’s channel, checked against the 1928 photo.",
+  "timeline": [
+   {
+    "year": 1914,
+    "text": "Flood destroys the Los Angeles Pigeon Farm."
+   },
+   {
+    "year": 1928,
+    "text": "Aerial photo: braided sandy bed."
+   }
+  ],
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "Eric Brightwell — Exploring Glassell Park",
+    "url": "https://ericbrightwell.com/2014/08/05/breadbaskets-and-head-gaskets-exploring-glassell-park/"
+   },
+   {
+    "title": "LA County Public Works — History of the Los Angeles River",
+    "url": "https://www.dpw.lacounty.gov/wmd/watershed/LA/History.cfm"
+   }
+  ],
+  "w": 3,
+  "end": 1938,
+  "natural": 1,
+  "buffer_m": 60,
+  "select": [
+   {
+    "layer": "water_lines",
+    "prop": "name",
+    "in": [
+     "Los Angeles River"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eagle-rock-car",
+  "name": "Los Angeles Railway, Eagle Rock streetcar (line E, later 5)",
+  "short": "Eagle Rock streetcar",
+  "category": "Streetcar (gone)",
+  "kind": "rail",
+  "year": 1906,
+  "year_label": "1906 · replaced by buses 1955",
+  "confidence": "medium-high",
+  "summary": "This line turned farms and empty hillsides into suburbs. Cars ran from downtown up Cypress Avenue and the middle of Eagle Rock Boulevard. Its power station on Huron Street (1906) still stands. In 1909 neighbors formed the Cypress Park Improvement Association and asked the railway to put “Cypress Park” on the cars. Eagle Rock Boulevard is extra wide because the tracks ran in its middle. Sources differ on the route through Cypress Park; it is simplified here.",
+  "timeline": [
+   {
+    "year": 1906,
+    "text": "Line and Huron Street power station built."
+   },
+   {
+    "year": 1909,
+    "text": "Residents organize as “Cypress Park”."
+   },
+   {
+    "year": 1920,
+    "text": "Joined with the Hawthorne line as line E."
+   },
+   {
+    "year": 1955,
+    "text": "Buses replace the cars."
+   }
+  ],
+  "sources": [
+   {
+    "title": "5 (Los Angeles Railway) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/5_(Los_Angeles_Railway)"
+   },
+   {
+    "title": "Homestead Museum — Cypress Park, October 1909",
+    "url": "https://homesteadmuseum.blog/2020/10/13/a-birds-eye-view-of-cypress-park-from-elysian-park-los-angeles-october-1909/"
+   },
+   {
+    "title": "Cypress Park, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cypress_Park,_Los_Angeles"
+   },
+   {
+    "title": "Eric Brightwell — Exploring Glassell Park",
+    "url": "https://ericbrightwell.com/2014/08/05/breadbaskets-and-head-gaskets-exploring-glassell-park/"
+   }
+  ],
+  "w": 3,
+  "end": 1955,
+  "half_m": 8,
+  "fg": 0,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Eagle Rock Boulevard"
+    ]
+   },
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Cypress Avenue"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "taylor-yard",
+  "name": "Taylor Yard (Southern Pacific freight yard)",
+  "short": "Taylor Yard",
+  "category": "Freight rail (gone)",
+  "kind": "rail",
+  "year": 1923,
+  "year_label": "land bought 1911 · yard from about 1923 · closed 1985",
+  "confidence": "medium (sources differ on the start)",
+  "summary": "The biggest thing ever built here: a freight yard three kilometers long between San Fernando Road and the river. Southern Pacific bought the Taylor feed mill land in 1911. Most accounts date the working yard to the early 1920s, when the older yards near downtown were full, and its shops to the early 1930s. About 5,000 people worked here in the 1950s. It cut the neighborhoods on the east side off from the river completely. Trains were rerouted over Cajon Pass in the 1960s, the West Colton yard opened in 1973, and Taylor Yard closed on 14 November 1985. The outline is drawn from the 1956 photo.",
+  "timeline": [
+   {
+    "year": 1911,
+    "text": "Southern Pacific buys the site."
+   },
+   {
+    "year": 1923,
+    "text": "Yard established (date from local histories)."
+   },
+   {
+    "year": 1949,
+    "text": "Rebuilt."
+   },
+   {
+    "year": 1973,
+    "text": "West Colton yard takes over much of the work."
+   },
+   {
+    "year": 1985,
+    "text": "Closed (14 November)."
+   },
+   {
+    "year": 1988,
+    "text": "Buildings bulldozed."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Taylor Yard — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taylor_Yard"
+   },
+   {
+    "title": "The River Project — Taylor Yard: The Railroad, 1920s–1980s",
+    "url": "https://www.theriverproject.org/taylor-yard/the-railroad"
+   },
+   {
+    "title": "Eric Brightwell — Exploring Glassell Park",
+    "url": "https://ericbrightwell.com/2014/08/05/breadbaskets-and-head-gaskets-exploring-glassell-park/"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "w": 3,
+  "end": 1985,
+  "half_m": 1,
+  "polygon": [
+   [
+    -118.2478,
+    34.1118
+   ],
+   [
+    -118.2468,
+    34.1118
+   ],
+   [
+    -118.2436,
+    34.1085
+   ],
+   [
+    -118.2405,
+    34.1052
+   ],
+   [
+    -118.2385,
+    34.103
+   ],
+   [
+    -118.2365,
+    34.1005
+   ],
+   [
+    -118.2345,
+    34.0978
+   ],
+   [
+    -118.2325,
+    34.0955
+   ],
+   [
+    -118.2305,
+    34.0932
+   ],
+   [
+    -118.228,
+    34.09
+   ],
+   [
+    -118.2265,
+    34.0868
+   ],
+   [
+    -118.2262,
+    34.084
+   ],
+   [
+    -118.2268,
+    34.0826
+   ],
+   [
+    -118.2274,
+    34.083
+   ],
+   [
+    -118.2276,
+    34.086
+   ],
+   [
+    -118.2284,
+    34.089
+   ],
+   [
+    -118.23,
+    34.0915
+   ],
+   [
+    -118.2322,
+    34.0937
+   ],
+   [
+    -118.235,
+    34.0945
+   ],
+   [
+    -118.2376,
+    34.0953
+   ],
+   [
+    -118.2395,
+    34.0972
+   ],
+   [
+    -118.241,
+    34.0995
+   ],
+   [
+    -118.2413,
+    34.102
+   ],
+   [
+    -118.2416,
+    34.104
+   ],
+   [
+    -118.2432,
+    34.1062
+   ],
+   [
+    -118.2478,
+    34.1118
+   ]
+  ]
+ },
+ {
+  "id": "us-99",
+  "name": "San Fernando Road (US 99)",
+  "short": "San Fernando Rd / US 99",
+  "category": "Highway",
+  "kind": "road",
+  "year": 1926,
+  "year_label": "old road · US 99 from 1926",
+  "confidence": "high (number); the road is older",
+  "summary": "The old road beside the railroad became part of US 99, the main highway down the West Coast, in 1926. Bakeries, dairies and small factories lined it, with the tracks behind them. It lost the through traffic when the Golden State Freeway was finished in 1962.",
+  "timeline": [
+   {
+    "year": 1926,
+    "text": "Part of the new US 99."
+   },
+   {
+    "year": 1962,
+    "text": "US 99 moves to the Golden State Freeway."
+   }
+  ],
+  "sources": [
+   {
+    "title": "California Highways — Route 5",
+    "url": "https://www.cahighways.org/ROUTE005.html"
+   },
+   {
+    "title": "Eric Brightwell — Exploring Glassell Park",
+    "url": "https://ericbrightwell.com/2014/08/05/breadbaskets-and-head-gaskets-exploring-glassell-park/"
+   }
+  ],
+  "w": 3,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "North San Fernando Road"
+    ],
+    "cls": [
+     "arterial"
+    ]
+   }
+  ],
+  "shape_kind": "road"
+ },
+ {
+  "id": "figueroa-viaduct",
+  "name": "Figueroa Street Viaduct and Arroyo Seco Parkway (SR-110)",
+  "short": "Arroyo Seco Parkway",
+  "category": "Freeway",
+  "kind": "road",
+  "year": 1937,
+  "year_label": "viaduct 1937 · parkway 1940 · widened 1943",
+  "confidence": "high",
+  "summary": "The first freeway in the West. The viaduct over the river opened in mid-1937 and continued the new Figueroa Street tunnels through Elysian Park. The parkway from Pasadena opened on 30 December 1940 and ran straight onto it. A separate southbound road and bridge followed in 1943. It closed off Cypress Park on the south side.",
+  "timeline": [
+   {
+    "year": 1936,
+    "text": "Last Figueroa tunnel opens."
+   },
+   {
+    "year": 1937,
+    "text": "Viaduct opens."
+   },
+   {
+    "year": 1940,
+    "text": "Parkway opens (30 December)."
+   },
+   {
+    "year": 1943,
+    "text": "Separate southbound road and bridge."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Arroyo Seco Parkway — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Arroyo_Seco_Parkway"
+   }
+  ],
+  "w": 5,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Arroyo Seco Parkway"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "la-river",
+  "name": "Los Angeles River flood-control channel (Glendale Narrows)",
+  "short": "LA River channel",
+  "category": "Water / flood control",
+  "kind": "water",
+  "year": 1938,
+  "year_label": "built about 1936–1944",
+  "confidence": "medium (aerial-dated)",
+  "summary": "After the flood of March 1938 the Corps of Engineers channelized the whole river, a job of about 20 years. Here the new straight banks are already visible on the June 1938 photo and finished on the 1944 one. The banks are concrete and grouted stone, but the bottom was left natural. That is why this is one of the few stretches with trees and birds, and why the river’s revival started here. The land behind the banks became safe to build on and was quickly filled.",
+  "timeline": [
+   {
+    "year": 1938,
+    "text": "Great flood (March); new banks visible on the June photo."
+   },
+   {
+    "year": 1944,
+    "text": "Channel complete on the aerial photo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "US Army Corps of Engineers — Los Angeles River (archived)",
+    "url": "https://webarchive.library.unt.edu/web/20161019145037/http://www.spl.usace.army.mil/Missions/Asset-Management/Los-Angeles-River"
+   },
+   {
+    "title": "LA County Public Works — History of the Los Angeles River",
+    "url": "https://www.dpw.lacounty.gov/wmd/watershed/LA/History.cfm"
+   }
+  ],
+  "w": 7,
+  "select": [
+   {
+    "layer": "water_lines",
+    "prop": "name",
+    "in": [
+     "Los Angeles River"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sr-2",
+  "name": "Glendale Freeway (SR-2)",
+  "short": "Glendale Fwy",
+  "category": "Freeway",
+  "kind": "road",
+  "year": 1958,
+  "year_label": "first part 1958 · I-5 junction January 1962",
+  "confidence": "high",
+  "summary": "The first 1.1-mile piece, from Glendale Boulevard over the river to Avenue 36, opened in 1958 and replaced much of Fletcher Drive as Route 2. The junction with the Golden State Freeway opened in January 1962. The freeway was meant to continue to Hollywood, but that part was never built. It is now the north edge of the study area.",
+  "timeline": [
+   {
+    "year": 1957,
+    "text": "Contract awarded (February)."
+   },
+   {
+    "year": 1958,
+    "text": "Glendale Boulevard to Avenue 36 opens."
+   },
+   {
+    "year": 1962,
+    "text": "Junction with the Golden State Freeway opens (January)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Gribblenation — California State Route 2 on the Glendale Freeway",
+    "url": "https://gribblenation.org/2020/02/california-state-route-2-on-glendale.html"
+   }
+  ],
+  "w": 5,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "ref",
+    "in": [
+     "CA 2"
+    ],
+    "cls": [
+     "freeway"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-5",
+  "name": "Golden State Freeway (I-5)",
+  "short": "I-5",
+  "category": "Freeway",
+  "kind": "road",
+  "year": 1961,
+  "year_label": "opened spring 1961 · finished late 1962",
+  "confidence": "high",
+  "summary": "It was built along Riverside Drive at the foot of Elysian Park. The part by Elysian Valley opened in spring 1961, and the last piece, with the river bridge and the junction with the Pasadena Freeway, in late 1962. It took homes and most of the neighborhood’s shopping street, and left Elysian Valley shut in between the freeway and the river.",
+  "timeline": [
+   {
+    "year": 1961,
+    "text": "Section along Riverside Drive opens (spring)."
+   },
+   {
+    "year": 1962,
+    "text": "Last section and river bridge open (late in the year)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "California Highways — Route 5",
+    "url": "https://www.cahighways.org/ROUTE005.html"
+   },
+   {
+    "title": "Elysian Valley, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Elysian_Valley,_Los_Angeles"
+   },
+   {
+    "title": "Eric Brightwell — Exploring Elysian Valley",
+    "url": "https://ericbrightwell.com/2009/06/20/california-fools-gold-exploring-elysian-valley-aka-frogtown/"
+   }
+  ],
+  "w": 5,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Golden State Freeway"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metrolink-cmf",
+  "name": "Metrolink Central Maintenance Facility",
+  "short": "Metrolink shops",
+  "category": "Commuter rail",
+  "kind": "rail",
+  "year": 1991,
+  "year_label": "1991",
+  "confidence": "high",
+  "summary": "Commuter trains took over the south end of the closed yard in 1991. It was built without public notice, and the lawsuit that followed started the public planning for the rest of the yard. It is the last working part of Taylor Yard. Residents still press Metrolink about air quality.",
+  "timeline": [
+   {
+    "year": 1991,
+    "text": "Operations begin."
+   },
+   {
+    "year": 1992,
+    "text": "Agreement with the city and county."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Metrolink — Central Maintenance Facility",
+    "url": "https://metrolinktrains.com/community-main/cmf/"
+   },
+   {
+    "title": "The River Project — Taylor Yard parcel map",
+    "url": "https://theriverproject.org/taylor-yard/parcel-map"
+   }
+  ],
+  "w": 3,
+  "half_m": 8,
+  "select": [
+   {
+    "layer": "rail",
+    "prop": "kind",
+    "in": [
+     "yard"
+    ],
+    "bbox": [
+     -118.23,
+     34.0815,
+     -118.2255,
+     34.0925
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-line",
+  "name": "Metro A Line (opened as the Gold Line)",
+  "short": "Metro A Line",
+  "category": "Light rail",
+  "kind": "rail",
+  "year": 2003,
+  "year_label": "26 July 2003",
+  "confidence": "high",
+  "summary": "Light rail to Pasadena, on an old railroad line along the east edge of the area. Lincoln/Cypress station at Avenue 26 and Heritage Square station are the closest stops.",
+  "timeline": [
+   {
+    "year": 2003,
+    "text": "Opens (26 July)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Lincoln/Cypress station — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lincoln/Cypress_station"
+   }
+  ],
+  "w": 4,
+  "half_m": 8,
+  "select": [
+   {
+    "layer": "rail",
+    "prop": "name",
+    "in": [
+     "Metro A Line"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "taylor-bridge",
+  "name": "Taylor Yard Bridge (walking and cycling)",
+  "short": "Taylor Yard Bridge",
+  "category": "Walking & cycling",
+  "kind": "road",
+  "year": 2022,
+  "year_label": "March 2022",
+  "confidence": "high",
+  "summary": "A 400-foot bridge that links Elysian Valley to the Taylor Yard side of the river. The $20.8 million project is part of the city’s plan to turn the river into a chain of parks.",
+  "timeline": [
+   {
+    "year": 2019,
+    "text": "Construction starts."
+   },
+   {
+    "year": 2022,
+    "text": "Opens (March)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Taylor Yard — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taylor_Yard"
+   },
+   {
+    "title": "Elysian Valley, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Elysian_Valley,_Los_Angeles"
+   }
+  ],
+  "w": 5,
+  "half_m": 4,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Taylor Yard Bridge"
+    ]
+   }
+  ],
+  "shape_kind": "road"
+ }
+]

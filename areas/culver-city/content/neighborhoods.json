@@ -1,0 +1,457 @@
+{
+ "del-rey": {
+  "founded": 1902,
+  "founded_note": "grew along the 1902 streetcar; two thirds of buildings 1940–1959",
+  "summary": "The flat land between Culver City and the marina, named after the streetcar line to Playa del Rey. Its north side was laid out in streets by 1927, partly on farm lots, but most of it stayed market gardens, with summer celery as the main crop, well into the 1950s. Mexican American and Japanese American families lived and farmed here from the beginning. Federal housing maps of the 1930s gave it a low grade because races were not kept apart, and in 1942 the Japanese families were forced into camps. Two thirds of the houses date from the 1940s and 50s. The last big fields disappeared after the Marina Freeway.",
+  "timeline": [
+   {
+    "year": 1902,
+    "text": "Streetcar from Culver City to Playa del Rey."
+   },
+   {
+    "year": 1926,
+    "text": "Barnes City, on its north edge, votes to join Los Angeles."
+   },
+   {
+    "year": 1942,
+    "text": "Japanese American residents forced out."
+   },
+   {
+    "year": 1956,
+    "text": "Aerial photo: fields still cover the south."
+   },
+   {
+    "year": 1968,
+    "text": "Marina Freeway."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Del Rey, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Del_Rey,_Los_Angeles"
+   },
+   {
+    "title": "LAist — Barnes City, the circus town",
+    "url": "https://laist.com/news/la-history/la-culver-city-del-rey-barnes-city-westside-circus"
+   },
+   {
+    "title": "Redondo Beach via Playa del Rey Line — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Redondo_Beach_via_Playa_del_Rey_Line"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "culver-city-culver-west-and-washington-boulevard": {
+  "founded": 1920,
+  "founded_note": "first large group of houses 1920s; median building 1947",
+  "summary": "A narrow arm of Culver City that runs west along Washington Boulevard to the edge of Venice, with a small neighborhood, Culver West, hanging below it. It shows how the city grew: by more than 40 small annexations. In 1925 one of them reached for the winter home of the Al G. Barnes circus at Washington and McLaughlin. Barnes answered by founding his own town. Barnes City became official on 13 February 1926, with about 400 voters, and lasted seven months before its residents chose Los Angeles instead. The border has been jagged ever since. Culver City itself was founded as a whites-only town.",
+  "timeline": [
+   {
+    "year": 1917,
+    "text": "Culver City incorporated (20 September)."
+   },
+   {
+    "year": 1920,
+    "text": "Barnes circus moves its winter quarters here."
+   },
+   {
+    "year": 1926,
+    "text": "Barnes City exists from February to September."
+   },
+   {
+    "year": 1927,
+    "text": "Aerial photo: small houses in rows of trees in Culver West."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LAist — Barnes City, the circus town",
+    "url": "https://laist.com/news/la-history/la-culver-city-del-rey-barnes-city-westside-circus"
+   },
+   {
+    "title": "Culver City, California — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Culver_City,_California"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "culver-city-slauson-park": {
+  "founded": 1950,
+  "founded_note": "Assessor: 268 of 277 buildings from the 1950s",
+  "summary": "One tract of small houses between Ballona Creek and the San Diego Freeway, built almost entirely in the first years of the 1950s on vegetable fields that are still visible on the 1947 photo. The freeway was cut along its edge about ten years later. I found no written history of this tract; the description comes from the Assessor records and the photos.",
+  "timeline": [
+   {
+    "year": 1947,
+    "text": "Fields on the aerial photo."
+   },
+   {
+    "year": 1951,
+    "text": "Median building year."
+   },
+   {
+    "year": 1961,
+    "text": "I-405 built on its east side."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "Interstate 405 (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Interstate_405_(California)"
+   }
+  ]
+ },
+ "mar-vista-gardens": {
+  "founded": 1954,
+  "founded_note": "public housing finished 1954",
+  "summary": "A public housing project of 62 buildings and 601 apartments, the westernmost large one in Los Angeles, designed by Albert Criz under the Housing Act of 1949. Its rows follow the curve of the Sepulveda Channel. The first families were mostly white; by the 1960s most were Latino. Today it is home to more than 1,800 people. It is the place in the study area where the low-income housing of the 1950s is still standing and still used as such. The outline here also takes in some streets beside it.",
+  "timeline": [
+   {
+    "year": 1949,
+    "text": "Federal Housing Act."
+   },
+   {
+    "year": 1954,
+    "text": "Completed."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Mar Vista Gardens — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mar_Vista_Gardens"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "glencoe-and-maxella-marina-arts-district": {
+  "founded": 1950,
+  "founded_note": "factories from the 1950s; median building 1974",
+  "summary": "Small factories and workshops that replaced the gardens beside Lincoln Boulevard from the 1950s, helped by the highway and, after 1965, by the new marina across the road. Since 2000 many have become lofts, offices and apartment blocks, and the number of residents has quadrupled, from about 900 to about 3,500. I found no written history; this comes from the Assessor records, census and photos.",
+  "timeline": [
+   {
+    "year": 1947,
+    "text": "A few sheds between fields on the aerial photo."
+   },
+   {
+    "year": 1965,
+    "text": "Marina del Rey harbor dedicated (10 April)."
+   },
+   {
+    "year": 2000,
+    "text": "Conversion to lofts and apartments begins."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "Marina del Rey — History",
+    "url": "https://visitmdr.com/about-the-marina"
+   }
+  ]
+ },
+ "ballona-wetlands-area-c": {
+  "founded": 2004,
+  "founded_note": "never built on; state reserve since 2004",
+  "summary": "The only large open ground left in the study area. It was farmland and marsh edge until the 1950s, cut by the old railway and streetcar lines, and lay unused after that. It belonged to the Hughes lands that were meant to become Playa Vista. Residents fought the first high-rise plan of 1978 and the Friends of Ballona Wetlands went to court in 1984. In the settlements that followed the state got this land, and in September 2004 it was handed to the state wildlife department as “Area C” of the Ballona Wetlands.",
+  "timeline": [
+   {
+    "year": 1978,
+    "text": "Friends of Ballona Wetlands founded."
+   },
+   {
+    "year": 1984,
+    "text": "Lawsuit against the approval of the first plan."
+   },
+   {
+    "year": 2003,
+    "text": "State buys the main wetlands, west of Lincoln Boulevard (December)."
+   },
+   {
+    "year": 2004,
+    "text": "Area C goes to the wildlife department (September)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Friends of Ballona Wetlands — Our history",
+    "url": "https://www.ballonafriends.org/our-history"
+   },
+   {
+    "title": "California Coastal Conservancy — Ballona Wetlands (December 2004)",
+    "url": "https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2004/0412/0412Board06_Ballona_Wetlands.pdf"
+   },
+   {
+    "title": "Ballona Wetlands — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ballona_Wetlands"
+   },
+   {
+    "title": "LA Business Journal — Playa Vista timeline (28 October 2001)",
+    "url": "https://labusinessjournal.com/?p=3321"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "mesmer-and-centinela": {
+  "founded": 1920,
+  "founded_note": "streets laid out by 1927; most houses 1950s",
+  "summary": "A triangle of small houses named after the old Mesmer station on the Ballona railway. Its streets were already drawn across the bean fields on the 1927 photo, but they stayed almost empty for twenty years. Jobs at the Hughes plant across Jefferson Boulevard began in 1941, and 63% of the buildings went up in the 1950s. The edge along Jefferson became shops and offices.",
+  "timeline": [
+   {
+    "year": 1892,
+    "text": "Mesmer station mentioned in a railroad charter."
+   },
+   {
+    "year": 1927,
+    "text": "Empty streets on the aerial photo."
+   },
+   {
+    "year": 1941,
+    "text": "Hughes plant opens across the road."
+   },
+   {
+    "year": 1952,
+    "text": "Median building year."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Venice–Inglewood Line — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Venice%E2%80%93Inglewood_Line"
+   },
+   {
+    "title": "Hughes Airport (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hughes_Airport_(California)"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "jefferson-and-beatrice-factories": {
+  "founded": 1962,
+  "founded_note": "Assessor: no building before the 1960s; median 1973",
+  "summary": "Large industrial blocks on the last vegetable fields north of the Hughes runway. On the 1965 photo they are still crops. They were built up in a few years after the Marina Freeway opened, half of them in the 1970s. Many now hold technology and media offices, an overflow of Playa Vista across the street.",
+  "timeline": [
+   {
+    "year": 1965,
+    "text": "Still fields on the aerial photo."
+   },
+   {
+    "year": 1968,
+    "text": "Marina Freeway opens beside it."
+   },
+   {
+    "year": 1973,
+    "text": "Median building year."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "Gribblenation — California State Route 90",
+    "url": "https://www.gribblenation.org/2022/06/california-state-route-90.html"
+   }
+  ]
+ },
+ "playa-vista": {
+  "founded": 1941,
+  "founded_note": "Hughes Aircraft 1941; homes from 2002",
+  "summary": "For 45 years one man’s airfield, now a dense new town. Howard Hughes bought the land in 1940, built his plant in 1941 and the Spruce Goose in its great hangar. After his death his heirs planned a billion-dollar high-rise district (1978). It took 23 years of lawsuits, bankruptcies and smaller plans, and a failed DreamWorks studio (1995–99), before the first homes were finished. Methane in the ground and Native American graves found during construction added to the dispute. About 11,600 people lived here in 2020, against none in 2000. The old hangars, called the Hercules Campus, were restored from 2010 and became offices for technology and media companies, including Google.",
+  "timeline": [
+   {
+    "year": 1940,
+    "text": "Howard Hughes buys the land."
+   },
+   {
+    "year": 1941,
+    "text": "Plant opens."
+   },
+   {
+    "year": 1978,
+    "text": "First plan for a high-rise district."
+   },
+   {
+    "year": 1985,
+    "text": "Airfield closes."
+   },
+   {
+    "year": 1993,
+    "text": "City approves a smaller first phase."
+   },
+   {
+    "year": 2000,
+    "text": "Construction of homes starts (February)."
+   },
+   {
+    "year": 2002,
+    "text": "Community opens."
+   },
+   {
+    "year": 2010,
+    "text": "Ratkovich Company buys the old Hughes buildings."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Playa Vista, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Playa_Vista,_Los_Angeles"
+   },
+   {
+    "title": "LA Business Journal — Playa Vista timeline (28 October 2001)",
+    "url": "https://labusinessjournal.com/?p=3321"
+   },
+   {
+    "title": "Hughes Airport (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hughes_Airport_(California)"
+   },
+   {
+    "title": "Los Angeles Conservancy — Hercules Campus",
+    "url": "https://www.laconservancy.org/locations/hercules-campus"
+   },
+   {
+    "title": "The Real Deal — A gander at the Spruce Goose (October 2018)",
+    "url": "https://therealdeal.com/magazine/la-october-2018/a-gander-at-the-spruce-goose/"
+   },
+   {
+    "title": "Friends of Ballona Wetlands — Our history",
+    "url": "https://www.ballonafriends.org/our-history"
+   }
+  ]
+ },
+ "westchester-kentwood": {
+  "founded": 1941,
+  "founded_note": "Kentwood announced 1941; 93% of buildings 1940–1959",
+  "summary": "An empty plateau of grain and bean fields until 1940, then one of the fastest building sites in the city. Four developers laid out Westchester at the same time, for workers at the aircraft plants around the airport; Kentwood, announced in 1941 by Frank H. Ayres & Son, is the part north of Manchester. The 1947 photo catches it half built, with rows of finished houses, bare streets and open field side by side. After the war the Kaiser Community Homes company here claimed ten houses a day. Streets curve with the edge of the bluff and the filled gullies. With 30,000 people, Westchester still had no police or fire station.",
+  "timeline": [
+   {
+    "year": 1930,
+    "text": "Sepulveda Boulevard crosses the fields."
+   },
+   {
+    "year": 1941,
+    "text": "Kentwood announced."
+   },
+   {
+    "year": 1947,
+    "text": "Half built on the aerial photo."
+   },
+   {
+    "year": 1956,
+    "text": "Complete on the aerial photo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Westchester, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Westchester,_Los_Angeles"
+   },
+   {
+    "title": "L.A. Street Names — Kentwood Avenue",
+    "url": "https://lastreetnames.com/street/kentwood-avenue/"
+   },
+   {
+    "title": "Calisphere — Kaiser Community Homes, Westchester (Herald Examiner photo)",
+    "url": "https://calisphere.org/item/75c052a66aa4e0c96d3a108fc704abb6"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "loyola-marymount-university": {
+  "founded": 1928,
+  "founded_note": "ground broken May 1928; campus opened 1929",
+  "summary": "In 1927 Harry Culver, the founder of Culver City, offered the Jesuits about 100 acres on the bluff for free if they built two university buildings within two years. Ground was broken in May 1928 and the college moved in 1929. He hoped the college would sell the lots around it, his Del Rey Hills. The Depression stopped that: on the 1938 photo two buildings and an empty street grid stand alone in the fields. The houses came only with the aircraft plants of the 1940s. The college merged with Marymount in 1973 and has since spread west to Lincoln Boulevard.",
+  "timeline": [
+   {
+    "year": 1927,
+    "text": "Harry Culver offers the land."
+   },
+   {
+    "year": 1928,
+    "text": "Ground broken (May)."
+   },
+   {
+    "year": 1929,
+    "text": "Campus opens."
+   },
+   {
+    "year": 1938,
+    "text": "Nearly empty streets on the aerial photo."
+   },
+   {
+    "year": 1973,
+    "text": "Merges with Marymount College."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LMU Newsroom — Jesuits celebrate 90 years on the bluff",
+    "url": "https://newsroom.lmu.edu/administrative/jesuits-celebrate-90-years-on-the-bluff/"
+   },
+   {
+    "title": "LMU Magazine — Our neighborhood ghost town",
+    "url": "https://magazine.lmu.edu/articles/our-neighborhood-ghost-town/"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ }
+}

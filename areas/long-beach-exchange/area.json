@@ -1,0 +1,880 @@
+{
+  "id": "long-beach-exchange",
+  "title": "Long Beach Exchange",
+  "subtitle": "Urban study — Long Beach Exchange, the airport and the former Douglas aircraft plant, Long Beach / Lakewood",
+  "context_buffer_m": 1200,
+  "boundary_snap": {
+    "max_out": 1,
+    "sliver_m": 60,
+    "smooth_m": 25,
+    "note": "traced from \"long beach exchange.jpg\": Cherry Ave, Del Amo Blvd, Clark Ave and I-405"
+  },
+  "sources": {
+    "buildings": {
+      "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines_(2020)/FeatureServer/0",
+      "fields": "BLD_ID,HEIGHT,AREA,CODE",
+      "clip": "boundary"
+    },
+    "parcels": {
+      "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0",
+      "fields": "AIN,SitusFullAddress,UseCode,UseType,UseDescription,YearBuilt1,EffectiveYear1,Units1,SQFTmain1",
+      "clip": "boundary"
+    },
+    "zoning": {
+      "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Zoning_poly_LA/MapServer/0",
+      "fields": "CITY,ZN24_CITY,ZN24_SCAG,YEAR_ZN",
+      "clip": "boundary"
+    },
+    "jurisdictions": {
+      "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/admin_dist_SDE_DIST_DRP_CITY_COMM_BDY/FeatureServer/0",
+      "fields": "CITY_COMM_NAME,JURISDICTION,TYPE",
+      "clip": "context"
+    },
+    "neighborhoods_longbeach": {
+      "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Neighborhoods/FeatureServer/0",
+      "fields": "NEIGHBOR_NAME",
+      "clip": "none"
+    },
+    "census2020_blocks": {
+      "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_Redistricting_Blocks/FeatureServer/0",
+      "fields": "GEOID,P0010001,P0020002,P0020005,P0020006,P0020007,P0020008,P0020009,P0020010,P0020011",
+      "clip": "context"
+    },
+    "census2020_tracts": {
+      "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_Redistricting_Tracts/FeatureServer/0",
+      "fields": "GEOID,P0010001,P0020002,P0020005,P0020006,P0020007,P0020008,P0020009,P0020010,P0020011",
+      "clip": "context"
+    },
+    "calenviroscreen": {
+      "url": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CalEnviroScreen_4_0_Results_/FeatureServer/0",
+      "fields": "tract,CIscoreP,PollutionP,dieselP,trafficP,pmP,asthmaP,cleanupsP,hazP",
+      "clip": "boundary"
+    }
+  },
+  "census": {
+    "state": "06",
+    "county": "037"
+  },
+  "imagery_margin_m": 700,
+  "imagery_reference": {
+    "esri": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    "lac2006": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer/tile/{z}/{y}/{x}"
+  },
+  "timeline": [
+    {
+      "decade": 1926,
+      "year": 1928,
+      "date": "1928-01",
+      "type": "frames",
+      "flight": "C_300",
+      "source": "Fairchild Aerial Surveys flight C-300, UCSB Library",
+      "frames": [
+        "M-172",
+        "M-187",
+        "M-185",
+        "M-170",
+        "M-173"
+      ],
+      "ref": [
+        "1939",
+        "1947",
+        "lac2006"
+      ],
+      "autocrop": false,
+      "anchors": {
+        "M-172": [
+          [
+            0.43837,
+            0.44008,
+            -118.16419,
+            33.83242
+          ],
+          [
+            0.38328,
+            0.85043,
+            -118.16765,
+            33.81894
+          ],
+          [
+            0.8615,
+            0.49063,
+            -118.14256,
+            33.8301
+          ],
+          [
+            0.2145,
+            0.85935,
+            -118.17634,
+            33.81892
+          ]
+        ],
+        "M-187": [
+          [
+            0.38133,
+            0.6986,
+            -118.14255,
+            33.8107
+          ],
+          [
+            0.37781,
+            0.1152,
+            -118.14256,
+            33.8301
+          ],
+          [
+            0.55363,
+            0.69564,
+            -118.1338,
+            33.8107
+          ],
+          [
+            0.55128,
+            0.05317,
+            -118.13387,
+            33.83232
+          ]
+        ],
+        "M-185": [
+          [
+            0.36452,
+            0.42708,
+            -118.14251,
+            33.8469
+          ],
+          [
+            0.36129,
+            0.92835,
+            -118.14256,
+            33.8301
+          ]
+        ]
+      }
+    },
+    {
+      "decade": 1936,
+      "year": 1939,
+      "date": "1939-01",
+      "type": "frames",
+      "flight": "Watson_1661",
+      "source": "Watson flight 1661 (January 1939), UCSB Library",
+      "frames": [
+        "B-2",
+        "B-5",
+        "B-7",
+        "C-2",
+        "C-3",
+        "C-6",
+        "C-8",
+        "D-7",
+        "D-9"
+      ],
+      "ref": [
+        "1947",
+        "1956",
+        "lac2006"
+      ],
+      "autocrop": false,
+      "anchors": {
+        "B-7": [
+          [
+            0.38226,
+            0.65167,
+            -118.16754,
+            33.83243
+          ],
+          [
+            0.5629,
+            0.65167,
+            -118.16419,
+            33.83242
+          ]
+        ],
+        "D-7": [
+          [
+            0.22903,
+            0.3201,
+            -118.14256,
+            33.83234
+          ],
+          [
+            0.69032,
+            0.33385,
+            -118.13387,
+            33.83232
+          ]
+        ],
+        "B-5": [
+          [
+            0.42419,
+            0.74879,
+            -118.16765,
+            33.81894
+          ],
+          [
+            0.42258,
+            0.14188,
+            -118.16764,
+            33.8267
+          ]
+        ],
+        "C-3": [
+          [
+            0.19848,
+            0.75261,
+            -118.15893,
+            33.80442
+          ],
+          [
+            0.57824,
+            0.754,
+            -118.15136,
+            33.80443
+          ]
+        ],
+        "D-9": [
+          [
+            0.25323,
+            0.11979,
+            -118.14255,
+            33.84308
+          ],
+          [
+            0.25484,
+            0.67948,
+            -118.14255,
+            33.83615
+          ]
+        ]
+      }
+    },
+    {
+      "decade": 1946,
+      "year": 1947,
+      "date": "1947-05",
+      "type": "frames",
+      "flight": "C_11351",
+      "source": "Fairchild Aerial Surveys flight C-11351, UCSB Library",
+      "frames": [
+        "7-90",
+        "7-66",
+        "7-67",
+        "7-91"
+      ],
+      "ref": [
+        "1956",
+        "1965",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1956,
+      "year": 1956,
+      "date": "1956-07",
+      "type": "frames",
+      "flight": "C_22555",
+      "source": "Fairchild Aerial Surveys flight C-22555, UCSB Library",
+      "frames": [
+        "26-36",
+        "25-36",
+        "25-37",
+        "26-37",
+        "27-36"
+      ],
+      "ref": [
+        "1965",
+        "1976",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1966,
+      "year": 1965,
+      "date": "1965-01",
+      "type": "frames",
+      "flight": "PAI_LA_Basin_65",
+      "source": "Pacific Air Industries flight LA Basin 65 and American Aerial Mapping AMI-LA-65, UCSB Library",
+      "frames": [
+        "1933-01-32"
+      ],
+      "ref": [
+        "1976",
+        "1986",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1976,
+      "year": 1976,
+      "date": "1976-02",
+      "type": "frames",
+      "flight": "TG_7600",
+      "source": "Teledyne Geotronics flight TG-7600, UCSB Library",
+      "frames": [
+        "4-7",
+        "5-12",
+        "4-8",
+        "3-6"
+      ],
+      "ref": [
+        "1986",
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1986,
+      "year": 1986,
+      "date": "1986-03",
+      "type": "frames",
+      "flight": "AMI_LA_86",
+      "source": "American Aerial Mapping flight AMI-LA-86, UCSB Library",
+      "frames": [
+        "12160",
+        "12159",
+        "12165"
+      ],
+      "ref": [
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1996,
+      "year": 1994,
+      "date": "1994-06",
+      "type": "frames",
+      "flight": "NAPP_2C",
+      "source": "USGS National Aerial Photography Program (NAPP), UCSB Library",
+      "frames": [
+        "6858-81",
+        "6858-82"
+      ],
+      "ref": [
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 2006,
+      "year": 2006,
+      "date": "2006",
+      "source": "LA County LARIAC1 aerial orthophotography (2006)",
+      "type": "tiles",
+      "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 20
+    },
+    {
+      "decade": 2016,
+      "year": 2016,
+      "date": "2016-07",
+      "source": "Maxar WorldView-2 satellite image (9 Jul 2016) via Esri World Imagery Wayback, release 2018-01-08",
+      "type": "tiles",
+      "maxzoom": 19,
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13161/{z}/{y}/{x}"
+    },
+    {
+      "decade": 2026,
+      "year": 2026,
+      "date": "current",
+      "source": "Esri World Imagery, current release (Maxar / local orthophotos)",
+      "type": "tiles",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 19
+    }
+  ],
+  "neighborhoods": {
+    "official": [
+      {
+        "layer": "neighborhoods_longbeach",
+        "name_field": "NEIGHBOR_NAME",
+        "jurisdiction": "City of Long Beach",
+        "source": "City of Long Beach neighborhood boundaries"
+      }
+    ],
+    "rename": {
+      "Unassigned (Claire Del Gardens)": "Claire Del Gardens & All Souls Cemetery",
+      "Unassigned (LBCC)": "Long Beach City College & Douglas east plant",
+      "Unassigned (Douglas Park)": "Douglas Park & LBX",
+      "Unassigned (Skylinks Golf Course)": "Skylinks Golf Course",
+      "Airport Area": "Long Beach Airport",
+      "Unassigned (Kilroy)": "Kilroy Airport Center"
+    },
+    "min_area_km2": 0.08,
+    "custom": [
+      {
+        "name": "Lakewood Country Club Estates",
+        "jurisdictions": [
+          "LAKEWOOD"
+        ],
+        "jurisdiction_label": "City of Lakewood",
+        "source": "Custom: the golf course and the large lots around it (lot sizes and years built, LA County Assessor)",
+        "polygon": [
+          [
+            -118.1599,
+            33.827
+          ],
+          [
+            -118.15,
+            33.827
+          ],
+          [
+            -118.15,
+            33.8322
+          ],
+          [
+            -118.1426,
+            33.8322
+          ],
+          [
+            -118.1426,
+            33.8345
+          ],
+          [
+            -118.1445,
+            33.8372
+          ],
+          [
+            -118.148,
+            33.8404
+          ],
+          [
+            -118.15,
+            33.8414
+          ],
+          [
+            -118.1545,
+            33.8406
+          ],
+          [
+            -118.1557,
+            33.839
+          ],
+          [
+            -118.1563,
+            33.8323
+          ],
+          [
+            -118.1599,
+            33.8323
+          ]
+        ]
+      },
+      {
+        "name": "Lakewood West (Paramount to the railroad)",
+        "jurisdictions": [
+          "LAKEWOOD"
+        ],
+        "jurisdiction_label": "City of Lakewood",
+        "source": "Custom: 1955 tract west of Paramount Blvd (years built, LA County Assessor)",
+        "polygon": [
+          [
+            -118.17,
+            33.8323
+          ],
+          [
+            -118.16005,
+            33.8323
+          ],
+          [
+            -118.16005,
+            33.848
+          ],
+          [
+            -118.17,
+            33.848
+          ]
+        ],
+        "rest": true
+      },
+      {
+        "name": "Lakewood Mutuals",
+        "jurisdictions": [
+          "LAKEWOOD"
+        ],
+        "jurisdiction_label": "City of Lakewood",
+        "source": "Custom: 1951–52 houses between Paramount and Lakewood Blvds (years built, LA County Assessor; name after the Lakewood Park Mutual Homes)",
+        "polygon": [
+          [
+            -118.16005,
+            33.8323
+          ],
+          [
+            -118.133,
+            33.8323
+          ],
+          [
+            -118.133,
+            33.848
+          ],
+          [
+            -118.16005,
+            33.848
+          ]
+        ],
+        "rest": true
+      },
+      {
+        "name": "Lakewood industrial strip (Cover Street)",
+        "jurisdictions": [
+          "LAKEWOOD"
+        ],
+        "jurisdiction_label": "City of Lakewood",
+        "source": "Custom: Lakewood south of Carson St, outside the golf course",
+        "polygon": [
+          [
+            -118.17,
+            33.819
+          ],
+          [
+            -118.133,
+            33.819
+          ],
+          [
+            -118.133,
+            33.8323
+          ],
+          [
+            -118.17,
+            33.8323
+          ]
+        ],
+        "rest": true
+      }
+    ]
+  },
+  "milestones": [
+    [
+      1891,
+      "LA Terminal Railway"
+    ],
+    [
+      1923,
+      "Daugherty Field"
+    ],
+    [
+      1933,
+      "Lakewood Blvd highway"
+    ],
+    [
+      1941,
+      "Douglas plant"
+    ],
+    [
+      1959,
+      "runway tunnels"
+    ],
+    [
+      1964,
+      "I-405"
+    ],
+    [
+      2006,
+      "Douglas Park"
+    ]
+  ],
+  "shapers": {
+    "channel": "the Los Cerritos Channel"
+  },
+  "dated_uses": [
+    {
+      "id": "Douglas plant (north)",
+      "code": "I",
+      "year": 1941,
+      "end": 2006,
+      "polygon": [
+        [
+          -118.149815,
+          33.832081
+        ],
+        [
+          -118.142904,
+          33.832081
+        ],
+        [
+          -118.142904,
+          33.825155
+        ],
+        [
+          -118.15482,
+          33.825155
+        ],
+        [
+          -118.155773,
+          33.827629
+        ],
+        [
+          -118.151126,
+          33.827629
+        ],
+        [
+          -118.149815,
+          33.830449
+        ],
+        [
+          -118.149815,
+          33.832081
+        ]
+      ]
+    },
+    {
+      "id": "Douglas plant (east)",
+      "code": "I",
+      "year": 1952,
+      "polygon": [
+        [
+          -118.142308,
+          33.830399
+        ],
+        [
+          -118.137959,
+          33.830399
+        ],
+        [
+          -118.137959,
+          33.825155
+        ],
+        [
+          -118.142308,
+          33.825155
+        ],
+        [
+          -118.142308,
+          33.830399
+        ]
+      ]
+    },
+    {
+      "id": "Douglas / C-17 plant (west)",
+      "code": "I",
+      "year": 1968,
+      "polygon": [
+        [
+          -118.16328,
+          33.821297
+        ],
+        [
+          -118.15768,
+          33.821297
+        ],
+        [
+          -118.15768,
+          33.814767
+        ],
+        [
+          -118.164829,
+          33.814767
+        ],
+        [
+          -118.164829,
+          33.818724
+        ],
+        [
+          -118.16328,
+          33.81912
+        ],
+        [
+          -118.16328,
+          33.821297
+        ]
+      ]
+    },
+    {
+      "id": "Lakewood Country Club",
+      "code": "X",
+      "cat": "recreation",
+      "year": 1933,
+      "select": {
+        "layer": "green",
+        "prop": "name",
+        "in": [
+          "Lakewood Country Club"
+        ]
+      }
+    },
+    {
+      "id": "Skylinks Golf Course",
+      "code": "X",
+      "cat": "recreation",
+      "year": 1959,
+      "select": {
+        "layer": "green",
+        "prop": "name",
+        "in": [
+          "Skylinks Golf Course"
+        ]
+      }
+    },
+    {
+      "id": "All Souls Cemetery",
+      "code": "N",
+      "cat": "institutional",
+      "year": 1950,
+      "select": {
+        "layer": "green",
+        "prop": "name",
+        "in": [
+          "All Souls Cemetery"
+        ]
+      }
+    },
+    {
+      "id": "Long Beach City College, north of Carson",
+      "code": "E",
+      "cat": "education",
+      "year": 1935,
+      "polygon": [
+        [
+          -118.1374,
+          33.8323
+        ],
+        [
+          -118.1339,
+          33.8323
+        ],
+        [
+          -118.1339,
+          33.8362
+        ],
+        [
+          -118.1374,
+          33.8362
+        ],
+        [
+          -118.1374,
+          33.8323
+        ]
+      ],
+      "only": "VEZ"
+    },
+    {
+      "id": "Long Beach City College, south of Carson",
+      "code": "E",
+      "cat": "education",
+      "year": 1952,
+      "polygon": [
+        [
+          -118.1406,
+          33.8251
+        ],
+        [
+          -118.1339,
+          33.8251
+        ],
+        [
+          -118.1339,
+          33.8323
+        ],
+        [
+          -118.1406,
+          33.8323
+        ],
+        [
+          -118.1406,
+          33.8251
+        ]
+      ],
+      "only": "VEZ"
+    },
+    {
+      "id": "Daugherty Field 1923",
+      "code": "Y",
+      "year": 1923,
+      "end": 1941,
+      "polygon": [
+        [
+          -118.16636,
+          33.816727
+        ],
+        [
+          -118.165228,
+          33.818763
+        ],
+        [
+          -118.158967,
+          33.818763
+        ],
+        [
+          -118.158967,
+          33.811776
+        ],
+        [
+          -118.16636,
+          33.811776
+        ],
+        [
+          -118.16636,
+          33.816727
+        ]
+      ],
+      "only": "VYZPCIOU"
+    },
+    {
+      "id": "Airfield 1941",
+      "code": "Y",
+      "year": 1941,
+      "end": 1959,
+      "polygon": [
+        [
+          -118.163519,
+          33.825057
+        ],
+        [
+          -118.142904,
+          33.825057
+        ],
+        [
+          -118.142904,
+          33.810809
+        ],
+        [
+          -118.156786,
+          33.810809
+        ],
+        [
+          -118.160063,
+          33.811799
+        ],
+        [
+          -118.164234,
+          33.813382
+        ],
+        [
+          -118.164234,
+          33.818724
+        ],
+        [
+          -118.15768,
+          33.819021
+        ],
+        [
+          -118.15768,
+          33.821297
+        ],
+        [
+          -118.163519,
+          33.821297
+        ],
+        [
+          -118.163519,
+          33.825057
+        ]
+      ],
+      "only": "VYZP"
+    },
+    {
+      "id": "Long Beach Airport",
+      "code": "Y",
+      "cat": "airfield",
+      "year": 1959,
+      "select": {
+        "layer": "aeroway",
+        "prop": "kind",
+        "in": [
+          "aerodrome"
+        ]
+      },
+      "only": "VYZP"
+    }
+  ],
+  "recon_min_m2": 90,
+  "recon_min_airfield_m2": 400
+}

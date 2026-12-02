@@ -1,704 +1,454 @@
-/* LA Urban Study — generic study-area viewer.
- * Everything area-specific lives in areas/<id>/ (area.json + web/*.geojson + content/*.json + tiles/).
- */
+/* LA Urban Study — core: state, maps, views, time, focus.
+ * The page is organised on four axes:
+ *   THEME (sidebar)  what is colored: current status, ethnicity, zoning, neighborhoods, infrastructure
+ *   VIEW  (top bar)  what it is drawn on: Map, Satellite (photo of the year), Lots (today's lots by use)
+ *   YEAR  (slider)   when: picks the photo, and filters neighborhoods / infrastructure / buildings
+ *   FOCUS (click)    where: the clicked neighborhood, lot or item stays highlighted in every view
+ * Everything area-specific lives in areas/<id>/. Other modules: config, layers, panels, legend, export. */
 'use strict';
 
 const qs = new URLSearchParams(location.search);
+const DATA_FILES = ['boundary', 'mask', 'buildings', 'parcels', 'zoning', 'roads', 'rail', 'water_lines', 'water_areas', 'green', 'power',
+  'infrastructure', 'ethnicity_neighborhoods', 'ethnicity_blocks', 'holc', 'buildings_recon', 'stations', 'neighborhoods', 'lot_blocks', 'aeroway'];
+const THEMES = [
+  { id: 'status', title: 'Current status', sub: 'Buildings, transport, green' },
+  { id: 'ethnicity', title: 'Ethnicity', sub: 'Census 1940–2020 · timeline', time: true },
+  { id: 'zoning', title: 'Zoning', sub: '2024 regional zoning' },
+  { id: 'nb', title: 'Neighborhoods', sub: 'History depth · timeline', time: true },
+  { id: 'infra', title: 'Infrastructure', sub: 'Periods · timeline', time: true },
+  { id: 'fn', title: 'Building functions', sub: 'One use at a time · timeline', time: true },
+  { id: 'fg', title: 'Figure-ground', sub: 'Black & white · timeline', time: true },
+];
+const STATUS = [['st-bld', 'Buildings by function'], ['st-lots', 'Lots (parcels)'], ['roads', 'Roads & highways'], ['st-rail', 'Freight rail & yards'],
+  ['st-metro', 'Metro A Line (light rail)'], ['st-air', 'Airport runways & taxiways'], ['st-green', 'Greenery, river & channels', 'water'], ['st-power', 'Power lines & substations'],
+  ['nb-line', 'Neighborhood outlines', 'lbl-nb']];
+const VIEW_NAME = { map: 'Map', satellite: 'Aerial photo', lots: 'Lots' };
+const FOCUS_OP = { map: [0.3, 0.16], satellite: [0.5, 0.1], lots: [0.45, 0.12] };   // [dim outside, tint inside]
+
 const state = {
-  areaId: qs.get('area') || null,
-  cfg: null,
-  base: '',
-  theme: qs.get('theme') || 'status',
-  view: 'map',          // map | satellite | figure
-  compare: 'single',    // single | side | swipe
-  tIndex: 0,
-  content: { neighborhoods: {}, infrastructure: [] },
-  data: {},
-  maps: {},
-  selectedNb: null,
+  areaId: qs.get('area'), cfg: null, base: '', data: {}, content: {}, maps: {},
+  theme: THEMES.some(t => t.id === qs.get('theme')) ? qs.get('theme') : 'status', view: 'map', compare: 'single', year: 0,
+  labels: true, overlay: {}, lotOpts: { merge: true, shaped: false, infra: true, bld: false, outline: false }, fnSel: 'all',
+  toggles: Object.fromEntries(STATUS.map(s => [s[0], true])), ethMode: 'nb', showHolc: false, recon: true,
+  focus: null, legend: null, hidden: new Set(), hover: null, exports: [],
 };
 
-/* ------------------------------------------------------------------ palettes */
-const FN = {
-  res_single: ['#f2c14e', 'Single-family house'],
-  res_multi: ['#ee8a45', 'Multi-family housing'],
-  res_mobile: ['#d9b38c', 'Mobile home'],
-  commercial: ['#e4572e', 'Commercial / retail'],
-  office: ['#b8336a', 'Office'],
-  industrial: ['#5e548e', 'Industrial / manufacturing'],
-  warehouse: ['#9f86c0', 'Warehouse / logistics'],
-  education: ['#2a9d8f', 'School / education'],
-  religious: ['#7fb069', 'Religious'],
-  institutional: ['#3d84a8', 'Institutional (hospital, care)'],
-  government: ['#1d4e89', 'Government / public'],
-  recreation: ['#57a773', 'Recreation / club'],
-  utility: ['#555b6e', 'Utility / oil & gas'],
-  parking: ['#bdbdbd', 'Parking structure'],
-  agriculture: ['#a7c957', 'Agriculture / nursery'],
-  other: ['#cfcfcf', 'Other'],
-  unknown: ['#d9d9d9', 'Unknown'],
-};
-const ETH = {
-  hisp: ['#d95f02', 'Hispanic / Latino'],
-  white: ['#1b9e77', 'White (non-Hispanic)'],
-  black: ['#7570b3', 'Black (non-Hispanic)'],
-  asian: ['#e7298a', 'Asian (non-Hispanic)'],
-  nhpi: ['#66a61e', 'Pacific Islander'],
-  other: ['#a6761d', 'Other / two or more'],
-};
-const ZONE = {
-  res_single: ['#ffe08a', 'Single-family residential'],
-  res_multi: ['#f4a259', 'Multi-family residential'],
-  res_mobile: ['#e9c46a', 'Mobile home parks'],
-  res: ['#fcd581', 'Residential (general)'],
-  mixed: ['#f28482', 'Mixed use'],
-  commercial: ['#e63946', 'Commercial & services'],
-  office: ['#c9184a', 'General office'],
-  public: ['#4d96ff', 'Public facilities'],
-  education: ['#2a9d8f', 'Education'],
-  industrial_light: ['#b5a3d6', 'Light industrial / warehousing'],
-  industrial: ['#8e7dbe', 'Industrial (general)'],
-  industrial_heavy: ['#5a4a78', 'Heavy industrial'],
-  transport: ['#8d99ae', 'Transportation & utilities'],
-  open: ['#74c69d', 'Open space & recreation'],
-  water: ['#4ea8de', 'Water'],
-  vacant: ['#e5e5e5', 'Vacant'],
-  unknown: ['#f1f1f1', 'Not zoned / unknown'],
-};
-const HOLC = { A: ['#76a865', 'A — "Best"'], B: ['#7cb5bd', 'B — "Still desirable"'], C: ['#ffff00', 'C — "Definitely declining"'], D: ['#d9838d', 'D — "Hazardous" (redlined)'] };
-// infrastructure age ramp: older = darker
-const AGE_STOPS = [1860, '#140a24', 1900, '#33164f', 1930, '#5e2470', 1950, '#93306e', 1965, '#c7475f', 1985, '#ea7b4b', 2000, '#f6b74e', 2010, '#ffe39a'];
+// 'no-cache' = ask the server whether the file changed, so an update is never hidden by an old copy
+async function getJSON(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+const empty = () => ({ type: 'FeatureCollection', features: [] });
 
-const matchExpr = (prop, table, fallback = '#ccc') => ['match', ['get', prop], ...Object.entries(table).flatMap(([k, v]) => [k, v[0]]), fallback];
-
-/* ------------------------------------------------------------------ boot */
 async function boot() {
   const index = await getJSON('areas/index.json');
   state.areaId = state.areaId || index[0].id;
-  const sel = document.getElementById('area-select');
+  const sel = $('area-select');
   index.forEach(a => sel.add(new Option(a.title, a.id, false, a.id === state.areaId)));
   sel.onchange = () => { location.search = `?area=${sel.value}`; };
-
-  state.base = `areas/${state.areaId}/`;
-  state.cfg = await getJSON(state.base + 'area.json');
-  const cfg = state.cfg;
+  const B = state.base = `areas/${state.areaId}/`;
+  const cfg = state.cfg = await getJSON(B + 'area.json');
+  setMilestones(cfg.milestones);
+  Object.assign(SHAPER, cfg.shapers);
   document.title = `${cfg.title} — LA Urban Study`;
-  document.getElementById('area-title').textContent = cfg.title;
-  document.getElementById('area-subtitle').textContent = cfg.subtitle || '';
-
-  const files = ['boundary', 'mask', 'buildings', 'parcels', 'zoning', 'roads', 'rail', 'water_lines', 'water_areas', 'green',
-    'power', 'jurisdictions', 'calenviroscreen', 'infrastructure', 'ethnicity_neighborhoods', 'ethnicity_blocks', 'holc',
-    'buildings_recon', 'stations'];
-  await Promise.all(files.map(async f => {
-    state.data[f] = await getJSON(`${state.base}web/${f}.geojson`).catch(() => ({ type: 'FeatureCollection', features: [] }));
-  }));
-  state.data.neighborhoods = await getJSON(state.base + 'neighborhoods.geojson');
-  state.content.neighborhoods = await getJSON(state.base + 'content/neighborhoods.json').catch(() => ({}));
-  state.content.infrastructure = await getJSON(state.base + 'content/infrastructure.json').catch(() => ([]));
-  state.content.sources = await getJSON(state.base + 'content/sources.json').catch(() => ([]));
-
-  // timeline: default to the most recent year
+  $('area-title').textContent = cfg.title;
+  $('area-subtitle').textContent = cfg.subtitle || '';
+  await Promise.all(DATA_FILES.map(async f => { state.data[f] = await getJSON(f === 'neighborhoods' ? B + 'neighborhoods.geojson' : `${B}web/${f}.geojson`).catch(empty); }));
+  const opt = (p, fb) => getJSON(B + p).catch(() => fb);
+  [state.content.neighborhoods, state.content.infrastructure, state.content.sources, state.content.nbStats, state.content.ethHistory, state.content.booms, state.content.boomText, state.content.ethPast, state.content.changes, state.content.changeText] =
+    await Promise.all([opt('content/neighborhoods.json', {}), opt('content/infrastructure.json', []), opt('content/sources.json', []), opt('web/nb_stats.json', {}), opt('web/eth_history.json', {}),
+      opt('web/booms.json', { booms: [] }), opt('content/booms.json', {}), opt('content/eth_past.json', {}), opt('web/changes.json', {}), opt('content/changes.json', {})]);
+  // layers this area doesn't have are left out of the list and the legend
+  const none = { 'st-metro': !state.data.rail.features.some(f => f.properties.kind === 'metro'), 'st-air': !state.data.aeroway.features.length };
+  STATUS.splice(0, STATUS.length, ...STATUS.filter(s => !none[s[0]]));
+  state.data.neighborhoods.features.forEach(f => { f.properties.founded = (state.content.neighborhoods[f.properties.id] || {}).founded || 1950; });
+  // label names follow the content file; "renamed": [year, name] switches the label from that year on
+  // [route number, year opened] for freeways that are infrastructure items
+  state.roadYears = state.content.infrastructure.flatMap(i => (i.select || []).filter(s => s.layer === 'roads' && s.prop === 'ref' && s.contains).map(s => [s.contains, i.year]));
+  const infoOf = Object.fromEntries(state.content.infrastructure.map(i => [i.id, i]));
+  state.data.infrastructure.features.forEach(f => {
+    const p = f.properties, it = infoOf[p.id] || {};
+    p.period = Math.max(0, periodOf(p.year));
+    if (it.short) p.short = it.short;
+    if (it.renamed) [p.y1, p.n1] = it.renamed;
+  });
+  const cy = [...new Set(Object.values(state.content.ethHistory).flatMap(h => Object.keys(h).map(Number)))].sort((a, b) => a - b);
+  if (cy.length) CENSUS.splice(0, CENSUS.length, ...cy);
+  state.data.buildings.features.forEach(f => { f.properties.m2 = Math.round(areaM2(f.geometry)); });   // footprint, for the large-building boom
   state.timeline = cfg.timeline;
-  state.tIndex = state.timeline.length - 1;
+  state.yearMin = Math.min(1860, MILESTONES[0][0] - 9);
+  state.yearMax = state.year = state.timeline.at(-1).year;
 
+  $('sources-list').innerHTML = '<ul>' + state.content.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>${s.note ? ` — ${s.note}` : ''}</li>`).join('') + '</ul>';
   buildThemeTabs();
   buildTimebar();
-  buildSources();
   createMaps();
+  bindPanels();
   bindToolbar();
+  bindLegend();
+  bindExport();
 }
 
-async function getJSON(url) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(url + ' ' + r.status);
-  return r.json();
-}
+const tileUrl = t => t.type === 'frames' ? new URL(`${state.base}tiles/${t.year}/{z}/{x}/{y}.webp`, location.href).href.replace(/%7B/g, '{').replace(/%7D/g, '}') : t.url;
+const photoFor = Y => [...state.timeline].reverse().find(t => t.year <= Y) || state.timeline[0];
+const paneB = () => state.view === 'satellite' ? 'lots' : state.view;
+const themeObj = () => THEMES.find(t => t.id === state.theme);
+// overlay sliders are kept per theme: "what" is 'theme' (theme colors) or 'lots' (lots on the photo)
+const ovKey = (view, what = 'theme') => `${state.theme}|${view}|${what}`;
+const ovOf = (view, what) => state.overlay[ovKey(view, what)] || 0;
+const themeTime = () => themeObj().time && !(state.theme === 'ethnicity' && state.ethMode === 'blocks');
+const usesTime = () => state.view === 'satellite' || state.compare !== 'single' || (themeTime() && (state.view === 'map' || ovOf(state.view) > 0));
 
-/* ------------------------------------------------------------------ map style */
-function bbox(fc) {
-  let b = [180, 90, -180, -90];
-  const walk = c => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); };
-  fc.features.forEach(f => walk(f.geometry.coordinates));
-  return b;
+/* ------------------------------------------------------------------ what is visible */
+function themeGroups() {
+  switch (state.theme) {
+    case 'status': return [...STATUS.filter(s => state.toggles[s[0]]).flatMap(s => [s[0], s[2]]), state.toggles.roads && 'lbl-roads'].filter(Boolean);
+    case 'ethnicity': return state.ethMode === 'blocks' ? ['eth-blocks', 'plain-bld', 'nb-line', 'lbl-nb'] : ['eth-nb', 'plain-bld', 'nb-line', 'lbl-eth'];
+    case 'zoning': return ['zoning', 'roads', 'lbl-roads'];
+    case 'nb': return [state.showHolc ? 'holc' : 'nb', 'nb-hit', 'nb-line', 'plain-bld', 'roads', state.showHolc ? 'lbl-nb' : 'lbl-nbyear'];
+    // no road names here: freeways are named by the infrastructure labels, and only once they are built
+    case 'infra': return ['infra', state.recon && 'recon', 'water', 'roads', 'lbl-infra'].filter(Boolean);
+    case 'fn': return ['fn', state.fnSel !== 'all' && 'fn-ctx', 'lbl-roads'].filter(Boolean);
+    case 'fg': return ['fg', state.recon && 'fg-recon'].filter(Boolean);
+  }
+  return [];
 }
-
-function tileUrlFor(entry) {
-  if (entry.type === 'frames') return location.href.replace(/[^/]*$/, '') + `${state.base}tiles/${entry.year}/{z}/{x}/{y}.webp`;
-  return entry.url;
-}
-
-function rasterSources() {
-  const s = {};
-  state.timeline.forEach(t => {
-    s[`img-${t.year}`] = { type: 'raster', tiles: [tileUrlFor(t)], tileSize: 256, maxzoom: t.type === 'frames' ? 18 : (t.maxzoom || 19),
-      ...(t.type === 'frames' ? { bounds: bbox(state.data.mask) } : {}), attribution: t.source };
-  });
+function visibleGroups(view) {
+  const s = new Set(['*']);
+  if (state.labels) s.add('labels');
+  const tg = themeGroups();
+  const lotGroups = () => state.lotOpts.merge ? ['lots-merged', 'block-hit'] : ['lots-parcels'];
+  // a click selects the merged lot in every view (the single parcel only when "Merge lots" is off)
+  if (state.lotOpts.merge) s.add('block-hit');
+  if (view === 'map') [...(state.theme === 'fg' ? [] : ['basemap', 'mask']), 'outline', ...tg].forEach(g => s.add(g));
+  else {
+    if (view === 'satellite') {
+      ['photo', 'outline'].forEach(g => s.add(g));
+      if (ovOf('satellite', 'lots') > 0) lotGroups().forEach(g => s.add(g));
+    }
+    if (view === 'lots') {
+      const o = state.lotOpts;
+      ['lots', ...lotGroups()].forEach(g => s.add(g));
+      [['shaped', 'lots-shaped'], ['infra', 'lots-infra'], ['bld', 'lots-bld'], ['outline', 'outline']].forEach(([k, g]) => o[k] && s.add(g));
+    }
+    if (ovOf(view) > 0) tg.forEach(g => s.add('ov:' + g));
+    if (state.theme === 'nb') s.add('nb-hit');
+  }
   return s;
 }
 
-function baseStyle() {
-  const d = state.data;
-  const sources = {
-    carto: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'], maxzoom: 16,
-      tileSize: 256, attribution: 'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors' },
-    ...rasterSources(),
-  };
-  ['boundary', 'mask', 'buildings', 'parcels', 'zoning', 'roads', 'rail', 'water_lines', 'water_areas', 'green', 'power',
-    'jurisdictions', 'calenviroscreen', 'infrastructure', 'ethnicity_neighborhoods', 'ethnicity_blocks', 'holc', 'buildings_recon', 'stations', 'neighborhoods']
-    .forEach(k => { sources[k] = { type: 'geojson', data: d[k], ...(k === 'buildings' || k === 'parcels' || k === 'neighborhoods' ? { promoteId: k === 'neighborhoods' ? 'id' : undefined } : {}) }; });
-  sources.neighborhoods.promoteId = 'id';
-
-  const L = [];
-  const add = (layer, theme) => { layer.metadata = { theme }; L.push(layer); };
-  // --- backgrounds
-  add({ id: 'bg', type: 'background', paint: { 'background-color': '#f6f4ef' } }, '*');
-  add({ id: 'carto', type: 'raster', source: 'carto', paint: { 'raster-opacity': 0.7 } }, 'map');
-  state.timeline.forEach(t => add({ id: `img-${t.year}`, type: 'raster', source: `img-${t.year}`, layout: { visibility: 'none' },
-    paint: { 'raster-fade-duration': 0 } }, 'satellite'));
-  add({ id: 'fg-bg', type: 'background', layout: { visibility: 'none' }, paint: { 'background-color': '#ffffff' } }, 'figure');
-
-  // --- thematic polygons (bottom)
-  add({ id: 'zoning-fill', type: 'fill', source: 'zoning', paint: { 'fill-color': matchExpr('cls', ZONE), 'fill-opacity': 0.85 } }, 'zoning');
-  add({ id: 'zoning-line', type: 'line', source: 'zoning', minzoom: 15, paint: { 'line-color': '#fff', 'line-width': 0.4 } }, 'zoning');
-  add({ id: 'eth-blocks', type: 'fill', source: 'ethnicity_blocks', paint: {
-    'fill-color': matchExpr('main', ETH), 'fill-opacity': ['interpolate', ['linear'], ['get', 'share'], 0.3, 0.25, 0.9, 0.85] } }, 'ethnicity-blocks');
-  add({ id: 'eth-nb', type: 'fill', source: 'ethnicity_neighborhoods', paint: {
-    'fill-color': matchExpr('main', ETH), 'fill-opacity': ['interpolate', ['linear'], ['get', 'share'], 0.3, 0.3, 0.9, 0.8] } }, 'ethnicity');
-  add({ id: 'ces-fill', type: 'fill', source: 'calenviroscreen', paint: {
-    'fill-color': ['interpolate', ['linear'], ['get', 'CIscoreP'], 0, '#fff5eb', 50, '#fdae6b', 75, '#e6550d', 90, '#a63603', 100, '#5a1a01'],
-    'fill-opacity': 0.75 } }, 'env');
-  add({ id: 'ces-line', type: 'line', source: 'calenviroscreen', paint: { 'line-color': '#fff', 'line-width': 1 } }, 'env');
-  add({ id: 'holc-fill', type: 'fill', source: 'holc', paint: { 'fill-color': matchExpr('grade', HOLC), 'fill-opacity': 0.6 } }, 'holc');
-  add({ id: 'holc-line', type: 'line', source: 'holc', paint: { 'line-color': '#333', 'line-width': 0.8 } }, 'holc');
-
-  add({ id: 'green', type: 'fill', source: 'green', paint: { 'fill-color': ['match', ['get', 'kind'], 'golf', '#b7dfa5', 'nature', '#8fcf8f', 'cemetery', '#c9dcc0', '#a8d8a0'], 'fill-opacity': 0.85 } }, 'status');
-  add({ id: 'water-a', type: 'fill', source: 'water_areas', paint: { 'fill-color': '#8ecae6' } }, 'status');
-  add({ id: 'water-l', type: 'line', source: 'water_lines', paint: { 'line-color': '#4ea8de', 'line-width': ['match', ['get', 'kind'], 'river', 3, 1.2] } }, 'status');
-
-  // --- parcels / lots
-  add({ id: 'parcels', type: 'line', source: 'parcels', minzoom: 14, paint: { 'line-color': '#b9b3a6', 'line-width': 0.4 } }, 'status-lots');
-
-  // --- roads & rail
-  const roadW = ['match', ['get', 'cls'], 'freeway', 5, 'ramp', 2, 'arterial', 2.6, 'collector', 1.6, 'local', 1, 'service', 0.5, 'path', 0.6, 0.8];
-  add({ id: 'roads-casing', type: 'line', source: 'roads', filter: ['in', ['get', 'cls'], ['literal', ['freeway', 'arterial', 'collector']]],
-    layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': '#9a9488', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, ['*', roadW, 0.45], 17, ['*', roadW, 2.6]], 'line-gap-width': 0 } }, 'status-roads');
-  add({ id: 'roads', type: 'line', source: 'roads', filter: ['!=', ['get', 'cls'], 'path'], layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['match', ['get', 'cls'], 'freeway', '#f4a259', 'ramp', '#f7c59f', 'arterial', '#fff1c1', '#ffffff'],
-      'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, ['*', roadW, 0.3], 17, ['*', roadW, 2]] } }, 'status-roads');
-  add({ id: 'rail-freight', type: 'line', source: 'rail', filter: ['in', ['get', 'kind'], ['literal', ['freight', 'yard']]],
-    paint: { 'line-color': '#4a4a4a', 'line-width': ['match', ['get', 'kind'], 'freight', 1.8, 0.8], 'line-dasharray': [3, 1.5] } }, 'status-rail');
-  add({ id: 'rail-former', type: 'line', source: 'rail', filter: ['==', ['get', 'kind'], 'former'],
-    paint: { 'line-color': '#8a8a8a', 'line-width': 1, 'line-dasharray': [1, 2] } }, 'status-rail');
-  add({ id: 'rail-metro', type: 'line', source: 'rail', filter: ['==', ['get', 'kind'], 'metro'],
-    paint: { 'line-color': '#0072bc', 'line-width': 3 } }, 'status-metro');
-  add({ id: 'stations', type: 'circle', source: 'stations', paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#0072bc', 'circle-stroke-width': 2.5 } }, 'status-metro');
-  add({ id: 'power-line', type: 'line', source: 'power', filter: ['==', ['get', 'kind'], 'line'],
-    paint: { 'line-color': '#c1121f', 'line-width': 1, 'line-dasharray': [4, 2], 'line-opacity': 0.8 } }, 'status-power');
-  add({ id: 'power-site', type: 'fill', source: 'power', filter: ['in', ['get', 'kind'], ['literal', ['substation', 'plant']]],
-    paint: { 'fill-color': '#c1121f', 'fill-opacity': 0.35, 'fill-outline-color': '#c1121f' } }, 'status-power');
-
-  // --- buildings (current)
-  add({ id: 'buildings', type: 'fill', source: 'buildings', paint: { 'fill-color': matchExpr('cat', FN), 'fill-outline-color': 'rgba(0,0,0,.25)' } }, 'status-buildings');
-  add({ id: 'buildings-plain', type: 'fill', source: 'buildings', paint: { 'fill-color': '#9d968a', 'fill-opacity': 0.55 } }, 'plain-buildings');
-
-  // --- infrastructure by age
-  const ageColor = ['interpolate', ['linear'], ['get', 'year'], ...AGE_STOPS];
-  add({ id: 'infra-area', type: 'fill', source: 'infrastructure', filter: ['==', ['geometry-type'], 'Polygon'],
-    paint: { 'fill-color': ageColor, 'fill-opacity': 0.55, 'fill-outline-color': ageColor } }, 'infra');
-  add({ id: 'infra-line-casing', type: 'line', source: 'infrastructure', filter: ['==', ['geometry-type'], 'LineString'],
-    layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, ['+', ['coalesce', ['get', 'w'], 3], 2], 17, ['+', ['*', ['coalesce', ['get', 'w'], 3], 3], 3]] } }, 'infra');
-  add({ id: 'infra-line', type: 'line', source: 'infrastructure', filter: ['==', ['geometry-type'], 'LineString'],
-    layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ageColor, 'line-width': ['interpolate', ['linear'], ['zoom'], 12, ['coalesce', ['get', 'w'], 3], 17, ['*', ['coalesce', ['get', 'w'], 3], 3]] } }, 'infra');
-  add({ id: 'infra-point', type: 'circle', source: 'infrastructure', filter: ['==', ['geometry-type'], 'Point'],
-    paint: { 'circle-radius': 9, 'circle-color': ageColor, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } }, 'infra');
-
-  // --- figure-ground
-  add({ id: 'fg-lots', type: 'line', source: 'parcels', layout: { visibility: 'none' }, paint: { 'line-color': '#9a9a9a', 'line-width': 0.45 } }, 'figure');
-  add({ id: 'fg-infra-a', type: 'fill', source: 'infrastructure', filter: ['==', ['geometry-type'], 'Polygon'], layout: { visibility: 'none' },
-    paint: { 'fill-color': ['match', ['get', 'kind'], 'water', '#c9d7e3', '#d4d4d4'], 'fill-outline-color': '#b5b5b5' } }, 'figure');
-  add({ id: 'fg-infra-l', type: 'line', source: 'infrastructure', filter: ['==', ['geometry-type'], 'LineString'], layout: { visibility: 'none', 'line-cap': 'butt' },
-    paint: { 'line-color': ['match', ['get', 'kind'], 'water', '#c9d7e3', 'rail', '#bdbdbd', '#cfcfcf'],
-      'line-width': ['interpolate', ['exponential', 2], ['zoom'], 12, ['*', ['coalesce', ['get', 'w'], 3], 0.8], 18, ['*', ['coalesce', ['get', 'w'], 3], 14]] } }, 'figure');
-  add({ id: 'fg-recon', type: 'fill', source: 'buildings_recon', layout: { visibility: 'none' }, paint: { 'fill-color': '#000' } }, 'figure');
-  add({ id: 'fg-buildings', type: 'fill', source: 'buildings', layout: { visibility: 'none' }, paint: { 'fill-color': '#000' } }, 'figure');
-
-  // --- neighbourhoods (interactive) & outlines
-  add({ id: 'nb-fill', type: 'fill', source: 'neighborhoods', paint: { 'fill-color': '#b5446e',
-    'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.28, ['boolean', ['feature-state', 'hover'], false], 0.16, 0.04] } }, 'nb');
-  add({ id: 'nb-line', type: 'line', source: 'neighborhoods', paint: { 'line-color': '#5b1f38', 'line-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3, 1.2], 'line-dasharray': [3, 1.5] } }, 'nb-outline');
-  add({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#f6f4ef', 'fill-opacity': 0.6 } }, 'mask');
-  add({ id: 'boundary', type: 'line', source: 'boundary', paint: { 'line-color': '#d00000', 'line-width': 2.5 } }, 'outline');
-  add({ id: 'nb-label', type: 'symbol', source: 'neighborhoods', layout: { 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'],
-    'text-size': ['interpolate', ['linear'], ['zoom'], 12, 10, 16, 14], 'text-max-width': 8, 'symbol-placement': 'point' },
-    paint: { 'text-color': '#2b1020', 'text-halo-color': 'rgba(255,255,255,.9)', 'text-halo-width': 1.6 } }, 'nb-outline');
-  add({ id: 'eth-label', type: 'symbol', source: 'ethnicity_neighborhoods', layout: { 'text-field': ['case', ['>', ['get', 'share'], 0], ['concat', ['get', 'name'], '\n', ['get', 'main_label'], ' ', ['to-string', ['round', ['*', ['get', 'share'], 100]]], '%'], ['concat', ['get', 'name'], '\n(few residents)']],
-    'text-font': ['Open Sans Semibold'], 'text-size': 11.5, 'text-max-width': 10 },
-    paint: { 'text-color': '#111', 'text-halo-color': 'rgba(255,255,255,.92)', 'text-halo-width': 1.6 } }, 'ethnicity');
-  const infraText = ['concat', ['get', 'short'], ' · ', ['to-string', ['get', 'year']]];
-  add({ id: 'infra-label', type: 'symbol', source: 'infrastructure', minzoom: 13, filter: ['==', ['geometry-type'], 'LineString'],
-    layout: { 'text-field': infraText, 'text-font': ['Open Sans Semibold'], 'text-size': 11, 'symbol-placement': 'line', 'text-max-angle': 30 },
-    paint: { 'text-color': '#111', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } }, 'infra');
-  add({ id: 'infra-label-pt', type: 'symbol', source: 'infrastructure', filter: ['!=', ['geometry-type'], 'LineString'],
-    layout: { 'text-field': infraText, 'text-font': ['Open Sans Semibold'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-max-width': 10 },
-    paint: { 'text-color': '#111', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } }, 'infra');
-
-  return { version: 8, glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf', sources, layers: L };
-}
-
-/* ------------------------------------------------------------------ themes */
-const THEMES = [
-  { id: 'status', title: 'Current status', sub: 'Buildings, transport, green, water' },
-  { id: 'ethnicity', title: 'Ethnicity', sub: '2020 Census by neighborhood' },
-  { id: 'zoning', title: 'Zoning', sub: '2024 regional zoning' },
-  { id: 'nb', title: 'Neighborhoods', sub: 'Click for history' },
-  { id: 'infra', title: 'Infrastructure', sub: 'Colored by year built' },
-  { id: 'env', title: 'Environment & 1939 HOLC', sub: 'Pollution burden, redlining' },
-];
-// which layer groups are visible per theme in the "map" view
-const THEME_LAYERS = {
-  status: ['status', 'status-roads', 'status-rail', 'status-metro', 'status-power', 'status-buildings', 'status-lots', 'nb-outline', 'mask', 'outline', 'map'],
-  ethnicity: ['ethnicity', 'nb-outline-only', 'mask', 'outline', 'map', 'plain-buildings-faint'],
-  zoning: ['zoning', 'mask', 'outline', 'map', 'status-roads-major'],
-  nb: ['nb', 'nb-outline', 'plain-buildings', 'status', 'status-roads', 'mask', 'outline', 'map'],
-  infra: ['infra', 'plain-buildings', 'status', 'mask', 'outline', 'map'],
-  env: ['env', 'mask', 'outline', 'map'],
-};
-const statusToggles = [
-  { group: 'status-buildings', label: 'Buildings by function', on: true },
-  { group: 'status-lots', label: 'Lots (parcels)', on: true },
-  { group: 'status-roads', label: 'Roads & highways', on: true },
-  { group: 'status-rail', label: 'Freight rail & yards', on: true },
-  { group: 'status-metro', label: 'Metro A Line (light rail)', on: true },
-  { group: 'status', label: 'Greenery, river & channels', on: true },
-  { group: 'status-power', label: 'Power lines & substations', on: true },
-  { group: 'nb-outline', label: 'Neighborhood outlines', on: true },
-];
-state.toggles = Object.fromEntries(statusToggles.map(t => [t.group, t.on]));
-state.envMode = 'ces';
-state.ethMode = 'nb';
-
-function buildThemeTabs() {
-  const nav = document.getElementById('themes');
-  nav.innerHTML = '';
-  THEMES.forEach(t => {
-    const b = document.createElement('button');
-    b.innerHTML = `${t.title}<small>${t.sub}</small>`;
-    b.className = t.id === state.theme ? 'active' : '';
-    b.onclick = () => { state.theme = t.id; if (state.view !== 'map') setView('map'); buildThemeTabs(); applyAll(); };
-    nav.appendChild(b);
-  });
-  renderPanel();
-}
-
-function visibleGroups() {
-  if (state.view === 'satellite') return new Set(['satellite', 'outline-opt', 'nb-outline-opt']);
-  if (state.view === 'figure') return new Set(['figure']);
-  const g = new Set(THEME_LAYERS[state.theme]);
-  if (state.theme === 'status') statusToggles.forEach(t => { if (!state.toggles[t.group]) g.delete(t.group); });
-  if (state.theme === 'ethnicity' && state.ethMode === 'blocks') { g.delete('ethnicity'); g.add('ethnicity-blocks'); g.add('nb-outline'); }
-  if (state.theme === 'env' && state.envMode === 'holc') { g.delete('env'); g.add('holc'); }
-  if (state.theme === 'ethnicity' && state.ethMode === 'nb') g.add('nb-outline');
-  return g;
-}
-
-/* apply visibility + filters to one map for a given view kind */
-function applyToMap(map, view) {
-  if (!map || !map.isStyleLoaded()) return;
-  const saved = state.view;
-  state.view = view;
-  const g = visibleGroups();
-  state.view = saved;
-  const Y = state.timeline[state.tIndex].year;
-  const fgOpts = { lots: chk('fg-lots'), infra: chk('fg-infra'), recon: chk('fg-recon'), outline: chk('fg-outline') };
-  map.getStyle().layers.forEach(l => {
-    const theme = l.metadata && l.metadata.theme;
-    let vis;
-    if (theme === '*') vis = true;
-    else if (l.id.startsWith('img-')) vis = view === 'satellite' && l.id === `img-${Y}`;
-    else if (theme === 'figure') {
-      vis = view === 'figure' && (l.id === 'fg-bg' || l.id === 'fg-buildings' ||
-        (l.id === 'fg-lots' && fgOpts.lots) || (l.id.startsWith('fg-infra') && fgOpts.infra) || (l.id === 'fg-recon' && fgOpts.recon));
-    } else if (l.id === 'boundary') vis = view === 'map' || (view === 'figure' ? fgOpts.outline : true);
-    else if (l.id === 'mask') vis = view === 'map';
-    else if (l.id === 'buildings-plain') vis = view === 'map' && (g.has('plain-buildings') || g.has('plain-buildings-faint'));
-    else if (l.id.startsWith('roads') && g.has('status-roads-major')) vis = true;
-    else vis = g.has(theme);
-    map.setLayoutProperty(l.id, 'visibility', vis ? 'visible' : 'none');
-  });
-  if (view === 'map' && map.getLayer('buildings-plain')) map.setPaintProperty('buildings-plain', 'fill-opacity', state.theme === 'ethnicity' ? 0.25 : 0.55);
-  if (map.getLayer('roads') ) {
-    const majorOnly = view === 'map' && state.theme === 'zoning';
-    map.setFilter('roads', majorOnly ? ['in', ['get', 'cls'], ['literal', ['freeway', 'arterial']]] : ['!=', ['get', 'cls'], 'path']);
+// year filters: only the themes with a timeline are filtered by year
+function yearFilters(Y) {
+  const f = {};
+  if (state.theme === 'nb') {
+    ['nb-age', 'nb-year-label', 'nb-fill'].forEach(id => f[id] = ['<=', ['get', 'founded'], Y]);
+    f['buildings-plain'] = ['<=', BYEAR, Y];
   }
-  // time filters (figure-ground) -------------------------------------------
-  const builtBy = ['<=', ['coalesce', ['get', 'yb'], ['get', 'yb_est'], 2000], Y];
-  map.setFilter('fg-buildings', builtBy);
-  map.setFilter('fg-lots', ['<=', ['coalesce', ['get', 'lot_year'], ['get', 'yb'], 9999], Y]);
-  const minConf = +document.getElementById('fg-conf').value;
-  map.setFilter('fg-recon', ['all', ['<=', ['get', 'built'], Y], ['>', ['coalesce', ['get', 'gone'], 9999], Y], ['>=', ['get', 'conf'], minConf]]);
-  const infraT = ['all', ['<=', ['get', 'year'], Y], ['>', ['coalesce', ['get', 'end'], 9999], Y], ['!=', ['get', 'fg'], 0]];
-  map.setFilter('fg-infra-a', ['all', ['==', ['geometry-type'], 'Polygon'], infraT]);
-  map.setFilter('fg-infra-l', ['all', ['==', ['geometry-type'], 'LineString'], infraT]);
-  // infrastructure theme shows only current features (end null)
-  const infraNow = ['!', ['has', 'end']];
-  map.setFilter('infra-area', ['all', ['==', ['geometry-type'], 'Polygon'], infraNow]);
-  map.setFilter('infra-line', ['all', ['==', ['geometry-type'], 'LineString'], infraNow]);
-  map.setFilter('infra-line-casing', ['all', ['==', ['geometry-type'], 'LineString'], infraNow]);
-  map.setFilter('infra-point', ['all', ['==', ['geometry-type'], 'Point'], infraNow]);
-  map.setFilter('infra-label', ['all', ['==', ['geometry-type'], 'LineString'], infraNow]);
-  map.setFilter('infra-label-pt', ['all', ['!=', ['geometry-type'], 'LineString'], infraNow]);
+  if (state.theme === 'infra') {
+    f['bld-period'] = ['<=', BYEAR, Y];
+    f['recon-period'] = ['all', ['<=', ['get', 'built'], Y], ['>', ['coalesce', ['get', 'gone'], 9999], Y], ['>=', ['get', 'conf'], 0.45]];
+    const t = ['all', ['<=', ['get', 'year'], Y], ['>', ['coalesce', ['get', 'end'], 9999], Y]];
+    ['infra-area', 'infra-line', 'infra-line-casing', 'infra-point', 'infra-label', 'infra-label-pt'].forEach(id => f[id] = t);
+    // today's street grid as context, without freeways (they appear as infrastructure in the year they opened)
+    f.roads = f['roads-casing'] = ['!', ['in', ['get', 'cls'], ['literal', ['freeway', 'ramp']]]];
+  }
+  if (state.ethNone) f['eth-label'] = NEVER;
+  if (state.theme === 'ethnicity' && state.ethMode !== 'blocks') f['buildings-plain'] = ['<=', BYEAR, Y];   // only the buildings standing that year
+  if (!hasPhoto(Y)) f['fn-lot'] = NEVER;   // no aerial photo yet: lot uses unknown
+  if (state.theme === 'zoning') f.roads = ['in', ['get', 'cls'], ['literal', ['freeway', 'arterial']]];
+  // freeway names only from the year the freeway opened (matched to infrastructure items by route number)
+  if (usesTime()) {
+    const future = state.roadYears.filter(([, y]) => y > Y).map(([ref]) => ['in', ref, ['coalesce', ['get', 'ref'], '']]);
+    if (future.length) f['road-label'] = ['!', ['any', ...future]];
+  }
+  if (state.theme === 'fn') {
+    const sel = state.fnSel, built = ['<=', BYEAR, Y];
+    f['fn-lot'] = sel === 'all' ? ['in', fnCodeExpr(Y), ['literal', Object.values(FN_CODE)]] : ['==', fnCodeExpr(Y), FN_CODE[sel]];
+    f['fn-bld'] = sel === 'all' ? built : ['all', built, ['==', ['get', 'cat'], sel]];
+    f['fn-ctx'] = ['all', built, ['!=', ['get', 'cat'], sel]];
+  }
+  if (state.theme === 'fg') {
+    f['fg-bld'] = ['<=', BYEAR, Y];
+    f['fg-recon'] = ['all', ['<=', ['get', 'built'], Y], ['>', ['coalesce', ['get', 'gone'], 9999], Y], ['>=', ['get', 'conf'], 0.45]];
+  }
+  return f;
 }
-const chk = id => document.getElementById(id).checked;
+// legend: switched-off rows become filters; the hovered row dims everything else
+function legendFilters() {
+  const f = {};
+  (state.legend ? state.legend.rows : []).forEach(r => {
+    if (!r.t || !state.hidden.has(r.l)) return;
+    Object.entries(r.t).forEach(([id, e]) => (f[id] = f[id] || []).push(['!', e]));
+  });
+  return f;
+}
+// a lot's use in the photo year nearest before Y (two characters per photo year in the "h" history code)
+const NEVER = ['==', ['get', '__never__'], 'x'];   // a filter that matches nothing (plain false would be dropped)
+const hasPhoto = Y => state.timeline[0].year <= Y;
+const photoIndex = Y => state.timeline.indexOf(photoFor(Y));
+const fnCodeExpr = Y => ['slice', ['coalesce', ['get', 'h'], ''], photoIndex(Y) * 2, photoIndex(Y) * 2 + 1];
+const fnLotColor = Y => ['match', fnCodeExpr(Y), ...Object.entries(FN_CODE).flatMap(([k, c]) => [c, mix(FN[k][0], '#ffffff', 0.3)]), '#dddddd'];
+// after a rename: "new name (old name)"
+const infraLabel = Y => ['concat', ['case', ['all', ['has', 'y1'], ['>=', Y, ['get', 'y1']]], ['concat', ['get', 'n1'], ' (', ['get', 'short'], ')'], ['get', 'short']], ' · ',
+  ['to-string', ['case', ['all', ['has', 'y1'], ['>=', Y, ['get', 'y1']]], ['get', 'y1'], ['get', 'year']]]];
+const scale = (v, k) => k === 1 ? v : typeof v === 'number' ? v * k : ['*', v, k];
 
-function applyAll() {
+function applyToMap(map, view) {
+  if (!map || !map._ready) return;
+  const Y = state.year, vis = visibleGroups(view), dyn = yearFilters(Y), hide = legendFilters();
+  const legendLayers = new Set((state.legend ? state.legend.rows : []).flatMap(r => Object.keys(r.t || {})));
+  // a selected building boom highlights its buildings like a hovered legend row
+  const boomT = state.boom && state.theme === 'infra' && !state.hover ? { 'bld-period': ['all', inRange(BYEAR, state.boom.start, state.boom.end + 1), ...(state.boom.kind === 'big' ? [['>=', ['coalesce', ['get', 'm2'], 0], state.content.booms.method.big_m2]] : [])] } : null;
+  const hover = state.hover || (boomT && { t: boomT });
+  const hov = (hover && hover.t) || {}, photo = 'img-' + photoFor(Y).year, ov = ovOf(view), lov = ovOf('satellite', 'lots');
+  for (const l of state.layerSpecs) {
+    const m = l.metadata, id = l.id;
+    let on = id.startsWith('img-') ? vis.has('photo') && id === photo && hasPhoto(Y) : vis.has(m.g) || (vis.has('ov:' + m.g) && (m.ov || m.g.startsWith('lbl-')));
+    if ((!state.labels || (state.theme === 'fg' && view === 'map')) && (l.type === 'symbol' || id === 'reflabels')) on = false;
+    map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+    if (!on) continue;
+    const parts = [m.f, dyn[id], ...(hide[id] || [])].filter(Boolean);
+    if (!state.hover && boomT && m.gc && !boomT[id] && !id.startsWith('infra')) parts.push(NEVER);   // a selected boom: only its buildings, no reconstructions
+    // hovering a period: infrastructure of other periods is not drawn at all (buildings of other periods turn grey)
+    if (state.hover && id.startsWith('infra') && legendLayers.has(id)) parts.push(hov[id] || NEVER);
+    if (l.type !== 'raster' && l.type !== 'background') map.setFilter(id, parts.length ? (parts.length === 1 ? parts[0] : ['all', ...parts]) : null);
+    if (id === 'fn-lot') map.setPaintProperty(id, 'fill-color', fnLotColor(Y));
+    if (id.startsWith('infra-label')) map.setLayoutProperty(id, 'text-field', infraLabel(Y));
+    // grey-out hover: the hovered legend row keeps its color, everything else in the legend turns light grey
+    const grey = m.gc && hover && (legendLayers.has(id) || boomT);
+    if (m.gc) map.setPaintProperty(id, m.gc[0], !grey ? m.gc[1] : hov[id] ? ['case', hov[id], m.gc[1], m.gc[2]] : m.gc[2]);
+    if (m.op) {
+      let k = view === 'satellite' && m.lot ? lov : view !== 'map' && m.ov ? ov : 1;
+      if (state.theme === 'infra' && m.g === 'roads') k *= 0.45;
+      let v = scale(m.op[1], k);
+      // opaque lot fills fade by color (stacked lots would add up if faded by opacity)
+      const byColor = m.fc && view === 'lots';
+      if (m.fc) map.setPaintProperty(id, 'fill-color', !byColor ? m.fc : hov[id] ? ['case', hov[id], m.fc, '#f1f0ed'] : hover && legendLayers.has(id) ? '#f1f0ed' : m.fc);
+      if (!byColor && !m.gc && hov[id]) v = ['case', hov[id], v, scale(v, 0.1)];
+      else if (!byColor && !m.gc && hover && legendLayers.has(id)) v = scale(v, 0.1);
+      if (state.ethNone && id === 'eth-nb') v = 0;   // blank, but neighborhoods stay clickable for their pies
+      map.setPaintProperty(id, m.op[0], v);
+    }
+  }
+  map.setPaintProperty('basemap', 'raster-opacity', state.theme === 'zoning' ? 1 : 0.75);
+  const [dim, tint] = FOCUS_OP[view];
+  map.setPaintProperty('focus-mask', 'fill-opacity', dim);
+  map.setPaintProperty('focus-fill', 'fill-opacity', tint);
+}
+
+function applyMaps() {
   const { a, b } = state.maps;
   if (state.compare === 'single') applyToMap(a, state.view);
-  else { applyToMap(a, 'satellite'); applyToMap(b, 'figure'); }
+  else { applyToMap(a, 'satellite'); applyToMap(b, paneB()); }
+}
+// ethnicity colors follow the census year of the slider (2000, 2010 or 2020)
+function syncEthYear() {
+  const c = state.theme === 'ethnicity' && state.ethMode !== 'blocks' ? censusOf(state.year) : 2020;
+  state.ethNone = c === null;          // no census in this decade: the map stays blank
+  if (c === null || state.ethYear === c) return;
+  state.ethYear = c;
+  state.data.ethnicity_neighborhoods.features.forEach(({ properties: p }) => {
+    const raw = (state.content.ethHistory[p.id] || {})[c];
+    if (!raw) return;
+    const h = ethRec(raw), keys = ethKeys(c), main = keys.reduce((a, k) => (h[k] || 0) > (h[a] || 0) ? k : a, keys[0]);
+    Object.keys(ETH).forEach(k => { p[k] = h[k] || 0; });
+    p.pop = h.pop;
+    Object.assign(p, h.pop >= 200 ? { main, share: +(h[main] / h.pop).toFixed(3), main_label: main === 'nonwhite' ? 'Non-white' : ETH[main][1].split(' ')[0] } : { main: 'other', share: 0, main_label: 'few residents' });
+  });
+  Object.values(state.maps).forEach(m => m.getSource('ethnicity_neighborhoods') && m.getSource('ethnicity_neighborhoods').setData(state.data.ethnicity_neighborhoods));
+}
+function applyAll() {
+  syncEthYear();
+  state.legend = legendModel(state.compare === 'single' ? state.view : paneB());
+  applyMaps();
   updateTimebar();
   renderLegend();
 }
 
-/* ------------------------------------------------------------------ maps */
-function createMaps() {
-  const b = bbox(state.data.boundary);
-  const opts = el => ({ container: el, style: baseStyle(), bounds: [[b[0], b[1]], [b[2], b[3]]], fitBoundsOptions: { padding: 40 },
-    maxZoom: 19.5, minZoom: 10, attributionControl: { compact: true }, hash: false });
-  const a = new maplibregl.Map(opts('map-a'));
-  a.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'top-right');
-  a.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
-  state.maps.a = a;
-  a.on('load', () => { applyAll(); bindInteractions(a); });
+/* ------------------------------------------------------------------ maps & toolbar */
+function mapOptions(container, extra) {
+  const b = bbox(state.data.boundary.features);
+  return { container, style: baseStyle(), bounds: [[b[0], b[1]], [b[2], b[3]]], fitBoundsOptions: { padding: 40 }, maxZoom: 19.5, minZoom: 10,
+    hash: false, preserveDrawingBuffer: true, ...extra };
 }
-
+function createMaps() {
+  state.layerSpecs = baseStyle().layers;
+  const a = state.maps.a = new maplibregl.Map(mapOptions('map-a', { attributionControl: { compact: true } }));
+  a.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'top-right');
+  a.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'top-left');
+  a.on('load', () => { a._ready = true; applyAll(); fitBoundary(0); bindInteractions(a); });
+}
 function ensureMapB() {
   if (state.maps.b) return state.maps.b;
-  const el = document.getElementById('map-b');
-  el.classList.remove('hidden');
   const a = state.maps.a;
-  const b = new maplibregl.Map({ container: el, style: baseStyle(), center: a.getCenter(), zoom: a.getZoom(), bearing: a.getBearing(),
-    maxZoom: 19.5, minZoom: 10, attributionControl: false });
-  state.maps.b = b;
-  // two-way sync
+  const b = state.maps.b = new maplibregl.Map(mapOptions('map-b', { bounds: undefined, center: a.getCenter(), zoom: a.getZoom(), bearing: a.getBearing(), attributionControl: false }));
   let lock = false;
-  const sync = (src, dst) => () => { if (lock) return; lock = true; dst.jumpTo({ center: src.getCenter(), zoom: src.getZoom(), bearing: src.getBearing(), pitch: src.getPitch() }); lock = false; };
-  a.on('move', sync(a, b));
-  b.on('move', sync(b, a));
-  b.on('load', () => { applyAll(); bindInteractions(b); });
+  const sync = (s, d) => () => { if (lock) return; lock = true; d.jumpTo({ center: s.getCenter(), zoom: s.getZoom(), bearing: s.getBearing(), pitch: s.getPitch() }); lock = false; };
+  a.on('move', sync(a, b)); b.on('move', sync(b, a));
+  b.on('load', () => { b._ready = true; applyAll(); bindInteractions(b); });
   return b;
+}
+function resizeMaps() {
+  setTimeout(() => { Object.values(state.maps).forEach(m => m.resize()); if (state.compare === 'swipe') setSwipe(state.swipe || 0.5); updateFrame(); }, 30);
 }
 
 function setCompare(mode) {
   state.compare = mode;
-  document.querySelectorAll('[data-compare]').forEach(x => x.classList.toggle('active', x.dataset.compare === mode));
-  const maps = document.getElementById('maps');
-  const bEl = document.getElementById('map-b');
-  const handle = document.getElementById('swipe-handle');
-  maps.classList.toggle('side', mode === 'side');
-  ['pane-label-a', 'pane-label-b'].forEach(id => document.getElementById(id).classList.toggle('hidden', mode === 'single'));
-  if (mode === 'single') {
-    bEl.classList.add('hidden');
-    handle.classList.add('hidden');
-    bEl.style.clipPath = '';
-  } else {
-    if (state.view === 'map') setView('satellite', true);
-    const b = ensureMapB();
-    bEl.classList.remove('hidden');
-    handle.classList.toggle('hidden', mode !== 'swipe');
-    if (mode === 'swipe') setSwipe(0.5); else bEl.style.clipPath = '';
-    setTimeout(() => { state.maps.a.resize(); b.resize(); b.jumpTo({ center: state.maps.a.getCenter(), zoom: state.maps.a.getZoom() }); }, 30);
-  }
-  setTimeout(() => state.maps.a.resize(), 30);
-  document.querySelectorAll('[data-view]').forEach(x => {
-    x.disabled = mode !== 'single' && x.dataset.view === 'map';
-    x.classList.toggle('active', mode === 'single' ? x.dataset.view === state.view : x.dataset.view !== 'map');
-  });
+  const bEl = $('map-b');
+  $('maps').classList.toggle('side', mode === 'side');
+  ['pane-label-a', 'pane-label-b'].forEach(id => $(id).classList.toggle('hidden', mode === 'single'));
+  bEl.classList.toggle('hidden', mode === 'single');
+  $('swipe-handle').classList.toggle('hidden', mode !== 'swipe');
+  bEl.style.clipPath = '';
+  if (mode !== 'single') { ensureMapB(); if (mode === 'swipe') setSwipe(0.5); }
+  resizeMaps();
+  syncButtons();
+  renderPanel();
   applyAll();
 }
-
 function setSwipe(frac) {
-  const stage = document.getElementById('maps').getBoundingClientRect();
-  const x = Math.max(0, Math.min(1, frac)) * stage.width;
-  document.getElementById('map-b').style.clipPath = `inset(0 0 0 ${x}px)`;
-  document.getElementById('swipe-handle').style.left = x + 'px';
+  state.swipe = Math.max(0, Math.min(1, frac));
+  const x = state.swipe * $('maps').getBoundingClientRect().width;
+  $('map-b').style.clipPath = `inset(0 0 0 ${x}px)`;
+  $('swipe-handle').style.left = x + 'px';
 }
-
-function setView(v, silent) {
+function setView(v) {
   state.view = v;
-  document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === v));
-  if (!silent) applyAll();
+  syncButtons();
+  renderPanel();
+  applyAll();
 }
-
+function syncButtons() {
+  const shown = state.compare === 'single' ? state.view : paneB();
+  document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === shown));
+  document.querySelectorAll('[data-compare]').forEach(x => x.classList.toggle('active', x.dataset.compare === state.compare));
+  $('labels-toggle').classList.toggle('active', state.labels);
+}
 function bindToolbar() {
-  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { if (state.compare !== 'single') setCompare('single'); setView(b.dataset.view); });
+  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
   document.querySelectorAll('[data-compare]').forEach(b => b.onclick = () => setCompare(b.dataset.compare));
-  const h = document.getElementById('swipe-handle');
+  $('labels-toggle').onclick = () => { state.labels = !state.labels; syncButtons(); applyAll(); };
+  const h = $('swipe-handle');
   let drag = false;
-  h.addEventListener('pointerdown', e => { drag = true; h.setPointerCapture(e.pointerId); });
-  h.addEventListener('pointermove', e => { if (!drag) return; const r = document.getElementById('maps').getBoundingClientRect(); setSwipe((e.clientX - r.left) / r.width); });
-  h.addEventListener('pointerup', () => { drag = false; });
-  ['fg-lots', 'fg-infra', 'fg-recon', 'fg-outline', 'fg-conf'].forEach(id => document.getElementById(id).onchange = applyAll);
-  document.querySelector('#info .close').onclick = closeInfo;
-  window.addEventListener('resize', () => { if (state.compare === 'swipe') setSwipe(0.5); });
-}
-
-/* ------------------------------------------------------------------ timebar (the "ruler") */
-function buildTimebar() {
-  const s = document.getElementById('time-slider');
-  s.max = state.timeline.length - 1;
-  s.value = state.tIndex;
-  s.oninput = () => { state.tIndex = +s.value; applyAll(); };
-  const ticks = document.getElementById('ruler-ticks');
-  ticks.innerHTML = '';
-  state.timeline.forEach((t, i) => {
-    const sp = document.createElement('span');
-    sp.style.left = `${(i / (state.timeline.length - 1)) * 100}%`;
-    sp.textContent = t.decade;
-    sp.title = `Photo: ${t.year}`;
-    sp.onclick = () => { s.value = i; s.oninput(); };
-    ticks.appendChild(sp);
+  h.onpointerdown = e => { drag = true; h.setPointerCapture(e.pointerId); };
+  h.onpointermove = e => { if (drag) { const r = $('maps').getBoundingClientRect(); setSwipe((e.clientX - r.left) / r.width); } };
+  h.onpointerup = () => { drag = false; };
+  document.querySelector('#info .close').onclick = () => setFocus(null);
+  // Esc removes the export frame (back to the whole view, the Export panel stays open), then clears the selection
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.target.closest('input, textarea')) return;
+    if (!$('export').classList.contains('hidden') && state.frame.ratio !== 'full') { state.frame.ratio = 'full'; syncFrameUI(); }
+    else if (state.focus) setFocus(null);
   });
+  window.addEventListener('resize', resizeMaps);
+  // the dock (time slider + legend) sets how much room the info card leaves at the bottom
+  new ResizeObserver(() => document.body.style.setProperty('--dock-h', $('dock').offsetHeight + 'px')).observe($('dock'));
+  // the toolbar wraps onto a second line when the map is narrow; the cards start below it
+  new ResizeObserver(() => document.body.style.setProperty('--tool-h', $('view-toggles').offsetHeight + 'px')).observe($('view-toggles'));
+  syncButtons();
 }
 
+/* ------------------------------------------------------------------ time slider */
+function buildTimebar() {
+  const s = $('time-slider'), span = state.yearMax - state.yearMin;
+  Object.assign(s, { min: state.yearMin, max: state.yearMax, value: state.year });
+  s.oninput = () => setYear(+s.value);
+  const pos = y => `${(y - state.yearMin) / span * 100}%`;
+  $('ruler-ticks').innerHTML = state.timeline.map(t => `<span class="tick" style="left:${pos(t.year)}" data-y="${t.year}" title="Aerial photo ${t.year}">${t.year}</span>`).join('') +
+    state.content.booms.booms.map(b => `<i class="boom-band" style="left:${pos(b.start)};width:${(b.end + 1 - b.start) / span * 100}%" title="Building boom ${b.start}–${b.end}"></i>`).join('') +
+    MILESTONES.map((m, i) => `<i class="ms" style="left:${pos(m[0])};background:${PERIODS[i + 1].color}" data-y="${m[0]}" title="${m[0]}: ${m[1]}"></i>`).join('');
+  // when each piece of infrastructure was built, named under the ruler (two staggered rows so neighbours don't collide)
+  $('ruler-ms').innerHTML = MILESTONES.map((m, i) => `<span class="ms-l r${i % 3}" style="left:${pos(m[0])}" data-y="${m[0]}" title="${m[1]} built ${m[0]}"><i style="background:${PERIODS[i + 1].color}"></i>${m[0]} ${m[1]}</span>`).join('');
+  $('ruler-ms').onclick = e => { const y = e.target.closest('[data-y]'); if (y) setYear(+y.dataset.y); };
+  $('ruler-ticks').onclick = e => { const y = e.target.dataset.y; if (y) setYear(+y); };
+  $('timebar-toggle').onclick = () => { $('timebar').classList.toggle('collapsed'); try { localStorage.setItem('timebarCollapsed', $('timebar').classList.contains('collapsed') ? '1' : ''); } catch (_) {} };
+  try { if (localStorage.getItem('timebarCollapsed')) $('timebar').classList.add('collapsed'); } catch (_) {}
+}
+function setYear(y) {
+  state.year = Math.max(state.yearMin, Math.min(state.yearMax, y));
+  $('time-slider').value = state.year;
+  applyAll();
+  if (['nb', 'infra', 'ethnicity', 'fn'].includes(state.theme)) renderPanel();
+  if (state.focus && state.focus.kind === 'lot') markLotStep();
+}
 function updateTimebar() {
-  const show = state.view !== 'map' || state.compare !== 'single';
-  document.getElementById('timebar').classList.toggle('hidden', !show);
-  document.body.classList.toggle('timebar-open', show);
-  const t = state.timeline[state.tIndex];
-  document.getElementById('time-label').textContent = t.decade === t.year ? `${t.year}` : `${t.decade}  ·  photo ${t.year}`;
-  document.getElementById('time-source').textContent = t.source;
-  document.querySelectorAll('#ruler-ticks span').forEach((sp, i) => sp.classList.toggle('on', i === state.tIndex));
-  document.getElementById('fg-options').classList.toggle('hidden', !(state.view === 'figure' || state.compare !== 'single'));
-  const la = document.getElementById('pane-label-a'), lb = document.getElementById('pane-label-b');
-  la.textContent = `Aerial photo · ${t.year}`;
-  lb.textContent = `Figure-ground · ${t.year}`;
+  $('timebar').classList.toggle('hidden', !usesTime());
+  const p = photoFor(state.year), Y = state.year;
+  const sat = state.view === 'satellite' || state.compare !== 'single';
+  $('time-label').textContent = Y;
+  const c = censusOf(Y);
+  const none = `no data for ${Y}`;
+  $('time-source').textContent = sat ? (hasPhoto(Y) ? `photo ${p.year} · ${p.source}` : `no aerial photo before ${state.timeline[0].year}`) :
+    state.theme === 'infra' ? PERIODS[periodOf(Y)].label : state.theme === 'ethnicity' ? (c === null ? `${none}: no census in the ${Math.floor(Y / 10) * 10}s (data: ${CENSUS.join(', ')})` : `Census ${c}${c === 1940 ? ' · counted only White / non-White' : ''}`) :
+    state.theme === 'fn' ? (hasPhoto(Y) ? `lot uses read from the ${p.year} photo · buildings standing in ${Y}` : `no aerial photo before ${state.timeline[0].year}: lot uses unknown · buildings standing in ${Y}`) : state.theme === 'fg' ? `buildings standing in ${Y}` : '';
+  document.querySelectorAll('#ruler-ticks .tick').forEach(sp => sp.classList.toggle('on', sat && +sp.dataset.y === p.year));
+  $('pane-label-a').textContent = `Aerial photo · ${p.year}`;
+  $('pane-label-b').textContent = VIEW_NAME[paneB()] + (paneB() === 'map' ? ` · ${themeObj().title}` : '');
 }
 
-/* ------------------------------------------------------------------ side panel */
-function renderPanel() {
-  const p = document.getElementById('theme-panel');
-  const cfg = state.cfg;
-  if (state.theme === 'status') {
-    const n = state.data.buildings.features.length;
-    p.innerHTML = `<h2>Current status</h2>
-      <p class="muted">${n.toLocaleString()} buildings from LA County's 2020 building outlines. Each one is tagged with the use of its lot in the County Assessor roll. Click any building for details.</p>
-      <h3>Layers</h3>
-      ${statusToggles.map(t => `<label class="layer-row"><input type="checkbox" data-group="${t.group}" ${state.toggles[t.group] ? 'checked' : ''}> ${t.label}</label>`).join('')}
-      <h3>Building functions</h3>
-      ${functionCounts()}`;
-    p.querySelectorAll('input[data-group]').forEach(i => i.onchange = () => { state.toggles[i.dataset.group] = i.checked; applyAll(); });
-  } else if (state.theme === 'ethnicity') {
-    p.innerHTML = `<h2>Ethnicity</h2>
-      <p class="muted">Each neighborhood is colored by its largest group in the 2020 Census (redistricting file P2, Hispanic or Latino by race), summed from census blocks. Darker color means that group is a larger majority. Click a neighborhood for the full breakdown.</p>
-      <h3>Detail</h3>
-      <label class="layer-row"><input type="radio" name="eth" value="nb" ${state.ethMode === 'nb' ? 'checked' : ''}> By neighborhood</label>
-      <label class="layer-row"><input type="radio" name="eth" value="blocks" ${state.ethMode === 'blocks' ? 'checked' : ''}> By census block (finer grain)</label>
-      <h3>Neighborhoods</h3>${ethList()}`;
-    p.querySelectorAll('input[name=eth]').forEach(i => i.onchange = () => { state.ethMode = i.value; applyAll(); });
-    bindNbList(p);
-  } else if (state.theme === 'zoning') {
-    p.innerHTML = `<h2>Zoning</h2>
-      <p class="muted">Long Beach, Carson and Los Angeles each use their own zone codes. This map uses SCAG's 2024 regional dataset, which puts every lot's local zone into one shared set of classes. Click a lot to see its local code (e.g. R1N, ML, CCA).</p>
-      ${zoningShares()}`;
-  } else if (state.theme === 'nb') {
-    p.innerHTML = `<h2>Neighborhoods</h2>
-      <p class="muted">Click a neighborhood on the map or in the list to read its history. Long Beach boundaries are the City's official ones. The Carson pieces (Cota, Lincoln Village, Dominguez Industrial District, rail yards) are drawn for this study.</p>
-      ${nbList()}`;
-    bindNbList(p);
-  } else if (state.theme === 'infra') {
-    const items = state.content.infrastructure.filter(x => !x.end).sort((x, y) => x.year - y.year);
-    p.innerHTML = `<h2>Infrastructure</h2>
-      <p class="muted">Major infrastructure is colored by the year it was built: <b>older is darker</b>. Click an item on the map or in the list for its construction history.</p>
-      <div class="nb-list">${items.map(it => `<button data-infra="${it.id}"><span class="sw" style="background:${ageColorJS(it.year)}"></span>${it.name}<span class="meta">${it.year_label || it.year}</span></button>`).join('')}</div>`;
-    p.querySelectorAll('[data-infra]').forEach(b => b.onclick = () => { showInfra(b.dataset.infra, true); });
-  } else if (state.theme === 'env') {
-    p.innerHTML = `<h2>Environment &amp; 1939 HOLC</h2>
-      <label class="layer-row"><input type="radio" name="env" value="ces" ${state.envMode === 'ces' ? 'checked' : ''}> CalEnviroScreen 4.0 pollution burden (by census tract)</label>
-      <label class="layer-row"><input type="radio" name="env" value="holc" ${state.envMode === 'holc' ? 'checked' : ''}> 1939 HOLC "redlining" grades</label>
-      <p class="muted" style="margin-top:10px">CalEnviroScreen ranks every California census tract by pollution exposure and population vulnerability. Freeways, rail yards and refineries put tracts here in the state's highest percentiles. The 1939 Home Owners' Loan Corporation map shows how federal appraisers graded neighborhoods for mortgage risk, often explicitly by race.</p>`;
-    p.querySelectorAll('input[name=env]').forEach(i => i.onchange = () => { state.envMode = i.value; applyAll(); });
+/* ------------------------------------------------------------------ focus: the selected place, kept across views */
+function focusData() {
+  const f = state.focus;
+  if (!f) return empty();
+  const feats = f.features.map(x => ({ type: 'Feature', properties: { part: 'shape' }, geometry: x.geometry }));
+  const rings = f.features.flatMap(x => x.geometry.type === 'Polygon' ? [x.geometry.coordinates[0]] : x.geometry.type === 'MultiPolygon' ? x.geometry.coordinates.map(p => p[0]) : []);
+  if (rings.length) feats.push({ type: 'Feature', properties: { part: 'mask' }, geometry: { type: 'Polygon', coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...rings] } });
+  return { type: 'FeatureCollection', features: feats };
+}
+function setFocus(kind, id, features, maxZoom = 18, name = '') {
+  state.focus = kind ? { kind, id, features, name } : null;
+  const data = focusData();
+  Object.values(state.maps).forEach(m => m.getSource('focus') && m.getSource('focus').setData(data));
+  if (!kind && state.boom) { state.boom = null; applyAll(); }
+  if (!kind) state.change = null;
+  if (!kind) { $('info').classList.add('hidden'); document.querySelectorAll('[data-nb].active').forEach(b => b.classList.remove('active')); }
+  else zoomTo(features, maxZoom);
+  renderPanel();
+}
+function zoomTo(features, maxZoom = 18) {
+  const b = bbox(features), map = state.maps.a;
+  const dock = $('dock').offsetHeight, side = state.compare === 'side';
+  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { maxZoom, duration: 700,
+    padding: { top: 70, left: 40, bottom: dock + 30, right: side ? 40 : Math.min(PANELS.info.w + 70, map.getContainer().clientWidth * 0.5) } });
+}
+// the whole study area, centred in the free part of the map (or in the export frame when one is open)
+function fitBoundary(duration = 700) {
+  const map = state.maps.a, b = bbox(state.data.boundary.features), c = map.getContainer();
+  // the time slider covers the bottom; an open legend covers the right side, not the whole width
+  const tb = $('timebar').offsetHeight, lg = $('legend'), tall = lg.offsetHeight > Math.max(tb, 80);
+  let padding = { top: $('view-toggles').offsetHeight + 30, left: 40, right: tall ? lg.offsetWidth + 40 : 40, bottom: (tall ? tb : $('dock').offsetHeight) + 40 };
+  if (!$('export').classList.contains('hidden') && state.frame.ratio !== 'full') {
+    const f = frameRect(), m = Math.min(f.w, f.h) * 0.04;
+    padding = { top: f.y + m, left: f.x + m, bottom: c.clientHeight - f.y - f.h + m, right: c.clientWidth - f.x - f.w + m };
   }
+  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding, bearing: 0, pitch: 0, duration });
 }
 
-function functionCounts() {
-  const c = {};
-  state.data.buildings.features.forEach(f => { c[f.properties.cat] = (c[f.properties.cat] || 0) + 1; });
-  return Object.entries(FN).filter(([k]) => c[k]).map(([k, [col, label]]) =>
-    `<div class="layer-row"><span class="sw" style="background:${col}"></span>${label}<span class="count">${c[k].toLocaleString()}</span></div>`).join('');
-}
-
-function zoningShares() {
-  const a = {};
-  state.data.zoning.features.forEach(f => { a[f.properties.cls] = (a[f.properties.cls] || 0) + (f.properties.area_m2 || 0); });
-  const tot = Object.values(a).reduce((x, y) => x + y, 0) || 1;
-  return '<h3>Share of zoned land</h3><div class="bars">' + Object.entries(ZONE).filter(([k]) => a[k]).sort((x, y) => a[y[0]] - a[x[0]])
-    .map(([k, [col, label]]) => `<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${a[k] / tot * 100}%;background:${col}"></div></div><span class="pct">${Math.round(a[k] / tot * 100)}%</span></div>`).join('') + '</div>';
-}
-
-function nbList() {
-  return '<div class="nb-list">' + state.data.neighborhoods.features.map(f => {
-    const p = f.properties;
-    return `<button data-nb="${p.id}"><span class="sw" style="background:#b5446e"></span>${p.name}<span class="meta">${p.jurisdiction.replace('City of ', '')}</span></button>`;
-  }).join('') + '</div>';
-}
-
-function ethList() {
-  return '<div class="nb-list">' + state.data.ethnicity_neighborhoods.features.slice().sort((a, b) => b.properties.pop - a.properties.pop).map(f => {
-    const p = f.properties;
-    return `<button data-nb="${p.id}"><span class="sw" style="background:${ETH[p.main][0]}"></span>${p.name}<span class="meta">${ETH[p.main][1].split(' ')[0]} ${Math.round(p.share * 100)}% · ${p.pop.toLocaleString()} ppl</span></button>`;
-  }).join('') + '</div>';
-}
-
-function bindNbList(p) {
-  p.querySelectorAll('[data-nb]').forEach(b => b.onclick = () => selectNeighborhood(b.dataset.nb, true));
-}
-
-/* ------------------------------------------------------------------ interaction */
+/* ------------------------------------------------------------------ clicks */
+const HIT = ['stations', 'nb-fill', 'eth-nb', 'infra-line', 'infra-point', 'infra-area', 'recon-period', 'buildings', 'bld-period', 'buildings-plain',
+  'lots-bld', 'block-hit', 'lots-hit', 'zoning-fill', 'eth-blocks', 'holc-fill', 'fn-bld', 'fg-bld'];
 function bindInteractions(map) {
-  const clickable = ['nb-fill', 'eth-nb', 'eth-blocks', 'infra-line', 'infra-area', 'infra-point', 'buildings', 'zoning-fill', 'ces-fill', 'holc-fill', 'stations', 'fg-buildings', 'fg-recon'];
+  const hits = e => map.queryRenderedFeatures(e.point, { layers: HIT.filter(l => map.getLayoutProperty(l, 'visibility') === 'visible') });
   let hoverId = null;
   map.on('mousemove', e => {
-    const fs = map.queryRenderedFeatures(e.point, { layers: clickable.filter(l => map.getLayer(l)) });
+    const fs = hits(e), nb = fs.find(f => f.layer.id === 'nb-fill');
     map.getCanvas().style.cursor = fs.length ? 'pointer' : '';
-    const nb = fs.find(f => f.layer.id === 'nb-fill');
     if (hoverId && (!nb || nb.id !== hoverId)) { map.setFeatureState({ source: 'neighborhoods', id: hoverId }, { hover: false }); hoverId = null; }
-    if (nb && nb.id !== hoverId) { hoverId = nb.id; map.setFeatureState({ source: 'neighborhoods', id: hoverId }, { hover: true }); }
+    if (nb && nb.id !== hoverId) map.setFeatureState({ source: 'neighborhoods', id: hoverId = nb.id }, { hover: true });
   });
   map.on('click', e => {
-    const fs = map.queryRenderedFeatures(e.point, { layers: clickable.filter(l => map.getLayer(l)) });
-    if (!fs.length) return;
-    const f = fs[0];
-    const id = f.layer.id;
-    if (id === 'nb-fill' || id === 'eth-nb') return selectNeighborhood(f.properties.id);
-    if (id.startsWith('infra')) return showInfra(f.properties.id);
-    popupFor(map, e.lngLat, f);
+    const fs = hits(e);
+    const by = ids => fs.find(x => ids.includes(x.layer.id));
+    const st = by(['stations']), nb = by(['nb-fill', 'eth-nb']), rc = by(['recon-period']);
+    const bld = by(['buildings', 'bld-period', 'buildings-plain', 'lots-bld', 'fn-bld', 'fg-bld']), blk = by(['block-hit']);
+    const inf = by(['infra-line', 'infra-point']) || (!bld && !rc && by(['infra-area']));
+    const lot = by(['lots-hit']), other = by(['zoning-fill', 'eth-blocks', 'holc-fill']);
+    if (st) { popup(map, e.lngLat, `<b>${st.properties.name}</b><br>Metro A Line station`); return map.easeTo({ center: e.lngLat, zoom: Math.max(map.getZoom(), 16) }); }
+    if (nb) return selectNeighborhood(nb.properties.id);
+    if (inf) return showInfra(inf.properties.id);
+    if (rc) { setFocus('feature', null, [rc], 19); return popup(map, e.lngLat, `<b>Reconstructed building</b> <span class="confidence">confidence ${rc.properties.conf}</span><br>Seen ${rc.properties.built}–${rc.properties.gone - 1}<br><span class="muted">${rc.properties.note || ''}</span>`); }
+    if (other) { setFocus('feature', null, [other], 17); return popup(map, e.lngLat, featureHTML(other)); }
+    if (blk) return showBlock(blk.properties.bid, bld);
+    if (lot) return showLot(lot.properties.lid, bld);
   });
 }
+const popup = (map, ll, html) => new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(ll).setHTML(html).addTo(map);
 
-function popupFor(map, lngLat, f) {
-  const p = f.properties;
-  let html = '';
-  const id = f.layer.id;
-  if (id === 'buildings' || id === 'fg-buildings') {
-    const fn = FN[p.cat] || FN.unknown;
-    html = `<b>${p.fn || fn[1]}</b><br>${p.addr || ''}<br><span class="muted">Year built:</span> ${p.yb || 'unknown'}${p.h ? ` · <span class="muted">height</span> ${p.h} m` : ''}`;
-  } else if (id === 'fg-recon') {
-    html = `<b>Reconstructed building</b> <span class="muted">(confidence ${p.conf})</span><br>${p.note || ''}`;
-  } else if (id === 'zoning-fill') {
-    html = `<b>${p.label}</b><br>${p.city}: local zone <b>${p.local || '—'}</b><br><span class="muted">SCAG code ${p.scag}</span>`;
-  } else if (id === 'eth-blocks') {
-    html = `<b>Census block ${p.GEOID}</b><br>${p.pop} residents<br>` + ethBars(p, true);
-  } else if (id === 'ces-fill') {
-    html = `<b>Census tract ${p.tract}</b><br>CalEnviroScreen percentile: <b>${Math.round(p.CIscoreP)}</b><br>Pollution burden: ${Math.round(p.PollutionP)} pct · Diesel PM: ${Math.round(p.dieselP)} · Traffic: ${Math.round(p.trafficP)} · Asthma: ${Math.round(p.asthmaP)}`;
-  } else if (id === 'holc-fill') {
-    html = `<b>HOLC area ${p.holc_id || ''} — grade ${p.grade}</b><br>${p.name || ''}${p.desc ? `<p style="max-width:280px">${p.desc}</p>` : ''}`;
-  } else if (id === 'stations') {
-    html = `<b>${p.name}</b><br>Metro A Line station`;
-  }
-  if (html) new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(lngLat).setHTML(html).addTo(map);
-}
-
-function selectNeighborhood(id, fly) {
-  const map = state.maps.a;
-  if (state.selectedNb) map.setFeatureState({ source: 'neighborhoods', id: state.selectedNb }, { selected: false });
-  state.selectedNb = id;
-  map.setFeatureState({ source: 'neighborhoods', id }, { selected: true });
-  const f = state.data.neighborhoods.features.find(x => x.properties.id === id);
-  if (fly && f) { const b = bbox({ features: [f] }); map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 80, maxZoom: 16 }); }
-  const h = state.content.neighborhoods[id] || {};
-  const eth = state.data.ethnicity_neighborhoods.features.find(x => x.properties.id === id);
-  const p = f ? f.properties : {};
-  let html = `<div class="kicker">${p.jurisdiction || ''}</div><h2>${p.name || id}</h2>`;
-  if (h.summary) html += `<p>${h.summary}</p>`;
-  if (h.timeline && h.timeline.length) html += `<h3 style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Timeline</h3><ul class="timeline-list">${h.timeline.map(t => `<li><b>${t.year}</b> — ${t.text}</li>`).join('')}</ul>`;
-  if (eth) html += `<h3 style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">2020 Census — ${eth.properties.pop.toLocaleString()} residents</h3>` + ethBars(eth.properties);
-  html += `<table><tr><td>Area</td><td>${p.area_km2} km²</td></tr><tr><td>Boundary source</td><td>${p.source || ''}</td></tr></table>`;
-  if (h.sources && h.sources.length) html += `<ol class="src-list">${h.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('')}</ol>`;
-  if (!h.summary) html += `<p class="muted">No history written yet for this neighborhood: add it to content/neighborhoods.json.</p>`;
-  openInfo(html);
-  document.querySelectorAll('[data-nb]').forEach(b => b.classList.toggle('active', b.dataset.nb === id));
-}
-
-function ethBars(p, compact) {
-  const tot = p.pop || 1;
-  const rows = Object.keys(ETH).map(k => [k, p[k] || 0]).sort((a, b) => b[1] - a[1]).filter(r => !compact || r[1] > 0);
-  return '<div class="bars">' + rows.map(([k, v]) => `<div class="bar"><span>${ETH[k][1]}</span><div class="track"><div class="fill" style="width:${v / tot * 100}%;background:${ETH[k][0]}"></div></div><span class="pct">${Math.round(v / tot * 100)}%</span></div>`).join('') + '</div>';
-}
-
-function showInfra(id, fly) {
-  const it = state.content.infrastructure.find(x => x.id === id);
-  if (!it) return;
-  if (fly) {
-    const fs = state.data.infrastructure.features.filter(f => f.properties.id === id);
-    if (fs.length) { const b = bbox({ features: fs }); state.maps.a.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 80, maxZoom: 16 }); }
-  }
-  let html = `<div class="kicker">${it.category} · built ${it.year_label || it.year}</div><h2>${it.name}</h2>`;
-  if (it.confidence) html += `<span class="confidence">date confidence: ${it.confidence}</span>`;
-  html += `<p>${it.summary || ''}</p>`;
-  if (it.timeline) html += `<ul class="timeline-list">${it.timeline.map(t => `<li><b>${t.year}</b> — ${t.text}</li>`).join('')}</ul>`;
-  if (it.sources) html += `<ol class="src-list">${it.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('')}</ol>`;
-  openInfo(html);
-}
-
-function openInfo(html) { document.getElementById('info-body').innerHTML = html; document.getElementById('info').classList.remove('hidden'); }
-function closeInfo() {
-  document.getElementById('info').classList.add('hidden');
-  if (state.selectedNb) { state.maps.a.setFeatureState({ source: 'neighborhoods', id: state.selectedNb }, { selected: false }); state.selectedNb = null; }
-}
-
-/* ------------------------------------------------------------------ legend */
-function ageColorJS(y) {
-  for (let i = 0; i < AGE_STOPS.length - 2; i += 2) {
-    const [y0, c0, y1, c1] = [AGE_STOPS[i], AGE_STOPS[i + 1], AGE_STOPS[i + 2], AGE_STOPS[i + 3]];
-    if (y <= y0) return c0;
-    if (y <= y1) return mix(c0, c1, (y - y0) / (y1 - y0));
-  }
-  return AGE_STOPS[AGE_STOPS.length - 1];
-}
-function mix(a, b, t) {
-  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const [x, y] = [p(a), p(b)];
-  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
-}
-
-function renderLegend() {
-  const el = document.getElementById('legend');
-  const sw = (c, l) => `<div class="row"><span class="sw" style="background:${c}"></span>${l}</div>`;
-  let h = '';
-  if (state.view === 'figure' || state.compare !== 'single') {
-    h = `<h4>Figure-ground</h4>${sw('#000', 'Building')}${sw('#fff;border:1px solid #9a9a9a', 'Lot (parcel line)')}${sw('#cfcfcf', 'Road / rail infrastructure')}${sw('#c9d7e3', 'River / channel')}
-      <p class="muted" style="margin:6px 0 0;max-width:230px">Existing buildings are shown from their Assessor year built. Demolished buildings are reconstructed from the aerial photograph of the same year.</p>`;
-  } else if (state.view === 'satellite') {
-    h = '';
-  } else if (state.theme === 'status') {
-    h = `<h4>Transport &amp; landscape</h4>
-      <div class="row"><span class="sw" style="background:#f4a259"></span>Freeway</div>
-      <div class="row"><span class="sw" style="background:#fff1c1"></span>Arterial road</div>
-      <div class="row"><span class="sw" style="background:repeating-linear-gradient(90deg,#4a4a4a 0 6px,transparent 6px 9px);height:4px;border:none"></span>Freight rail</div>
-      <div class="row"><span class="sw" style="background:#0072bc;height:4px;border:none"></span>Metro A Line</div>
-      <div class="row"><span class="sw" style="background:#a8d8a0"></span>Park / green space</div>
-      <div class="row"><span class="sw" style="background:#8ecae6"></span>River / channel / basin</div>
-      <div class="row"><span class="sw" style="background:#c1121f;opacity:.6"></span>Power line / substation</div>`;
-  } else if (state.theme === 'ethnicity') {
-    h = '<h4>Largest group (2020)</h4>' + Object.values(ETH).map(([c, l]) => sw(c, l)).join('') + '<p class="muted" style="margin:6px 0 0">Darker color = larger majority</p>';
-  } else if (state.theme === 'zoning') {
-    const present = new Set(state.data.zoning.features.map(f => f.properties.cls));
-    h = '<h4>Zoning (SCAG class)</h4>' + Object.entries(ZONE).filter(([k]) => present.has(k)).map(([, [c, l]]) => sw(c, l)).join('');
-  } else if (state.theme === 'infra') {
-    const grad = AGE_STOPS.filter((_, i) => i % 2).join(',');
-    h = `<h4>Year built</h4><div class="ramp" style="background:linear-gradient(90deg,${grad})"></div><div class="ramp-labels"><span>1860s</span><span>1930</span><span>1965</span><span>2010</span></div><p class="muted" style="margin:6px 0 0">Older infrastructure is darker</p>`;
-  } else if (state.theme === 'env') {
-    h = state.envMode === 'holc' ? '<h4>HOLC grade (1939)</h4>' + Object.values(HOLC).map(([c, l]) => sw(c, l)).join('')
-      : `<h4>CalEnviroScreen percentile</h4><div class="ramp" style="background:linear-gradient(90deg,#fff5eb,#fdae6b,#e6550d,#a63603,#5a1a01)"></div><div class="ramp-labels"><span>0</span><span>50</span><span>75</span><span>100</span></div>`;
-  }
-  el.innerHTML = h;
-}
-
-function buildSources() {
-  const list = state.content.sources || [];
-  document.getElementById('sources-list').innerHTML = '<ul>' + list.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>${s.note ? ` — ${s.note}` : ''}</li>`).join('') + '</ul>';
-}
-
-boot().catch(e => { console.error(e); document.getElementById('theme-panel').innerHTML = `<p style="color:#c00">Failed to load: ${e.message}</p>`; });
+boot().catch(e => { console.error(e); $('theme-panel').innerHTML = `<p style="color:#c00">Failed to load: ${e.message}</p>`; });

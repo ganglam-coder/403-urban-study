@@ -1,0 +1,822 @@
+[
+ {
+  "id": "ballona-railway",
+  "name": "Santa Fe branch to Port Ballona (later Pacific Electric Venice–Inglewood line)",
+  "short": "Ballona railway",
+  "category": "Railway (gone)",
+  "kind": "rail",
+  "year": 1887,
+  "year_label": "1887 · last passengers 1928 · gone by 1981",
+  "confidence": "high (dates) / drawn from the 1927–1947 photos",
+  "summary": "The first modern infrastructure here. The Santa Fe opened it in June 1887, to a harbor that was supposed to rise in the marsh at Playa del Rey and failed. Electric cars took it over in 1902, but almost nobody rode them: one survey week in 1927 counted a single passenger. It lived on as a freight line for vegetable packing houses and small firms until the 1960s. Its diagonal still shows in the lots beside the Marina Freeway.",
+  "timeline": [
+   {
+    "year": 1887,
+    "text": "Opens from Inglewood to Port Ballona (June)."
+   },
+   {
+    "year": 1902,
+    "text": "Los Angeles Pacific electrifies it."
+   },
+   {
+    "year": 1911,
+    "text": "Pacific Electric takes over."
+   },
+   {
+    "year": 1928,
+    "text": "Last passenger service (13 September)."
+   },
+   {
+    "year": 1976,
+    "text": "Southern Pacific applies to abandon the track."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Venice–Inglewood Line — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Venice%E2%80%93Inglewood_Line"
+   },
+   {
+    "title": "Alla, California — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alla,_California"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "w": 3,
+  "end": 1977,
+  "half_m": 9,
+  "lines": [
+   [
+    [
+     -118.452,
+     33.985642
+    ],
+    [
+     -118.442184,
+     33.983825
+    ],
+    [
+     -118.433738,
+     33.982159
+    ],
+    [
+     -118.428716,
+     33.981061
+    ],
+    [
+     -118.42415,
+     33.980342
+    ],
+    [
+     -118.419128,
+     33.979396
+    ],
+    [
+     -118.415476,
+     33.978828
+    ],
+    [
+     -118.412645,
+     33.97985
+    ],
+    [
+     -118.409084,
+     33.981554
+    ],
+    [
+     -118.404975,
+     33.983711
+    ],
+    [
+     -118.402236,
+     33.984128
+    ],
+    [
+     -118.399953,
+     33.983939
+    ],
+    [
+     -118.397442,
+     33.982689
+    ],
+    [
+     -118.394566,
+     33.981175
+    ],
+    [
+     -118.39,
+     33.978904
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "del-rey-line",
+  "name": "Redondo Beach via Playa del Rey streetcar line and Culver Boulevard",
+  "short": "Playa del Rey streetcar",
+  "category": "Streetcar (gone)",
+  "kind": "rail",
+  "year": 1902,
+  "year_label": "first train 9 November 1902 · ended about 1940",
+  "confidence": "high (start) / medium (end)",
+  "summary": "Built to carry city people to a new beach resort. It ran diagonally across the fields on its own track, and a road beside it, first called Speedway, was laid out from 1904: today’s Culver Boulevard. Small settlements grew at its stops, such as Alla and Mesmer. Between 1920 and 1927 a side track served the Barnes circus. Service was cut to a single daily run in 1930. The track bed is now a planted strip with a bicycle path.",
+  "timeline": [
+   {
+    "year": 1902,
+    "text": "First train, Culver City to Playa del Rey (9 November)."
+   },
+   {
+    "year": 1904,
+    "text": "Speedway (Culver Boulevard) laid out beside the tracks."
+   },
+   {
+    "year": 1911,
+    "text": "Pacific Electric takes over."
+   },
+   {
+    "year": 1930,
+    "text": "Cut to one run a day (5 May)."
+   },
+   {
+    "year": 1940,
+    "text": "Service ends."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Redondo Beach via Playa del Rey Line — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Redondo_Beach_via_Playa_del_Rey_Line"
+   },
+   {
+    "title": "Alla, California — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alla,_California"
+   },
+   {
+    "title": "Del Rey, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Del_Rey,_Los_Angeles"
+   }
+  ],
+  "w": 3,
+  "end": 1940,
+  "half_m": 10,
+  "lines": [
+   [
+    [
+     -118.407029,
+     34.009
+    ],
+    [
+     -118.409997,
+     34.004911
+    ],
+    [
+     -118.415476,
+     33.998135
+    ],
+    [
+     -118.420954,
+     33.991018
+    ],
+    [
+     -118.425063,
+     33.985907
+    ],
+    [
+     -118.428716,
+     33.981061
+    ],
+    [
+     -118.431912,
+     33.977389
+    ],
+    [
+     -118.43351,
+     33.975307
+    ],
+    [
+     -118.436934,
+     33.971143
+    ],
+    [
+     -118.441499,
+     33.965843
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "culver-blvd",
+  "name": "Culver Boulevard (first called Speedway)",
+  "short": "Culver Blvd",
+  "category": "Road",
+  "kind": "road",
+  "year": 1904,
+  "year_label": "laid out from 1904",
+  "confidence": "high",
+  "summary": "The road along the Playa del Rey streetcar line. Because it follows the old tracks, it cuts diagonally through the street grid and leaves triangular lots on both sides.",
+  "timeline": [
+   {
+    "year": 1904,
+    "text": "Laid out beside the streetcar line."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Redondo Beach via Playa del Rey Line — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Redondo_Beach_via_Playa_del_Rey_Line"
+   }
+  ],
+  "w": 3,
+  "shape_kind": "road",
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Culver Boulevard"
+    ],
+    "cls": [
+     "arterial"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ballona-natural",
+  "name": "Ballona Creek — natural course (before the channel)",
+  "short": "Ballona Creek (natural)",
+  "category": "Water (historic)",
+  "kind": "water",
+  "year": 1800,
+  "year_label": "before 1937",
+  "confidence": "drawn from the 1927 photo",
+  "summary": "The creek wound through celery and bean fields and lost itself in the salt marsh. In 1921 a newspaper wrote that it came to a dead end about a mile before the ocean. Its curves are drawn from the 1927 photo.",
+  "timeline": [
+   {
+    "year": 1921,
+    "text": "Flood strands 25 families near Alla station."
+   },
+   {
+    "year": 1927,
+    "text": "Aerial photo: winding creek between fields."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ballona Wetlands — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ballona_Wetlands"
+   },
+   {
+    "title": "Alla, California — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alla,_California"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "w": 3,
+  "end": 1937,
+  "natural": 1,
+  "buffer_m": 14,
+  "lines": [
+   [
+    [
+     -118.391278,
+     34.008243
+    ],
+    [
+     -118.395387,
+     34.007296
+    ],
+    [
+     -118.398127,
+     34.00635
+    ],
+    [
+     -118.39904,
+     34.004836
+    ],
+    [
+     -118.399496,
+     34.002943
+    ],
+    [
+     -118.400409,
+     34.001807
+    ],
+    [
+     -118.401323,
+     33.999157
+    ],
+    [
+     -118.402692,
+     33.996507
+    ],
+    [
+     -118.404975,
+     33.994425
+    ],
+    [
+     -118.408171,
+     33.991964
+    ],
+    [
+     -118.411823,
+     33.990071
+    ],
+    [
+     -118.414106,
+     33.988368
+    ],
+    [
+     -118.416161,
+     33.986664
+    ],
+    [
+     -118.416845,
+     33.984204
+    ],
+    [
+     -118.418215,
+     33.982311
+    ],
+    [
+     -118.420954,
+     33.980039
+    ],
+    [
+     -118.424607,
+     33.978525
+    ],
+    [
+     -118.428259,
+     33.9772
+    ],
+    [
+     -118.430542,
+     33.976254
+    ],
+    [
+     -118.434194,
+     33.974739
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "sepulveda-blvd",
+  "name": "Sepulveda Boulevard",
+  "short": "Sepulveda Blvd",
+  "category": "Highway",
+  "kind": "road",
+  "year": 1930,
+  "year_label": "about 1930 (between the 1927 and 1938 photos)",
+  "confidence": "medium (aerial-dated)",
+  "summary": "On the 1927 photo there is only a farm track; by 1938 a paved highway climbs the bluff. The name dates from 1925, and work on the pass through the mountains began in September 1929. It opened the empty plateau to the houses that became Westchester.",
+  "timeline": [
+   {
+    "year": 1929,
+    "text": "Ground broken at Sepulveda Pass (12 September)."
+   },
+   {
+    "year": 1938,
+    "text": "Paved road on the aerial photo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Sepulveda Boulevard — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sepulveda_Boulevard"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "w": 4,
+  "shape_kind": "road",
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "South Sepulveda Boulevard",
+     "Sepulveda Boulevard"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lincoln-blvd",
+  "name": "Lincoln Boulevard (Roosevelt Highway, Route 1)",
+  "short": "Lincoln Blvd",
+  "category": "Highway",
+  "kind": "road",
+  "year": 1937,
+  "year_label": "between the 1927 and 1938 photos · creek bridge 1937",
+  "confidence": "medium-high",
+  "summary": "The coast highway. South of Washington Boulevard it did not exist in 1927. In June 1937 its bridge over the new creek channel was under construction, and the 1938 photo shows the road complete down to Manchester Avenue.",
+  "timeline": [
+   {
+    "year": 1937,
+    "text": "Bridge over Ballona Creek under construction (June)."
+   },
+   {
+    "year": 1938,
+    "text": "Road complete on the aerial photo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "National Archives photo, 23 June 1937 — Ballona Creek bridges under construction",
+    "url": "https://commons.wikimedia.org/wiki/File:Ballona_Creek_Subproject_No._132_-_Era_Funds_-_Hired_Labor_-_Taken_June_23,_1937._Vol._VII_No._7_-_In_the_Foreground..._-_NARA_-_295339.tif"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "w": 4,
+  "shape_kind": "road",
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Lincoln Boulevard"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ballona-creek",
+  "name": "Ballona Creek flood-control channel",
+  "short": "Ballona Creek channel",
+  "category": "Water / flood control",
+  "kind": "water",
+  "year": 1937,
+  "year_label": "1935–1939",
+  "confidence": "high",
+  "summary": "The Corps of Engineers and the county straightened the creek between 1935 and 1939 and paved its sides. In the 1938 photo the straight channel cuts through the old field pattern. It dried the low ground on both sides, first for better farming and later for houses and factories. Its tributaries followed in the 1950s and 60s.",
+  "timeline": [
+   {
+    "year": 1935,
+    "text": "Work starts."
+   },
+   {
+    "year": 1937,
+    "text": "New bridges for the streetcar, Culver Boulevard and the coast highway."
+   },
+   {
+    "year": 1939,
+    "text": "Finished."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ballona Creek — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ballona_Creek"
+   },
+   {
+    "title": "Ballona Creek Renaissance — History",
+    "url": "https://ballonacreek.org/history/"
+   },
+   {
+    "title": "National Archives photo, 23 June 1937 — Ballona Creek bridges under construction",
+    "url": "https://commons.wikimedia.org/wiki/File:Ballona_Creek_Subproject_No._132_-_Era_Funds_-_Hired_Labor_-_Taken_June_23,_1937._Vol._VII_No._7_-_In_the_Foreground..._-_NARA_-_295339.tif"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ],
+  "w": 6,
+  "half_m": 32,
+  "shape_kind": "channel",
+  "select": [
+   {
+    "layer": "water_lines",
+    "prop": "name",
+    "in": [
+     "Ballona Creek"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hughes",
+  "name": "Hughes Aircraft plant and airport",
+  "short": "Hughes airfield",
+  "category": "Airport (gone)",
+  "kind": "airport",
+  "year": 1941,
+  "year_label": "land 1940 · plant July 1941 · runway 1943 · closed 1985",
+  "confidence": "high",
+  "summary": "Howard Hughes bought 380 acres of farm fields and marsh below the bluff in 1940 and opened his plant in July 1941. The H-4 Hercules, the “Spruce Goose”, was built here from wood in a giant hangar and taken to Long Beach in pieces for its only flight in 1947. The runway was paved in 1948 and extended to 8,800 feet by 1962, by one account once the longest on the West Coast. After Hughes died in 1976 work moved away. The airfield closed in 1985. Because one owner held all this land, it stayed open long after everything around it was built up, and could be planned in one piece as Playa Vista.",
+  "timeline": [
+   {
+    "year": 1940,
+    "text": "Hughes buys the land."
+   },
+   {
+    "year": 1941,
+    "text": "Plant opens (July)."
+   },
+   {
+    "year": 1943,
+    "text": "Unpaved runway in use."
+   },
+   {
+    "year": 1947,
+    "text": "Spruce Goose flies at Long Beach."
+   },
+   {
+    "year": 1948,
+    "text": "Runway paved."
+   },
+   {
+    "year": 1950,
+    "text": "New buildings, 1950–52."
+   },
+   {
+    "year": 1976,
+    "text": "Howard Hughes dies."
+   },
+   {
+    "year": 1985,
+    "text": "Airfield closes."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hughes Airport (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hughes_Airport_(California)"
+   },
+   {
+    "title": "Los Angeles Conservancy — Hercules Campus",
+    "url": "https://www.laconservancy.org/locations/hercules-campus"
+   },
+   {
+    "title": "Playa Vista, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Playa_Vista,_Los_Angeles"
+   }
+  ],
+  "w": 3,
+  "fg": 0,
+  "end": 1985,
+  "polygon": [
+   [
+    -118.430085,
+    33.971976
+   ],
+   [
+    -118.420041,
+    33.975989
+   ],
+   [
+    -118.409084,
+    33.981061
+   ],
+   [
+    -118.404518,
+    33.983636
+   ],
+   [
+    -118.401231,
+    33.983749
+   ],
+   [
+    -118.402007,
+    33.981932
+   ],
+   [
+    -118.404062,
+    33.978714
+   ],
+   [
+    -118.411823,
+    33.976367
+   ],
+   [
+    -118.417302,
+    33.974626
+   ],
+   [
+    -118.422324,
+    33.971711
+   ],
+   [
+    -118.423694,
+    33.968871
+   ],
+   [
+    -118.426205,
+    33.966903
+   ],
+   [
+    -118.427803,
+    33.96925
+   ]
+  ]
+ },
+ {
+  "id": "sepulveda-channel",
+  "name": "Sepulveda Channel and Centinela Creek Channel",
+  "short": "Side channels",
+  "category": "Water / flood control",
+  "kind": "water",
+  "year": 1954,
+  "year_label": "Sepulveda: between 1947 and 1956 · Centinela: between 1956 and 1965",
+  "confidence": "medium (aerial-dated)",
+  "summary": "Two side channels of Ballona Creek. The Sepulveda Channel curves around Mar Vista Gardens, finished in 1954, whose rows of buildings follow the same curve. The Centinela channel, along the later Marina Freeway, appears only on the 1965 photo.",
+  "timeline": [
+   {
+    "year": 1956,
+    "text": "Sepulveda Channel on the aerial photo."
+   },
+   {
+    "year": 1965,
+    "text": "Centinela Creek Channel on the aerial photo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "Mar Vista Gardens — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mar_Vista_Gardens"
+   },
+   {
+    "title": "Ballona Creek — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ballona_Creek"
+   }
+  ],
+  "w": 3,
+  "half_m": 14,
+  "shape_kind": "channel",
+  "select": [
+   {
+    "layer": "water_lines",
+    "prop": "name",
+    "in": [
+     "Sepulveda Creek",
+     "Centinela Creek"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-405",
+  "name": "San Diego Freeway (I-405)",
+  "short": "I-405",
+  "category": "Freeway",
+  "kind": "road",
+  "year": 1961,
+  "year_label": "this section about 1961",
+  "confidence": "medium-high",
+  "summary": "The part just north of the airport was completed in 1961, the section north of Culver City had opened in 1957. It was cut through the small houses of western Culver City and Del Rey and is now the east edge of the study area.",
+  "timeline": [
+   {
+    "year": 1957,
+    "text": "First section opens north of here."
+   },
+   {
+    "year": 1961,
+    "text": "Section north of the airport completed."
+   },
+   {
+    "year": 1964,
+    "text": "Renumbered Interstate 405."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Interstate 405 (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Interstate_405_(California)"
+   },
+   {
+    "title": "California Highways — Route 405",
+    "url": "https://www.cahighways.org/ROUTE405.html"
+   }
+  ],
+  "w": 5,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "San Diego Freeway"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sr-90",
+  "name": "Marina Freeway (SR-90)",
+  "short": "Marina Fwy",
+  "category": "Freeway",
+  "kind": "road",
+  "year": 1968,
+  "year_label": "first section 1968 · Culver Blvd interchange 2005–07",
+  "confidence": "high",
+  "summary": "Planned from 1947 as the Slauson Freeway to the east side of the city, but only this short western end was built, to serve the new Marina del Rey harbor. The route was fixed in December 1959 and the first section, with the I-405 junction, opened in 1968. It runs beside the Centinela channel through what were the last celery fields.",
+  "timeline": [
+   {
+    "year": 1959,
+    "text": "Route adopted (16 December)."
+   },
+   {
+    "year": 1968,
+    "text": "First section opens."
+   },
+   {
+    "year": 2007,
+    "text": "Extended over Culver Boulevard (2005–07)."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Gribblenation — California State Route 90",
+    "url": "https://www.gribblenation.org/2022/06/california-state-route-90.html"
+   },
+   {
+    "title": "Marina del Rey — History",
+    "url": "https://visitmdr.com/about-the-marina"
+   }
+  ],
+  "w": 5,
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "ref",
+    "in": [
+     "CA 90"
+    ],
+    "cls": [
+     "freeway"
+    ]
+   },
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "Marina Freeway",
+     "Marina Expressway"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bluff-creek-drive",
+  "name": "Playa Vista streets (Bluff Creek Drive)",
+  "short": "Playa Vista streets",
+  "category": "Road",
+  "kind": "road",
+  "year": 2002,
+  "year_label": "first phase from 2000–02",
+  "confidence": "medium",
+  "summary": "The main street of the new town on the old airfield, between the houses and a rebuilt creek at the foot of the bluff. First building permits came in December 1999 and construction of the first 1,600 homes began in February 2000. The creek leads to a freshwater marsh west of Lincoln Boulevard, dedicated in 2003.",
+  "timeline": [
+   {
+    "year": 2000,
+    "text": "Construction starts (February)."
+   },
+   {
+    "year": 2003,
+    "text": "Freshwater marsh dedicated."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LA Business Journal — Playa Vista timeline (28 October 2001)",
+    "url": "https://labusinessjournal.com/?p=3321"
+   },
+   {
+    "title": "Friends of Ballona Wetlands — Our history",
+    "url": "https://www.ballonafriends.org/our-history"
+   },
+   {
+    "title": "Playa Vista, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Playa_Vista,_Los_Angeles"
+   }
+  ],
+  "w": 3,
+  "shape_kind": "road",
+  "select": [
+   {
+    "layer": "roads",
+    "prop": "name",
+    "in": [
+     "West Bluff Creek Drive",
+     "Bluff Creek Drive"
+    ]
+   }
+  ]
+ }
+]

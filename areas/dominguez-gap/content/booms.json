@@ -1,0 +1,36 @@
+{
+  "count-1936": {
+    "title": "The wartime and postwar house boom",
+    "why": [
+      "<b>Mostly houses, driven by war jobs rather than by the channel.</b> Almost every new building in this boom is a single-family house. Long Beach grew from about 142,000 people in 1930 to 251,000 in 1950. Douglas Aircraft opened its Long Beach plant at Daugherty Field in 1941, the harbor shipyards and the Navy expanded, and the area ran short of housing for war workers.",
+      "<b>Federal defense housing came first.</b> San Antonio Heights, at the north edge of Bixby Knolls, was begun in 1941 as defense housing for Douglas workers: more than 600 small two-bedroom houses, many still standing. After 1945, private builders kept filling the remaining farm fields with tracts, using the same small-lot pattern.",
+      "<b>Infrastructure made the land usable, but did not cause the boom.</b> The boom starts after the Dominguez Slough was turned into a drainage channel; the County says the channel ‘provided land for the construction of homes and businesses’. But the channel's date is uncertain (sources range from the 1920s to 1949–67), and the boom's houses are only a little closer to it than other buildings are (see the distance table). I-710 opened in 1952, near the end of the boom: it followed the houses rather than drawing them. The steadier long-term draw is the older rail network: the LA & San Pedro Railroad and the Pacific Electric Long Beach Line (1902), which first made North Long Beach and Bixby Knolls commuter suburbs."
+    ],
+    "sources": [
+      { "title": "Long Beach Post — San Antonio Heights was built for WWII defense families", "url": "https://lbpost.com/news/local-history-san-antonio-heights-was-built-for-world-war-ii-defense-families" },
+      { "title": "PBS SoCal — A history of housing practices in Long Beach", "url": "https://pbssocal.org/shows/city-rising/a-history-of-housing-practices-in-long-beach" },
+      { "title": "Boeing Images — Douglas built housing for WWII workers", "url": "https://secure.boeingimages.com/archive/Douglas-Built-Housing-for-WWII-Workers-2F3408V39_L.html" },
+      { "title": "Long Beach cultural heritage survey — Bixby Knolls", "url": "https://www.longbeach.gov/globalassets/library/media-library/documents/lb-history-and-special-collections/cultural-heritage-surveys/long-beach-cultural-heritage-survey-bixby-knolls_full_ocr-1" },
+      { "title": "LA Regional Water Board — Dominguez Channel watershed summary", "url": "https://www.waterboards.ca.gov/losangeles/water_issues/programs/regional_program/Water_Quality_and_Watersheds/dominguez_channel/summary.shtml" },
+      { "title": "Dominguez Slough — Wikipedia (channel built 1949–67)", "url": "https://en.wikipedia.org/wiki/Dominguez_Slough" },
+      { "title": "LA City Planning — Tract housing in California 1945–1973 (context statement)", "url": "https://planning.lacity.gov/odocument/7b3709a9-42d8-44ad-ac78-0bcf7fd70312/TractHousinginCalifornia_1945-1973.pdf" }
+    ]
+  },
+  "big-1966": {
+    "title": "The industrial-park boom: warehouses for the ports",
+    "why": [
+      "<b>Mostly industrial and warehouse buildings.</b> Few buildings, but very large ones: about 190 buildings over 1,000 m², averaging some 6,000 m² each, against about 130 m² for a house. Most went up in the Dominguez Industrial District and Cota, on the last open land in the area (former farm fields and oil land), between the LA River / I-710 corridor and the rail lines.",
+      "<b>The ports and containers created the demand.</b> Container shipping came to San Pedro Bay in 1962, and Long Beach's trade overtook Los Angeles's in the 1960s. Pier J's container and car terminal was finished in 1971. Containers need distribution warehouses close to the docks and the freeways, and this area is 10–15 minutes from both ports.",
+      "<b>Land owners and the new city built the supply.</b> The Watson Land Company, heir to the Rancho San Pedro land, opened one of the country's first master-planned industrial parks in Carson in the 1960s (the 350-acre Watson Industrial Center). It added a business park in the mid-1970s and another beside the San Diego (405) Freeway in the early 1980s. Carson incorporated in 1968, backed by the Dominguez Industrial Council of local industrial landowners.",
+      "<b>Is it the I-405?</b> Partly. The boom starts just after the I-405 opened (1963), and the Watson park of the early 1980s was placed next to it. But the boom's big buildings are not clustered along the I-405 itself (they are on average farther from it than other large buildings); they sit closer to the north–south freight and freeway corridor (the river, I-710 and the rail lines) than other large buildings do. The boom ends just before the ICTF rail yard (1986) and the Alameda Corridor (2002), which served these warehouses rather than started them."
+    ],
+    "sources": [
+      { "title": "LA Business Journal — The Watson family (Watson Industrial Center, 1960s–80s)", "url": "https://labusinessjournal.com/?p=5753" },
+      { "title": "REIT magazine — Watson Land Company (first master-planned industrial parks)", "url": "https://reit.com/news/reit-magazine/july-august-2016/industrial-reit-watson-land-company-expands-east" },
+      { "title": "Watson Land Company collection, 1927–2005 (Online Archive of California)", "url": "https://oac.cdlib.org/findaid/ark:/13030/kt0s2017kp" },
+      { "title": "Port of Long Beach — Wikipedia (containers from 1962, Pier J 1971)", "url": "https://en.wikipedia.org/wiki/Port_of_Long_Beach" },
+      { "title": "Torrance Press-Herald, Jan 1968 — Carson incorporation vote", "url": "https://libarch.torranceca.gov/archivednewspapers/PressHerald/1968%20Jan%203%20-%20March%2031/PDF/00000257.pdf" },
+      { "title": "Carson, California — Wikipedia", "url": "https://en.wikipedia.org/wiki/Carson,_California" }
+    ]
+  }
+}

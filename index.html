@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="app/style.css?v=3">
+  <link rel="stylesheet" href="app/style.css?v=17">
 </head>
 <body>
   <aside id="sidebar">
@@ -22,7 +22,7 @@
     </header>
 
     <nav id="themes" class="themes" role="tablist"></nav>
-
+    <section id="view-panel" class="view-panel"></section>
     <section id="theme-panel" class="panel"></section>
 
     <footer class="sources muted">
@@ -33,6 +33,7 @@
     </footer>
   </aside>
 
+  <div class="edge" data-panel="sidebar"></div>
   <main id="stage">
     <div id="maps">
       <div id="map-a" class="map"></div>
@@ -42,42 +43,105 @@
       <div id="pane-label-b" class="pane-label hidden"></div>
     </div>
 
+    <div id="frame" class="frame hidden"><span id="frame-label"></span></div>
+
     <div id="view-toggles" class="toolbar">
-      <button data-view="map" class="active" title="Thematic map">Map</button>
-      <button data-view="satellite" title="Historical aerial / satellite photographs">Satellite</button>
-      <button data-view="figure" title="Figure-ground drawing">Figure-ground</button>
+      <button data-view="map" title="Thematic map">Map</button>
+      <button data-view="satellite" title="Aerial photo of the year on the slider">Satellite</button>
+      <button data-view="lots" title="Today's lots, colored by use">Lots</button>
       <span class="sep"></span>
-      <button data-compare="single" class="active" title="One view">Single</button>
-      <button data-compare="side" title="Satellite and figure-ground side by side">Side by side</button>
-      <button data-compare="swipe" title="Swipe between satellite and figure-ground">Swipe</button>
+      <button data-compare="single" title="One view">Single</button>
+      <button data-compare="side" title="Aerial photo and the chosen view side by side">Side by side</button>
+      <button data-compare="swipe" title="Swipe between the aerial photo and the chosen view">Swipe</button>
+      <span class="sep"></span>
+      <button id="labels-toggle" title="Show or hide all text on the map">Labels</button>
+      <button id="export-toggle" title="Frame, save windows and export 4K images">Export <span id="export-count" class="badge">0</span></button>
     </div>
 
-    <div id="timebar" class="timebar hidden">
-      <div class="timebar-head">
-        <strong id="time-label">—</strong>
-        <span id="time-source" class="muted"></span>
+    <div id="dock">
+      <div id="timebar" class="timebar hidden">
+        <div class="timebar-head">
+          <strong id="time-label">—</strong>
+          <span id="time-source" class="muted"></span>
+          <button id="timebar-toggle" class="collapse-btn" title="Collapse / expand the time slider"></button>
+        </div>
+        <div class="ruler">
+          <input type="range" id="time-slider" step="1" aria-label="Year">
+          <div id="ruler-ticks" class="ruler-ticks"></div>
+          <div id="ruler-ms" class="ruler-ms"></div>
+        </div>
       </div>
-      <div class="ruler">
-        <input type="range" id="time-slider" min="0" max="0" step="1" value="0" aria-label="Year">
-        <div id="ruler-ticks" class="ruler-ticks"></div>
-      </div>
-      <div id="fg-options" class="fg-options">
-        <label><input type="checkbox" id="fg-lots" checked> Lots</label>
-        <label><input type="checkbox" id="fg-infra" checked> Infrastructure</label>
-        <label><input type="checkbox" id="fg-recon" checked> Reconstructed (demolished) buildings</label>
-        <label>confidence <select id="fg-conf"><option value="0.3">all (≥0.3)</option><option value="0.45" selected>medium (≥0.45)</option><option value="0.6">high only (≥0.6)</option></select></label>
-        <label><input type="checkbox" id="fg-outline"> Study-area outline</label>
-      </div>
+      <div class="edge" data-panel="legend"></div>
+      <div id="legend" class="legend"></div>
     </div>
-
-    <div id="legend" class="legend"></div>
     <aside id="info" class="info hidden">
+      <div class="edge" data-panel="info"></div>
+      <b id="info-min"></b>
+      <button id="info-collapse" aria-label="Collapse or expand this card" title="Collapse / expand"></button>
       <button class="close" aria-label="Close">×</button>
       <div id="info-body"></div>
     </aside>
   </main>
 
+  <div class="edge hidden" data-panel="export"></div>
+  <aside id="export" class="export hidden" aria-label="Export settings">
+    <div class="export-head"><h2>Export</h2><button id="export-close" class="close" aria-label="Close">×</button></div>
+    <div class="export-settings">
+      <section class="ex-sec">
+        <h3>Frame &amp; size</h3>
+        <label class="ex-row">Frame
+          <select id="ex-ratio"><option value="full">Whole view</option><option value="1:1">1:1 square</option><option value="4:3">4:3</option>
+            <option value="3:2">3:2</option><option value="16:9">16:9</option><option value="custom">Custom ratio</option></select><button id="ex-noframe" class="btn-small" title="Remove the frame (Esc)">No frame</button></label>
+        <div id="ex-orient" class="seg"><button data-o="landscape">Landscape</button><button data-o="portrait">Portrait</button></div>
+        <div id="ex-custom" class="ex-row hidden">W <input id="ex-cw" type="number" min="0.1" step="0.1"> : H <input id="ex-ch" type="number" min="0.1" step="0.1"></div>
+        <label class="ex-row">Size
+          <select id="ex-size"><option value="3840">4K (3840 px long side)</option><option value="5760">6K (5760 px)</option><option value="1920">HD (1920 px)</option></select></label>
+        <label class="layer-row"><input type="checkbox" id="ex-extras" checked> Title, legend &amp; scale bar</label>
+        <button id="export-add" class="btn-primary ex-act">+ Add current view</button>
+      </section>
+      <section class="ex-sec">
+        <h3>Saved windows</h3>
+        <div id="ex-windows" class="windows"></div>
+        <div class="ex-row"><input id="ex-wname" placeholder="Name this window"><button id="ex-wsave" class="btn-small">Save</button></div>
+      </section>
+      <section class="ex-sec" id="ex-rows">
+        <h3>Legend rows</h3>
+        <p class="muted small">The framed view with one legend row highlighted, as when you hover it (e.g. one infrastructure period).</p>
+        <label class="ex-row">Row <select id="ex-row"></select></label>
+        <div class="ex-two"><button id="export-row-one" class="btn-small ex-act">+ This row</button><button id="export-rows-each" class="btn-small ex-act">+ Every row, separate images</button></div>
+        <label class="ex-row">Layout <select id="ex-row-layout"><option value="row">One row</option><option value="col">One column</option><option value="grid">Grid (4 across)</option></select></label>
+        <button id="export-rows-series" class="btn-primary ex-act">+ Add all rows as one series</button>
+      </section>
+      <section class="ex-sec">
+        <h3>Time series</h3>
+        <p class="muted small">The framed view at several years, in one image. Uses the current theme and its settings (e.g. one building function).</p>
+        <div class="series-row"><input id="ex-years" placeholder="Years, e.g. 1928, 1947, 1965"></div>
+        <div class="seg" id="ex-yearsets"><button data-set="photo">Photo years</button><button data-set="ms">Infrastructure</button><button data-set="census">Census</button></div>
+        <label class="ex-row">Layout <select id="ex-layout"><option value="row">One row</option><option value="col">One column</option><option value="grid">Grid (4 across)</option></select></label>
+        <button id="export-series" class="btn-primary ex-act">+ Add time series</button>
+      </section>
+    </div>
+    <p id="export-msg" class="hint hidden"></p>
+  </aside>
+
+  <div class="edge hidden" data-panel="tray"></div>
+  <aside id="tray" class="export tray hidden" aria-label="Drawings to download">
+    <div class="export-head"><h2>Drawings to download</h2></div>
+    <div class="tray-actions">
+      <button id="export-zip" class="btn-primary">Download</button>
+      <button id="export-clear" class="btn-small">Clear all</button>
+    </div>
+    <div id="export-list" class="export-list"></div>
+  </aside>
+
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="app/app.js?v=9"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app/config.js?v=40"></script>
+  <script src="app/layers.js?v=40"></script>
+  <script src="app/legend.js?v=40"></script>
+  <script src="app/panels.js?v=40"></script>
+  <script src="app/export.js?v=40"></script>
+  <script src="app/layout.js?v=40"></script>
+  <script src="app/app.js?v=40"></script>
 </body>
 </html>

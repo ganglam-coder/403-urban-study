@@ -1,0 +1,85 @@
+[
+ {
+  "title": "LA County Countywide Building Outlines 2020 (LARIAC6)",
+  "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines_(2020)/FeatureServer",
+  "note": "building footprints & heights"
+ },
+ {
+  "title": "LA County Assessor parcels",
+  "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0",
+  "note": "lot lines, use codes (building function), year built"
+ },
+ {
+  "title": "SCAG 2024 regional zoning (Zoning_poly_LA)",
+  "url": "https://rdp.scag.ca.gov/mapping/rest/services/LDX/Zoning_poly_LA/MapServer/0",
+  "note": "local zone codes harmonized to SCAG classes"
+ },
+ {
+  "title": "LA County Planning — city & community boundaries",
+  "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/admin_dist_SDE_DIST_DRP_CITY_COMM_BDY/FeatureServer/0"
+ },
+ {
+  "title": "2020 Census redistricting data (P.L. 94-171), blocks — Esri Living Atlas",
+  "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_Redistricting_Blocks/FeatureServer",
+  "note": "table P2, Hispanic or Latino by race; area-weighted to neighborhoods"
+ },
+ {
+  "title": "OpenStreetMap contributors (via Overpass API)",
+  "url": "https://www.openstreetmap.org/copyright",
+  "note": "roads, rail, water, parks, power"
+ },
+ {
+  "title": "CalEnviroScreen 4.0 (OEHHA)",
+  "url": "https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40"
+ },
+ {
+  "title": "Mapping Inequality — HOLC Los Angeles 1939 (University of Richmond)",
+  "url": "https://dsl.richmond.edu/panorama/redlining/"
+ },
+ {
+  "title": "UCSB Library FrameFinder — historical aerial photographs 1927–1994",
+  "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/",
+  "note": "lined up for this site (about 2–3 m off). For 1927 the first photo was placed by hand on four road crossings. The 1938, 1956 and 1983 photos have small gaps at the edges, which are left blank."
+ },
+ {
+  "title": "LA County LARIAC 2006 orthophotos",
+  "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer"
+ },
+ {
+  "title": "Esri World Imagery & Wayback (2016 WorldView-2; current)",
+  "url": "https://livingatlas.arcgis.com/wayback/"
+ },
+ {
+  "title": "Basemap: Esri World Light Gray Canvas",
+  "url": "https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49"
+ },
+ {
+  "title": "LA Times neighborhood boundaries (LA GeoHub)",
+  "url": "https://geohub.lacity.org/",
+  "note": "the Culver City parts and smaller places such as Mar Vista Gardens were added for this site"
+ },
+ {
+  "title": "Del Rey, Los Angeles — Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Del_Rey,_Los_Angeles"
+ },
+ {
+  "title": "LAist — Barnes City, the circus town",
+  "url": "https://laist.com/news/la-history/la-culver-city-del-rey-barnes-city-westside-circus"
+ },
+ {
+  "title": "Hughes Airport (California) — Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Hughes_Airport_(California)"
+ },
+ {
+  "title": "LA Business Journal — Playa Vista timeline (28 October 2001)",
+  "url": "https://labusinessjournal.com/?p=3321"
+ },
+ {
+  "title": "Friends of Ballona Wetlands — Our history",
+  "url": "https://www.ballonafriends.org/our-history"
+ },
+ {
+  "title": "Westchester, Los Angeles — Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Westchester,_Los_Angeles"
+ }
+]

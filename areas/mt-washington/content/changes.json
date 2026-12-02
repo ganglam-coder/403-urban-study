@@ -1,0 +1,126 @@
+{
+ "fn-1944": {
+  "title": "The last empty lots are used",
+  "why": [
+   "<b>About 35 ha of open land were built on:</b> 18 ha became housing and 14 ha industry. The 1944 photos miss the south of the area, so the real change is somewhat larger.",
+   "<b>Why then:</b> the river channel made the bank safe, and the war’s building limits had ended. Factories took the river edge and the strip along San Fernando Road, then still US 99, while houses filled the slopes. Nothing this large was left to fill afterwards."
+  ],
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "US Army Corps of Engineers — Los Angeles River (archived)",
+    "url": "https://webarchive.library.unt.edu/web/20161019145037/http://www.spl.usace.army.mil/Missions/Asset-Management/Los-Angeles-River"
+   },
+   {
+    "title": "California Highways — Route 5",
+    "url": "https://www.cahighways.org/ROUTE005.html"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "fg-1944": {
+  "title": "Factories and infill houses",
+  "why": [
+   "<b>The biggest gain of built ground in the record.</b> In twelve years about 7 ha of industrial and 7 ha of residential buildings were added, and very little was pulled down.",
+   "<b>Why then:</b> the same reasons as the change of use: a safe river bank, the end of wartime building limits, and the last empty lots in old neighborhoods. Most of the large new buildings stand near the river in Elysian Valley. The 1944 photos miss the south of the area; only the ground covered by both photos is compared."
+  ],
+  "sources": [
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "US Army Corps of Engineers — Los Angeles River (archived)",
+    "url": "https://webarchive.library.unt.edu/web/20161019145037/http://www.spl.usace.army.mil/Missions/Asset-Management/Los-Angeles-River"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "fn-1983": {
+  "title": "The rail yard dies",
+  "why": [
+   "<b>The fastest change in the whole record, more than three times the usual pace.</b> Some 66 ha of railroad land went out of use, and almost all of it became bare ground.",
+   "<b>Why:</b> Southern Pacific had sent its north–south trains over Cajon Pass since the 1960s, and the West Colton yard (1973) took over much of the work. It closed Taylor Yard on 14 November 1985, citing falling business; unions blamed the planned merger with the Santa Fe. 1,200 people had still worked here in 1983, down from 5,000 in the 1950s. The buildings were bulldozed in 1988.",
+   "<b>Only one piece stayed a working railroad site:</b> Metrolink opened its repair shops at the south end in 1991.",
+   "<b>What came next was slower and contested.</b> Metrolink’s shops had been built without public notice, which led to a lawsuit and to the first public plans for the yard. Warehouses took the north end from 1997, and the state park (2007), schools (2010) and homes (from 2014) followed piece by piece."
+  ],
+  "sources": [
+   {
+    "title": "Taylor Yard — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taylor_Yard"
+   },
+   {
+    "title": "The River Project — Taylor Yard: The Railroad, 1920s–1980s",
+    "url": "https://www.theriverproject.org/taylor-yard/the-railroad"
+   },
+   {
+    "title": "Metrolink — Central Maintenance Facility",
+    "url": "https://metrolinktrains.com/community-main/cmf/"
+   },
+   {
+    "title": "The River Project — Taylor Yard parcel map",
+    "url": "https://theriverproject.org/taylor-yard/parcel-map"
+   },
+   {
+    "title": "The River Project — To the River! 2008–2017",
+    "url": "https://www.theriverproject.org/taylor-yard/to-the-river"
+   }
+  ]
+ },
+ "ethnicity-1980": {
+  "title": "Asian families arrive as white residents leave",
+  "why": [
+   "<b>The fastest shift between two censuses.</b> In ten years the Asian share grew from 13% to 19% and the white share fell from 19% to 12%. The Latino share was already 66% and rose to 68%. Elysian Valley was 29% Asian by 1990.",
+   "<b>Who came:</b> later census figures show where residents were born: mostly Mexico, then the Philippines in Glassell Park (16% of those born abroad) and China in Cypress Park (6%). The population grew 19% with few new houses, so homes became more crowded.",
+   "<b>Likely reasons:</b> cheap older houses close to Chinatown and downtown, at a time when the railroad and factory jobs that had held the older families were going. I found no local study of this decade, so the reasons are an interpretation. The bigger change, from almost entirely white in 1940 (a count that includes Latinos) to two-thirds Latino in 1980, happened in years for which there is no free census map."
+  ],
+  "sources": [
+   {
+    "title": "Glassell Park, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Glassell_Park,_Los_Angeles"
+   },
+   {
+    "title": "Cypress Park, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cypress_Park,_Los_Angeles"
+   },
+   {
+    "title": "Elysian Valley, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Elysian_Valley,_Los_Angeles"
+   },
+   {
+    "title": "Homestead Museum — Cypress Park, October 1909",
+    "url": "https://homesteadmuseum.blog/2020/10/13/a-birds-eye-view-of-cypress-park-from-elysian-park-los-angeles-october-1909/"
+   }
+  ]
+ },
+ "nb-1920": {
+  "title": "The slopes and the yard",
+  "why": [
+   "<b>The flat land was already taken</b> by Cypress Park (1882), Glassell Park (1907) and Elysian Valley (1913). In the 1920s building climbed into the Division Street valley, where 76% of today’s buildings date from that decade, and the railroad took the riverbank for Taylor Yard.",
+   "<b>Why then:</b> it was the city’s great building boom, and the streetcar had already made the foot of these hills reachable."
+  ],
+  "sources": [
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   },
+   {
+    "title": "UCSB aerial photos 1928–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "The River Project — Taylor Yard: The Railroad, 1920s–1980s",
+    "url": "https://www.theriverproject.org/taylor-yard/the-railroad"
+   }
+  ]
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "fg-1938": {
+  "title": "Westchester and Del Rey start to fill",
+  "why": [
+   "<b>The built ground grew almost fourfold</b>, from 22 to 86 ha, and almost all of it was small houses. The 1947 photo catches Westchester in the middle of this: finished rows, bare streets and open field next to each other.",
+   "<b>Why then:</b> homes for aircraft workers, the one kind of building that was still allowed in quantity during the war, and a rush after it ended."
+  ],
+  "sources": [
+   {
+    "title": "Westchester, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Westchester,_Los_Angeles"
+   },
+   {
+    "title": "L.A. Street Names — Kentwood Avenue",
+    "url": "https://lastreetnames.com/street/kentwood-avenue/"
+   },
+   {
+    "title": "Hughes Airport (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hughes_Airport_(California)"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "fg-1947": {
+  "title": "Small houses everywhere",
+  "why": [
+   "<b>The fastest building period in the record:</b> 120 ha of footprint were added and only 6 ha removed. Most of it is houses of about 100 m² on lots of the same size.",
+   "<b>Why then:</b> the same as for the change of use: home loans for veterans, aircraft jobs, and developers who built whole neighborhoods at once."
+  ],
+  "sources": [
+   {
+    "title": "Westchester, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Westchester,_Los_Angeles"
+   },
+   {
+    "title": "Calisphere — Kaiser Community Homes, Westchester (Herald Examiner photo)",
+    "url": "https://calisphere.org/item/75c052a66aa4e0c96d3a108fc704abb6"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "fg-1965": {
+  "title": "Big buildings fill the last fields",
+  "why": [
+   "<b>Twice the usual pace, and for the first time not mainly houses.</b> Of 68 ha added, about 29 ha are factories, offices and university buildings, and many of the homes are apartment blocks.",
+   "<b>Why then:</b> the Marina Freeway opened in 1968 through the last market gardens, three years after the marina itself. Land that had been worth keeping as a farm became worth more as a factory or apartment site."
+  ],
+  "sources": [
+   {
+    "title": "Gribblenation — California State Route 90",
+    "url": "https://www.gribblenation.org/2022/06/california-state-route-90.html"
+   },
+   {
+    "title": "Marina del Rey — History",
+    "url": "https://visitmdr.com/about-the-marina"
+   },
+   {
+    "title": "LMU Newsroom — Jesuits celebrate 90 years on the bluff",
+    "url": "https://newsroom.lmu.edu/administrative/jesuits-celebrate-90-years-on-the-bluff/"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ },
+ "fn-1938": {
+  "title": "Fields become an airfield and the first suburbs",
+  "why": [
+   "<b>About 286 ha changed use in nine years, three times the usual pace.</b> 168 ha of fields and open land became housing, and 69 ha of the valley floor below the bluff became the Hughes airfield.",
+   "<b>Why then:</b> war production. Hughes bought his land in 1940 and opened in July 1941, the same year the Kentwood tract was announced on the bluff above. The creek had just been put in a channel (finished 1939), so the valley no longer flooded every few winters.",
+   "<b>Who lost:</b> many of the farmers were Japanese American and were forced into camps in 1942."
+  ],
+  "sources": [
+   {
+    "title": "Hughes Airport (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hughes_Airport_(California)"
+   },
+   {
+    "title": "L.A. Street Names — Kentwood Avenue",
+    "url": "https://lastreetnames.com/street/kentwood-avenue/"
+   },
+   {
+    "title": "Ballona Creek — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ballona_Creek"
+   },
+   {
+    "title": "Del Rey, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Del_Rey,_Los_Angeles"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "fn-1947": {
+  "title": "The end of the farms on the bluff",
+  "why": [
+   "<b>The fastest change in the whole record, more than three and a half times the usual pace.</b> 281 ha of fields and open land became housing in nine years. By 1956 Westchester was complete, and Mar Vista Gardens and the Slauson Park tract had filled the land along the creek.",
+   "<b>Why then:</b> soldiers returning with government home loans, aircraft jobs kept going by the Cold War, and flat land with roads already in place. New Hughes buildings went up in 1950–52.",
+   "<b>What stayed:</b> celery and other market gardens between the creek, Culver Boulevard and Lincoln Boulevard, until the late 1960s."
+  ],
+  "sources": [
+   {
+    "title": "Westchester, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Westchester,_Los_Angeles"
+   },
+   {
+    "title": "Calisphere — Kaiser Community Homes, Westchester (Herald Examiner photo)",
+    "url": "https://calisphere.org/item/75c052a66aa4e0c96d3a108fc704abb6"
+   },
+   {
+    "title": "Mar Vista Gardens — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mar_Vista_Gardens"
+   },
+   {
+    "title": "Los Angeles Conservancy — Hercules Campus",
+    "url": "https://www.laconservancy.org/locations/hercules-campus"
+   },
+   {
+    "title": "Del Rey, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Del_Rey,_Los_Angeles"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "fn-1983": {
+  "title": "The Hughes airfield closes",
+  "why": [
+   "<b>72 ha of airfield went out of use,</b> after 44 years, and most of it became open grass and fields again. It is the only time in the record that so much land here lost its use instead of gaining one.",
+   "<b>Why:</b> Howard Hughes died in 1976, his aircraft company was sold, and work gradually moved elsewhere. The airfield closed in 1985. His heirs had planned a high-rise town on the land since 1978, but a lawsuit over the wetlands (1984) held it up.",
+   "<b>At the same time</b> other last fields were used: about 21 ha became housing and 15 ha industry. The airfield itself stayed empty until 2000, and Playa Vista then filled it in two steps. Those steps show up as building booms under Infrastructure."
+  ],
+  "sources": [
+   {
+    "title": "Hughes Airport (California) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hughes_Airport_(California)"
+   },
+   {
+    "title": "Los Angeles Conservancy — Hercules Campus",
+    "url": "https://www.laconservancy.org/locations/hercules-campus"
+   },
+   {
+    "title": "LA Business Journal — Playa Vista timeline (28 October 2001)",
+    "url": "https://labusinessjournal.com/?p=3321"
+   },
+   {
+    "title": "Friends of Ballona Wetlands — Our history",
+    "url": "https://www.ballonafriends.org/our-history"
+   },
+   {
+    "title": "Playa Vista, Los Angeles — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Playa_Vista,_Los_Angeles"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "nb-1920": {
+  "title": "Streets drawn across the fields",
+  "why": [
+   "<b>Three places start in the 1920s:</b> Culver West, the Mesmer triangle and the college on the bluff. All three were land sales that the streetcar and Harry Culver’s new city (1917) had made thinkable.",
+   "<b>Most stayed empty.</b> The 1927 and 1938 photos show complete street grids with a house here and there. The Depression stopped the sales, and the streets waited for the aircraft plants of the 1940s."
+  ],
+  "sources": [
+   {
+    "title": "Culver City, California — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Culver_City,_California"
+   },
+   {
+    "title": "LMU Newsroom — Jesuits celebrate 90 years on the bluff",
+    "url": "https://newsroom.lmu.edu/administrative/jesuits-celebrate-90-years-on-the-bluff/"
+   },
+   {
+    "title": "LMU Magazine — Our neighborhood ghost town",
+    "url": "https://magazine.lmu.edu/articles/our-neighborhood-ghost-town/"
+   },
+   {
+    "title": "LAist — Barnes City, the circus town",
+    "url": "https://laist.com/news/la-history/la-culver-city-del-rey-barnes-city-westside-circus"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   }
+  ]
+ },
+ "nb-1950": {
+  "title": "The land along the channels",
+  "why": [
+   "<b>The last low ground is used:</b> Slauson Park and Mar Vista Gardens beside Ballona Creek, and the first workshops of the Glencoe district beside Lincoln Boulevard.",
+   "<b>Directly tied to the infrastructure.</b> The main channel was finished in 1939 and the Sepulveda Channel between 1947 and 1956. Mar Vista Gardens (1954) even follows its curve."
+  ],
+  "sources": [
+   {
+    "title": "Mar Vista Gardens — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mar_Vista_Gardens"
+   },
+   {
+    "title": "Ballona Creek — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ballona_Creek"
+   },
+   {
+    "title": "UCSB aerial photos 1927–1994, shown on this site",
+    "url": "https://mil.library.ucsb.edu/ap_indexes/FrameFinder/"
+   },
+   {
+    "title": "LA County Assessor parcels (year built, use)",
+    "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+   }
+  ]
+ }
+}

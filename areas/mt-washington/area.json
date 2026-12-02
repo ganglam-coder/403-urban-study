@@ -1,0 +1,579 @@
+{
+  "id": "mt-washington",
+  "title": "Mt. Washington & Taylor Yard",
+  "subtitle": "Urban study — Cypress Park, Glassell Park and Elysian Valley, between Mt. Washington and the LA River, Los Angeles",
+  "boundary_snap": {
+    "method": "follow",
+    "sliver_m": 25,
+    "smooth_m": 12,
+    "note": "traced from \"mt. washington.jpg\": SR-2, I-5, SR-110, the foot of Mt. Washington"
+  },
+  "timeline": [
+    {
+      "decade": 1926,
+      "year": 1928,
+      "date": "1928-01",
+      "type": "frames",
+      "flight": "C_300",
+      "source": "Fairchild Aerial Surveys flight C-300, UCSB Library",
+      "frames": [
+        "K-186",
+        "K-204",
+        "K-205"
+      ],
+      "ref": [
+        "1938",
+        "1944",
+        "lac2006"
+      ],
+      "autocrop": true
+    },
+    {
+      "decade": 1936,
+      "year": 1938,
+      "date": "1938-01",
+      "type": "frames",
+      "flight": "AXJ_1938",
+      "source": "US Department of Agriculture flight AXJ-1938, UCSB Library",
+      "frames": [
+        "44-76",
+        "44-64",
+        "44-75",
+        "44-77"
+      ],
+      "ref": [
+        "1944",
+        "1956",
+        "lac2006"
+      ],
+      "autocrop": true
+    },
+    {
+      "decade": 1946,
+      "year": 1944,
+      "date": "1944-11",
+      "type": "frames",
+      "flight": "DDF_1944",
+      "source": "Aerial photo flight DDF-1944, UCSB Library",
+      "frames": [
+        "16-33",
+        "10-145",
+        "16-34",
+        "16-32"
+      ],
+      "ref": [
+        "1956",
+        "1965",
+        "lac2006"
+      ],
+      "autocrop": true
+    },
+    {
+      "decade": 1956,
+      "year": 1956,
+      "date": "1956-07",
+      "type": "frames",
+      "flight": "C_22555",
+      "source": "Fairchild Aerial Surveys flight C-22555, UCSB Library",
+      "frames": [
+        "12-30",
+        "13-33",
+        "13-34",
+        "12-29"
+      ],
+      "ref": [
+        "1965",
+        "1976",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1966,
+      "year": 1965,
+      "date": "1965-11",
+      "type": "frames",
+      "flight": "C_25019",
+      "source": "Fairchild Aerial Surveys flight C-25019, UCSB Library",
+      "frames": [
+        "281"
+      ],
+      "ref": [
+        "1976",
+        "1983",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1976,
+      "year": 1976,
+      "date": "1976-02",
+      "type": "frames",
+      "flight": "TG_7600",
+      "source": "Teledyne Geotronics flight TG-7600, UCSB Library",
+      "frames": [
+        "11A-1",
+        "11-28"
+      ],
+      "ref": [
+        "1983",
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1986,
+      "year": 1983,
+      "date": "1983-04",
+      "type": "frames",
+      "flight": "AMI_LA_83",
+      "source": "American Aerial Mapping flight AMI-LA-83, UCSB Library",
+      "frames": [
+        "11683",
+        "11682"
+      ],
+      "ref": [
+        "1994",
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 1996,
+      "year": 1994,
+      "date": "1994-06",
+      "type": "frames",
+      "flight": "NAPP_2C",
+      "source": "USGS National Aerial Photography Program flight NAPP-2C, UCSB Library",
+      "frames": [
+        "6858-63"
+      ],
+      "ref": [
+        "lac2006"
+      ]
+    },
+    {
+      "decade": 2006,
+      "year": 2006,
+      "date": "2006",
+      "source": "LA County LARIAC1 aerial orthophotography (2006)",
+      "type": "tiles",
+      "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 20
+    },
+    {
+      "decade": 2016,
+      "year": 2016,
+      "date": "2016-07",
+      "source": "Maxar WorldView-2 satellite image (9 Jul 2016) via Esri World Imagery Wayback, release 2018-01-08",
+      "type": "tiles",
+      "maxzoom": 19,
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13161/{z}/{y}/{x}"
+    },
+    {
+      "decade": 2026,
+      "year": 2026,
+      "date": "current",
+      "source": "Esri World Imagery, current release (Maxar / local orthophotos)",
+      "type": "tiles",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "maxzoom": 19
+    }
+  ],
+  "neighborhoods": {
+    "min_area_km2": 0.08,
+    "official": [
+      {
+        "layer": "neighborhoods_la",
+        "name_field": "name",
+        "jurisdiction": "City of Los Angeles",
+        "source": "LA Times neighborhood boundaries (LA GeoHub)"
+      }
+    ],
+    "rename": {
+      "Mount Washington": "Mount Washington (Division Street)"
+    },
+    "custom": [
+      {
+        "name": "San Fernando Road factories",
+        "carve_from": [
+          "Glassell Park",
+          "Atwater Village"
+        ],
+        "polygon": [
+          [
+            -118.25,
+            34.1055
+          ],
+          [
+            -118.23915,
+            34.1055
+          ],
+          [
+            -118.24006,
+            34.1065
+          ],
+          [
+            -118.24163,
+            34.1085
+          ],
+          [
+            -118.24277,
+            34.11
+          ],
+          [
+            -118.24355,
+            34.111
+          ],
+          [
+            -118.24374,
+            34.1115
+          ],
+          [
+            -118.24362,
+            34.1125
+          ],
+          [
+            -118.24448,
+            34.1135
+          ],
+          [
+            -118.2455,
+            34.1145
+          ],
+          [
+            -118.26,
+            34.1145
+          ],
+          [
+            -118.26,
+            34.1055
+          ]
+        ],
+        "jurisdiction_label": "City of Los Angeles",
+        "source": "Custom: between San Fernando Road, the river and the Glendale Freeway"
+      },
+      {
+        "name": "Taylor Yard",
+        "carve_from": [
+          "Glassell Park",
+          "Cypress Park",
+          "Elysian Park",
+          "Lincoln Heights"
+        ],
+        "polygon": [
+          [
+            -118.2438,
+            34.1055
+          ],
+          [
+            -118.23915,
+            34.1055
+          ],
+          [
+            -118.238,
+            34.104
+          ],
+          [
+            -118.23724,
+            34.1025
+          ],
+          [
+            -118.23613,
+            34.101
+          ],
+          [
+            -118.23529,
+            34.1
+          ],
+          [
+            -118.23361,
+            34.098
+          ],
+          [
+            -118.23193,
+            34.096
+          ],
+          [
+            -118.23066,
+            34.0945
+          ],
+          [
+            -118.23,
+            34.0937
+          ],
+          [
+            -118.2274,
+            34.0902
+          ],
+          [
+            -118.2259,
+            34.0873
+          ],
+          [
+            -118.2259,
+            34.0852
+          ],
+          [
+            -118.2263,
+            34.082
+          ],
+          [
+            -118.23,
+            34.0815
+          ],
+          [
+            -118.26,
+            34.09
+          ],
+          [
+            -118.26,
+            34.1055
+          ]
+        ],
+        "jurisdiction_label": "City of Los Angeles",
+        "source": "Custom: the former rail yard between San Fernando Road and the river"
+      }
+    ],
+    "join_parts": true
+  },
+  "milestones": [
+    [
+      1876,
+      "Southern Pacific railroad"
+    ],
+    [
+      1906,
+      "Eagle Rock streetcar"
+    ],
+    [
+      1923,
+      "Taylor Yard"
+    ],
+    [
+      1937,
+      "river channel & parkway"
+    ],
+    [
+      1958,
+      "SR-2 & I-5 freeways"
+    ],
+    [
+      1985,
+      "Taylor Yard closes"
+    ],
+    [
+      2022,
+      "Taylor Yard Bridge"
+    ]
+  ],
+  "shapers": {},
+  "recon_min_m2": 60,
+  "dated_uses": [
+    {
+      "id": "Taylor Yard",
+      "code": "T",
+      "year": 1923,
+      "end": 1988,
+      "polygon": [
+        [
+          -118.2478,
+          34.1118
+        ],
+        [
+          -118.2468,
+          34.1118
+        ],
+        [
+          -118.2436,
+          34.1085
+        ],
+        [
+          -118.2405,
+          34.1052
+        ],
+        [
+          -118.2385,
+          34.103
+        ],
+        [
+          -118.2365,
+          34.1005
+        ],
+        [
+          -118.2345,
+          34.0978
+        ],
+        [
+          -118.2325,
+          34.0955
+        ],
+        [
+          -118.2305,
+          34.0932
+        ],
+        [
+          -118.228,
+          34.09
+        ],
+        [
+          -118.2265,
+          34.0868
+        ],
+        [
+          -118.2262,
+          34.084
+        ],
+        [
+          -118.2268,
+          34.0826
+        ],
+        [
+          -118.2274,
+          34.083
+        ],
+        [
+          -118.2276,
+          34.086
+        ],
+        [
+          -118.2284,
+          34.089
+        ],
+        [
+          -118.23,
+          34.0915
+        ],
+        [
+          -118.2322,
+          34.0937
+        ],
+        [
+          -118.235,
+          34.0945
+        ],
+        [
+          -118.2376,
+          34.0953
+        ],
+        [
+          -118.2395,
+          34.0972
+        ],
+        [
+          -118.241,
+          34.0995
+        ],
+        [
+          -118.2413,
+          34.102
+        ],
+        [
+          -118.2416,
+          34.104
+        ],
+        [
+          -118.2432,
+          34.1062
+        ],
+        [
+          -118.2478,
+          34.1118
+        ]
+      ]
+    },
+    {
+      "id": "Rio de Los Angeles State Park",
+      "code": "X",
+      "cat": "recreation",
+      "year": 2007,
+      "select": {
+        "layer": "green",
+        "prop": "name",
+        "in": [
+          "Rio de Los Angeles State Park"
+        ]
+      }
+    },
+    {
+      "id": "G2 parcel (cleared, future park)",
+      "code": "L",
+      "cat": "vacant",
+      "year": 1988,
+      "select": {
+        "layer": "landuse",
+        "prop": "name",
+        "in": [
+          "G2 Parcel"
+        ]
+      }
+    },
+    {
+      "id": "Bowtie / G1 parcel (cleared, future park)",
+      "code": "L",
+      "cat": "vacant",
+      "year": 1988,
+      "select": {
+        "layer": "green",
+        "prop": "name",
+        "in": [
+          "Bowtie/G1 Parcel"
+        ]
+      }
+    },
+    {
+      "id": "Lawry's California Center",
+      "code": "I",
+      "year": 1953,
+      "end": 1992,
+      "polygon": [
+        [
+          -118.2262,
+          34.0838
+        ],
+        [
+          -118.2236,
+          34.0838
+        ],
+        [
+          -118.2236,
+          34.0862
+        ],
+        [
+          -118.2262,
+          34.0862
+        ],
+        [
+          -118.2262,
+          34.0838
+        ]
+      ],
+      "only": "V"
+    },
+    {
+      "id": "Sotomayor site, cleared",
+      "code": "L",
+      "year": 1988,
+      "end": 2010,
+      "select": {
+        "layer": "parcels",
+        "prop": "ain",
+        "in": [
+          "5442002917"
+        ]
+      }
+    },
+    {
+      "id": "Sotomayor Learning Academies",
+      "code": "E",
+      "cat": "education",
+      "year": 2010,
+      "select": {
+        "layer": "parcels",
+        "prop": "ain",
+        "in": [
+          "5442002917"
+        ]
+      }
+    }
+  ],
+  "census_by_houses": true
+}
